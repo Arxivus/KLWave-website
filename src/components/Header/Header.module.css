@@ -1,0 +1,21 @@
+header {
+    border-bottom: 2px solid var(--bg-secondary);
+}
+
+.headerContent {
+    display: flex;
+    gap: 64px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+}
+
+.navList {
+    display: flex;
+    gap: 48px;
+    padding: 0px 16px;
+    flex-wrap: wrap;
+    align-items: center;
+
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+}
