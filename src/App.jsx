@@ -1,9 +1,10 @@
 import './App.css'
+import Layout from './components/Layout/Layout'
 
 function App() {
 
   return (
-    <div>Здесь будет сайт</div>
+      <Layout></Layout>
   )
 }
 
