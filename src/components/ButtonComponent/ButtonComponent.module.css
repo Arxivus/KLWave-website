@@ -1,0 +1,97 @@
+.wrapper {
+    max-width: 343px;
+    width: min-content;
+    height: 56px;
+    padding-inline: 20px;
+    background-color: #ffffff;
+    border: 1.5px solid var(--bg-button);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: flex-start;
+    cursor: pointer;
+    gap: 10px;
+    transition: all var(--anim-transition);
+    box-sizing: border-box;
+}
+
+.wrapper:focus-visible {
+    outline: none;
+}
+
+.wrapper svg path {
+    stroke: var(--fc-primary);
+}
+
+.wrapper:not(:disabled):active {
+    background-color: var(--bg-button);
+    color: var(--fc-btn-primary);
+}
+
+.wrapper:not(:disabled):active .textContent {
+    color: var(--fc-btn-primary);
+}
+
+.wrapper:not(:disabled):active svg path {
+    stroke: var(--fc-btn-primary);
+}
+
+/* disabled */
+.wrapper:disabled {
+    background-color: var(--bg-btn-disabled);
+}
+
+.wrapper:disabled .textContent {
+    color: var(--fc-btn-disabled);
+}
+
+.wrapper:disabled svg path {
+    stroke: var(--fc-btn-disabled);
+}
+
+.griddyWidth {
+    width: 100%;
+}
+
+.small {
+    height: 48px;
+}
+
+.small .textContent {
+    font-size: var(--fs-regular);
+}
+
+.textContent {
+    font-size: 20px;
+    color: var(--fc-primary);
+    text-wrap: nowrap;
+    font-weight: var(--fw-medium);
+}
+
+/* second style */
+
+.secondStyle {
+    background-color: var(--bg-button);
+}
+
+.secondStyle .textContent {
+    color: var(--fc-btn-primary);
+}
+
+.secondStyle svg path {
+    stroke: var(--fc-btn-primary);
+}
+
+.secondStyle:not(:disabled):active {
+    background-color: #ffffff;
+    color: var(--fc-primary);
+}
+
+.secondStyle:not(:disabled):active .textContent {
+    color: var(--fc-primary);
+}
+
+.secondStyle:not(:disabled):active svg path {
+    stroke: var(--fc-primary);
+}
