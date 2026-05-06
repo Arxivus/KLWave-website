@@ -1,5 +1,6 @@
 header {
     border-bottom: 2px solid var(--bg-secondary);
+    margin-bottom: var(--section-gap);
 }
 
 .headerContent {

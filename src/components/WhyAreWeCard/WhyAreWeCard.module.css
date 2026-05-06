@@ -1,0 +1,27 @@
+.card {
+    max-width: 282px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px;
+    border: 1px solid var(--bg-primary);
+    border-radius: 16px;
+}
+
+.card img {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 12px;
+}
+
+.cardTitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    line-height: 24px;
+}
+
+.cardText {
+    font-size: var(--fs-small);
+    color: var(--fc-secondary);
+    line-height: 24px;
+}
