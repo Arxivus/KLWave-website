@@ -13,6 +13,7 @@
     --fs-regular: 16px;
     --fs-small: 14px;
 
+    --h2-size: 48px;
     --h3-size: 32px;
 
     --fw-regular: 400;
@@ -29,6 +30,7 @@
 .container {
     max-width: 1200px;
     display: flex;
+    flex-direction: column;
     margin: 0 auto;
 }
 

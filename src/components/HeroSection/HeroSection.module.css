@@ -1,0 +1,35 @@
+.heroBlock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.heroContent,
+.heroImage {
+    max-width: 588px;
+}
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 18px 0px;
+}
+
+.heroContent h2 {
+    font-size: var(--h2-size);
+    font-weight: var(--fw-bold);
+    line-height: 56px;
+}
+
+.heroContent p {
+    color: var(--fc-secondary);
+    font-size: 20px;
+    font-weight: var(--fw-medium);
+    line-height: 28px;
+}
+
+.heroBtns {
+    display: flex;
+    gap: 16px;
+}
