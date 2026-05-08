@@ -1,7 +1,7 @@
 .wrapper {
     max-width: 343px;
     width: min-content;
-    height: 56px;
+    max-height: 56px;
     padding-inline: 20px;
     background-color: #ffffff;
     border: 1.5px solid var(--bg-button);
@@ -20,9 +20,9 @@
     outline: none;
 }
 
-.wrapper svg path {
+/* .wrapper svg path {
     stroke: var(--fc-primary);
-}
+} */
 
 .wrapper:not(:disabled):active {
     background-color: var(--bg-button);
@@ -65,7 +65,7 @@
 
 .textContent {
     font-size: 20px;
-    color: var(--fc-primary);
+    color: var(--bg-primary);
     text-wrap: nowrap;
     font-weight: var(--fw-medium);
 }

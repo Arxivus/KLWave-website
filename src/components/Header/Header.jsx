@@ -1,9 +1,13 @@
 import styles from './Header.module.css'
 import { Link } from 'react-router-dom'
+import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
+import { ReactComponent as Login } from '@assets/icons/Login.svg'
+import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 
 export const tabs = [
     { name: 'Главная', path: '' },
     { name: 'Рассчитать стоимость', path: '' },
+    { name: 'Кейсы', path: '' },
     { name: 'Услуги', path: '' },
     { name: 'О компании', path: '' },
     { name: 'Контакты', path: '' },
@@ -36,7 +40,12 @@ const Header = () => {
                             ))
                         }
                     </nav>
-                    <button>Войти в сервис</button>
+                    <ButtonComponent
+                        icon={<LoginBtn/>}
+                        arrowOrientation={'right'}
+                    >
+                        Войти в сервис
+                    </ButtonComponent>
                 </div>
             </div>
         </header>

@@ -29,7 +29,7 @@
     --br-focus: #5C73F2;
     --br-radius: 12px;
 
-    --bg-button: #2D5FFF;
+    --bg-button: #0553DB;
     --fc-btn-primary: #ffffff;
     --btn-padding: 14px 20px;
     --anim-transition: 0.2s ease;
@@ -43,6 +43,7 @@
     max-width: 1200px;
     display: flex;
     flex-direction: column;
+    gap: var(--section-gap);
     margin: 0 auto;
 }
 

@@ -1,10 +1,10 @@
 import styles from './WhyAreWeCard.module.css'
 
-const WhyAreWeCard = ({iconUrl, title, text} ) => {
+const WhyAreWeCard = ({icon: Icon, title, text} ) => {
 
     return (
         <div className={styles.card}>
-            <img src={iconUrl}/>
+            <Icon/>
             <span className={styles.cardTitle}>
                 {title}
             </span>

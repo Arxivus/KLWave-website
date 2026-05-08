@@ -5,14 +5,27 @@ header {
 
 .headerContent {
     display: flex;
-    gap: 64px;
+    gap: 32px;
     flex-wrap: wrap;
+    align-items: center;
     padding: 20px 0;
+}
+
+.headerContent button {
+    padding: 10px 20px;
+}
+
+.headerContent button p {
+    font-size: var(--fs-regular);
+}
+
+.wrapper svg path {
+    stroke: blue important!;
 }
 
 .navList {
     display: flex;
-    gap: 48px;
+    gap: 40px;
     padding: 0px 16px;
     flex-wrap: wrap;
     align-items: center;

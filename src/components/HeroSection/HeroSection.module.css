@@ -5,7 +5,7 @@
 }
 
 .heroContent,
-.heroImage {
+.heroBlock svg {
     max-width: 588px;
 }
 
@@ -22,7 +22,7 @@
     line-height: 56px;
 }
 
-.heroContent p {
+.heroText {
     color: var(--fc-secondary);
     font-size: 20px;
     font-weight: var(--fw-medium);
@@ -32,4 +32,9 @@
 .heroBtns {
     display: flex;
     gap: 16px;
+}
+
+.heroBtns button p {
+    padding: 12px 0px;
+    font-size: var(--fs-regular);
 }
