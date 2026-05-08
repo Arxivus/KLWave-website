@@ -39,9 +39,14 @@ const ButtonComponent = ({
 
     return (
         <button
-            className={`${className} ${isSecondStyleUsed ? styles.secondStyle : ""} ${size === "sm" ? styles.small : ""} ${styles.wrapper}`}
+            className={[
+                styles.wrapper,
+                isSecondStyleUsed ? styles.secondStyle : "",
+                size === "sm" ? styles.small : "",
+                isWidthGriddy ? styles.griddyWidth : "",
+                className,
+            ].filter(Boolean).join(" ")}
             style={{
-                width: isWidthGriddy ? "100%" : "",
                 justifyContent: isContentCentered ? "center" : "",
             }}
             onClick={onClick}

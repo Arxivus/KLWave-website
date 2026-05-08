@@ -1,0 +1,26 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    align-self: flex-start;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+@media (max-width: 560px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .form {
+        padding: 16px;
+    }
+}
