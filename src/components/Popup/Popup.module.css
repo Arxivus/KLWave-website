@@ -1,0 +1,113 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+    animation: fadeIn 0.2s ease;
+}
+
+.overlay.blur {
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.popup {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 32px 32px;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.16);
+    animation: slideUp 0.25s ease;
+}
+
+.closeBtn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    padding: 4px;
+    color: var(--fc-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color var(--anim-transition), background-color var(--anim-transition);
+}
+
+.closeBtn:hover {
+    color: var(--fc-primary);
+    background-color: var(--bg-secondary);
+}
+
+.iconWrapper {
+    margin-bottom: 4px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    text-align: center;
+    margin: 0;
+}
+
+.description {
+    font-size: var(--fs-regular);
+    color: var(--fc-secondary);
+    text-align: center;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.actionBtn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 14px 24px;
+    background-color: var(--bg-button);
+    color: var(--fc-btn-primary);
+    border: none;
+    border-radius: var(--br-radius);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    transition: background-color var(--anim-transition), opacity var(--anim-transition);
+}
+
+.actionBtn:hover {
+    opacity: 0.88;
+}
+
+.actionBtn:active {
+    opacity: 0.75;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .popup {
+        padding: 32px 20px 24px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+}

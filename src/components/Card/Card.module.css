@@ -1,0 +1,91 @@
+.card {
+    display: inline-flex;
+    align-items: flex-start;
+    align-self: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background-color: var(--bg-secondary);
+    border: 1.5px solid var(--br-focus);
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.card.fullWidth {
+    display: flex;
+    width: 100%;
+}
+
+/* Variant: outlined — белый фон, синяя рамка */
+.outlined {
+    background-color: #ffffff;
+    border-color: var(--br-focus);
+}
+
+/* Variant: danger — белый фон, красная рамка, красная иконка */
+.danger {
+    background-color: #ffffff;
+    border-color: var(--fc-error);
+}
+
+.danger .iconWrapper {
+    color: var(--fc-error);
+}
+
+.badgeArea {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+}
+
+.stepBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-button);
+    color: var(--fc-btn-primary);
+    font-family: var(--font-regular);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    flex-shrink: 0;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-button);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.title {
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+.description {
+    font-family: var(--font-regular);
+    font-size: var(--fs-small);
+    color: var(--fc-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 16px;
+        gap: 12px;
+    }
+}

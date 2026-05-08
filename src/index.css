@@ -22,6 +22,18 @@
     --bg-primary: #0553DB;
     --bg-secondary: #D7E6FD;
 
+    --fc-error: #E53935;
+    --bg-error: #FFF2F2;
+    --br-default: #D4D7D7;
+    --br-focus: #5C73F2;
+    --br-radius: 12px;
+
+    --bg-button: #2D5FFF;
+    --fc-btn-primary: #ffffff;
+    --btn-padding: 14px 20px;
+    --anim-transition: 0.2s ease;
+    --bg-btn-disabled: #e0e2e2;
+    --fc-btn-disabled: #9b9d9d;
     --section-gap: 64px;
 }
 
