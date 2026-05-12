@@ -2,7 +2,7 @@ import styles from './CompanyCase.module.css'
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
 import { ReactComponent as SuitcaseIcon } from '@assets/icons/Suitcase.svg';
 
-const CompanyCase = ({ caseImageUrl, caseTitle, caseDescr, aboutClientText, children }) => {
+const CompanyCase = ({ caseImageUrl, caseTitle, caseDescr, aboutClientText, buttonText, children }) => {
 
     return (
         <div className={styles.caseBlock}>
@@ -25,7 +25,7 @@ const CompanyCase = ({ caseImageUrl, caseTitle, caseDescr, aboutClientText, chil
                 isSecondStyleUsed={true}
                 arrowOrientation={'right'}
             >
-                Подробнее о кейсе
+                {buttonText}
             </ButtonComponent>
         </div>
     )
