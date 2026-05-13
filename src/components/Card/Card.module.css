@@ -1,11 +1,10 @@
 .card {
-    max-width: 384px;
     height: 100%;
     display: inline-flex;
     align-items: flex-start;
     align-self: flex-start;
     gap: 16px;
-    padding: 20px 24px;
+    padding: 24px;
     background-color: var(--bg-secondary);
     border: 1.5px solid var(--br-focus);
     border-radius: 16px;
@@ -37,7 +36,7 @@
     flex-shrink: 0;
     display: flex;
     align-items: flex-start;
-    padding-top: 2px;
+  /*   padding-top: 2px; */
 }
 
 .stepBadge {

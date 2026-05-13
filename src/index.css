@@ -9,6 +9,8 @@
     --fc-primary: #2D2E2E;
     --fc-secondary: #6B6E6E;
 
+    --fc-title-secondary: #74A0ED;
+
     --font-regular: "Inter";
     --fs-big: 20px;
     --fs-regular: 16px;
@@ -70,6 +72,11 @@ h4,
 h5,
 h6 {
     margin: 0;
+}
+
+h2 {
+    font-weight: var(--fw-bold);
+    font-size: var(--h2-size);
 }
 
 h3 {
