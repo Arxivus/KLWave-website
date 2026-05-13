@@ -1,0 +1,33 @@
+.caseBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.titleBlock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.caseDescr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: var(--fs-regular);
+}
+
+.caseClientText {
+    color: var(--fc-secondary);
+}
+
+.caseImage {
+    width: 100%;
+    border-radius: 32px;
+    box-shadow: 0px 3px 14.3px 0px rgba(0, 0, 0, 0.15);
+}
+
+.caseBtn {
+    align-self: center;
+    padding: 14px 76px;
+}

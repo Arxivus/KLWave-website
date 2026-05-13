@@ -1,4 +1,6 @@
 .card {
+    max-width: 384px;
+    height: 100%;
     display: inline-flex;
     align-items: flex-start;
     align-self: flex-start;
@@ -82,6 +84,26 @@
     line-height: 1.5;
     margin: 0;
 }
+
+.iconWithTitle {
+    max-width: 378px;
+    flex-direction: column;
+}
+
+.titleArea {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.iconWithTitle p {
+    font-size: var(--fs-big);
+}
+
+.iconWithTitle .description {
+    font-size: var(--fs-regular);
+}
+
 
 @media (max-width: 480px) {
     .card {

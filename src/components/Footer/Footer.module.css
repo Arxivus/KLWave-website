@@ -1,4 +1,5 @@
 footer {
+    margin-top: var(--section-gap);
     border-top: 2px solid var(--bg-secondary);
 }
 
