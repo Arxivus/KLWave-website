@@ -8,12 +8,12 @@ import { ReactComponent as Check } from '@assets/icons/Check.svg';
 import Card from '@components/Card/Card';
 
 const activityTypes = [
-    { name: 'ОКВЭД 62.01', text: 'Разработка компьютерного программного обеспечения' },
-    { name: 'ОКВЭД 58.29', text: 'Издание прочих программных продуктов' },
-    { name: 'ОКВЭД 62.02', text: 'Деятельность консультативная и работы в области компьютерных технологий' },
-    { name: 'ОКВЭД 62.09', text: 'Деятельность, связанная с использованием вычислительной техники и информационных технологий' },
-    { name: 'ОКВЭД 63.11.1', text: 'Деятельность по созданию и использованию баз данных и информационных ресурсов' },
-    { name: 'ОКВЭД 63.12', text: 'Деятельность web-порталов' },
+    { name: 'ОКВЭД 62.01', url: 'https://companies.rbc.ru/okved/62.01/', text: 'Разработка компьютерного программного обеспечения' },
+    { name: 'ОКВЭД 58.29', url: 'https://companies.rbc.ru/okved/58.29/', text: 'Издание прочих программных продуктов' },
+    { name: 'ОКВЭД 62.02', url: 'https://companies.rbc.ru/okved/62.02/', text: 'Деятельность консультативная и работы в области компьютерных технологий' },
+    { name: 'ОКВЭД 62.09', url: 'https://companies.rbc.ru/okved/62.09/', text: 'Деятельность, связанная с использованием вычислительной техники и информационных технологий' },
+    { name: 'ОКВЭД 63.11.1', url: 'https://companies.rbc.ru/okved/63.11.1/', text: 'Деятельность по созданию и использованию баз данных и информационных ресурсов' },
+    { name: 'ОКВЭД 63.12',  url: 'https://companies.rbc.ru/okved/63.12/', text: 'Деятельность web-порталов' },
 ]
 
 
@@ -31,7 +31,7 @@ const AboutCompanyPage = () => {
                         {activityTypes.map(type => (
                             <li className={styles.activityType}>
                                 <span>{type.name}</span>
-                                <a>{type.text}</a>
+                                <a href={type.url}>{type.text}</a>
                             </li>
                         ))
                         }

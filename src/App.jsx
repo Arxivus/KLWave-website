@@ -9,9 +9,10 @@ function App() {
 
   return (
       <Layout>
-        <HeroSection></HeroSection>
+        {/* <HeroSection></HeroSection>
         <WhyAreWe></WhyAreWe>
-        <CompanyCasesSection></CompanyCasesSection>
+        <CompanyCasesSection></CompanyCasesSection> */}
+        <AboutCompanyPage></AboutCompanyPage>
       </Layout>
   )
 }
