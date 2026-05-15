@@ -9,9 +9,7 @@
     --fc-primary: #2D2E2E;
     --fc-secondary: #6B6E6E;
 
-    --fc-title-secondary: #74A0ED;
-
-    --font-regular: "Inter";
+    --font-regular: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --fs-big: 20px;
     --fs-regular: 16px;
     --fs-small: 14px;
@@ -25,6 +23,7 @@
 
     --bg-primary: #0553DB;
     --bg-secondary: #D7E6FD;
+    --bg-air-blue: #74A0ED;
 
     --fc-error: #E53935;
     --bg-error: #FFF2F2;
@@ -91,6 +90,9 @@ div {
 body {
     color: var(--fc-primary);
     font-family: var(--font-regular);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     margin: 0;
     min-height: 100vh;
 }
