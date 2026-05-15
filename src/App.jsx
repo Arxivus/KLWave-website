@@ -3,14 +3,16 @@ import WhyAreWe from './components/WhyAreWe/WhyAreWe'
 import HeroSection from '@components/HeroSection/HeroSection'
 import Layout from './components/Layout/Layout'
 import CompanyCasesSection from '@components/CompanyCasesSection/CompanyCasesSection'
+import ListServicesPage from "@pages/ListServicesPage/ListServicesPage";
 
 function App() {
 
   return (
       <Layout>
-        <HeroSection></HeroSection>
+        {/* <HeroSection></HeroSection>
         <WhyAreWe></WhyAreWe>
-        <CompanyCasesSection></CompanyCasesSection>
+        <CompanyCasesSection></CompanyCasesSection> */}
+        <ListServicesPage />
       </Layout>
   )
 }

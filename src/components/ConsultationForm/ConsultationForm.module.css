@@ -1,0 +1,46 @@
+.consultationContainer {
+    display: flex;
+    gap: 32px;
+}
+
+.textWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 486px;
+}
+
+.title {
+    font-size: var(--h2-size);
+    font-weight: var(--fw-bold);
+    line-height: 56px;
+}
+
+.subtitle {
+    font-size: var(--fs-regular);
+    line-height: 24px;
+}
+
+.benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.benefits li {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.form {
+    height: 100%;
+}
+
+.form button {
+    padding: 12px 0;
+}

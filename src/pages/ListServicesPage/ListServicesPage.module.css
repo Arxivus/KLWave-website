@@ -1,0 +1,93 @@
+.servicesBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 64px; 
+}
+
+.servicesBlock h2 {
+    font-size: var(--h2-size);
+    font-weight: var(--fw-bold);
+    line-height: 56px;
+    margin-bottom: 32px;
+}
+
+.servicesText {
+    font-size: 20px;
+    font-weight: var(--fw-medium);
+    line-height: 28px;
+}
+
+.servicesText1 {
+    color: var(--fc-primary);
+    margin-bottom: 8px;
+}
+
+.servicesText2 {
+    color: var(--fc-secondary);
+}
+
+.serviceCards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 32px;
+}
+
+.serviceCard {
+    margin: 0;
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; 
+}
+
+.cardIconContainer {
+    width: 48px;
+    height: 48px;
+    background-color: var(--bg-air-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.serviceCard h3 {
+    font-size: 32px;
+    line-height: 40px;
+    margin-bottom: 4px;
+}
+
+.serviceCard p {
+    color: var(--fc-primary);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.serviceCard button p {
+    padding: 12px 0px;
+    font-size: var(--fs-regular);
+    color: var(--bg-primary);
+}
+
+.serviceCard button svg path {
+    stroke: var(--bg-primary);
+}
+
+.workProcessTitle {
+    font-size: 32px;
+    line-height: 40px;
+    color: var(--fc-primary);
+    margin-bottom: 16px;
+}
+
+.workProcessDescription {
+    color: var(--fc-secondary);
+    font-size: 20px;
+    font-weight: var(--fw-medium);
+    line-height: 28px;
+}
+

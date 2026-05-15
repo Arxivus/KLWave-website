@@ -1,7 +1,7 @@
 .form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
     padding: 24px;
     background-color: var(--bg-secondary);
     border-radius: 16px;
@@ -12,7 +12,11 @@
 
 .row {
     display: flex;
-    gap: 12px;
+    gap: 16px;
+}
+
+button {
+    margin-top: 16px;
 }
 
 @media (max-width: 560px) {
