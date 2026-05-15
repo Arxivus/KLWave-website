@@ -1,5 +1,5 @@
-import { ReactComponent as ArrowLeftSvg } from "../../../assets/svg/ArrowLeft.svg";
-import { ReactComponent as ArrowRightSvg } from "../../../assets/svg/ArrowRight.svg";
+import { ReactComponent as ArrowLeftSvg } from "@assets/icons/ArrowLeft.svg";
+import { ReactComponent as ArrowRightSvg } from "@assets/icons/ArrowRight.svg";
 import { BUTTON_ARROW_ORIENTATION } from "../../constants/buttonArrowOrientation";
 import styles from "./ButtonComponent.module.css";
 

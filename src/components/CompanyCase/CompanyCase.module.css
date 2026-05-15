@@ -1,13 +1,23 @@
 .caseBlock {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 32px;
 }
 
 .titleBlock {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+}
+
+.titleLeft {
+    display: flex;
+    align-items: center;
     gap: 8px;
+}
+
+.titleLeft h3 {
+    font-size: 32px;
 }
 
 .caseDescr {
@@ -15,19 +25,24 @@
     flex-direction: column;
     gap: 8px;
     font-size: var(--fs-regular);
+    line-height: 24px;
+}
+
+.caseDescr p:first-child {
+    font-weight: var(--fw-medium);
 }
 
 .caseClientText {
     color: var(--fc-secondary);
 }
 
+.caseBtn {
+    padding-block: 14px;
+}
+
 .caseImage {
     width: 100%;
     border-radius: 32px;
-    box-shadow: 0px 3px 14.3px 0px rgba(0, 0, 0, 0.15);
-}
-
-.caseBtn {
-    align-self: center;
-    padding: 14px 76px;
+    box-shadow: 7px 2px 7.2px 0px #00000082;
+    margin-top: 4px;
 }

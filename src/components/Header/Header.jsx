@@ -7,7 +7,7 @@ import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 export const tabs = [
     { name: 'Главная', path: '' },
     { name: 'Рассчитать стоимость', path: '' },
-    { name: 'Кейсы', path: '' },
+    { name: 'Кейсы', path: '/cases' },
     { name: 'Услуги', path: '' },
     { name: 'О компании', path: '' },
     { name: 'Контакты', path: '' },

@@ -1,5 +1,5 @@
 import styles from "./Input.module.css";
-import { ReactComponent as Warning } from "../../../assets/svg/Warning.svg";
+import { ReactComponent as Warning } from "@assets/icons/Warning.svg";
 
 /**
  * @param {string} value - текущее значение поля
