@@ -61,18 +61,18 @@ const AccordionCard = ({
                         .join(" ")}
                 >
                     <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
+                        width="19"
+                        height="11"
+                        viewBox="0 0 19 11"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                     >
                         <path
-                            d="M5 8L10 13L15 8"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+                            d="M1.16602 9.33366L9.33268 1.16699L17.4994 9.33366"
+                            stroke="#2D2E2E"
+                            stroke-width="2.33333"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
                         />
                     </svg>
                 </span>
