@@ -1,0 +1,98 @@
+.companySection {
+    display: flex;
+    flex-direction: column;
+    gap: 128px;
+}
+
+.aboutCompany {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+}
+
+.aboutCompany p {
+    font-size: 32px;
+    font-weight: var(--fw-bold);
+    color: var(--fc-secondary);
+}
+
+.activityTypes {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.activityTypesList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.activityType {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.activityType span {
+    padding: 4px 11px;
+    border: 1px solid var(--fc-secondary);
+    border-radius: 8px;
+    color: var(--fc-secondary);
+}
+
+.activityType a {
+    color: var(--fc-title-secondary);
+    font-size: var(--fs-big);
+    font-weight: var(--fw-bold);
+    text-decoration: underline;
+}
+
+.companyTeam {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+}
+
+.companyTeamTitle {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.companyTeamTitle p {
+    line-height: 150%;
+}
+
+.companyMembers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+}
+
+.teamAdvantages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.advantageCard {
+    width: 100%;
+}
+
+.advantageCard [class*="title"] {
+    font-size: var(--fs-big);
+}
+
+.advantageCard [class*="description"] {
+    font-size: var(--fs-regular);
+}
+
+.companyName {
+    color: var(--fc-primary);
+}
