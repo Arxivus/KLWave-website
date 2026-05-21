@@ -1,0 +1,185 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding: 48px 0;
+}
+
+.page h1 {
+    margin: 0;
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.introBold {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-bold);
+    color: var(--fc-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.introText {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
+    color: var(--fc-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.heroImage {
+    width: 100%;
+    border-radius: var(--br-radius-main);
+    display: block;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.section h3 {
+    margin: 0;
+}
+
+.accordionList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Как мы работали */
+
+.stepsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stepBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    color: #74a0ed;
+    font-size: 36px;
+    font-weight: var(--fw-bold);
+    flex-shrink: 0;
+}
+
+.stepTitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-bold);
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+.stepDescription {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--fc-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Кому подходит такое решение */
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Демонстрация решения */
+
+.demoSubtitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-bold);
+    color: var(--fc-primary);
+    margin: -16px 0 0;
+    line-height: 1.6;
+}
+
+.demoContainer {
+    background-color: #1e2237;
+    border-radius: var(--br-radius-main);
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+
+.demoContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.demoButtonWrapper {
+    display: flex;
+    justify-content: center;
+    width: 516px;
+}
+
+.warningCard {
+    background-color: #272b3f;
+    border: 1.5px solid #f9a825;
+    border-radius: var(--br-radius);
+    padding: 20px 24px;
+    width: 516px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.warningHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.warningTitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-bold);
+    color: #ffffff;
+    margin: 0;
+}
+
+.warningIcon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #f9a825;
+}
+
+.warningText {
+    font-size: var(--fs-small);
+    color: #b0b3c1;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ctaButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
