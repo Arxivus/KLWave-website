@@ -3,7 +3,8 @@ import WhyAreWe from './components/WhyAreWe/WhyAreWe'
 import HeroSection from '@components/HeroSection/HeroSection'
 import Layout from './components/Layout/Layout'
 import CompanyCasesSection from '@components/CompanyCasesSection/CompanyCasesSection'
-import AboutCompanyPage from '@pages/AboutCompanyPage/AboutCompanyPage'
+import ListServicesPage from "@pages/ListServicesPage/ListServicesPage";
+import BiometricModulesPage from "@pages/cases/BiometricModulesPage/BiometricModulesPage";
 
 function App() {
 
@@ -11,8 +12,9 @@ function App() {
       <Layout>
         {/* <HeroSection></HeroSection>
         <WhyAreWe></WhyAreWe>
-        <CompanyCasesSection></CompanyCasesSection> */}
-        <AboutCompanyPage></AboutCompanyPage>
+        <CompanyCasesSection></CompanyCasesSection>
+        <ListServicesPage /> */}
+        <BiometricModulesPage />
       </Layout>
   )
 }
