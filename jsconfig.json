@@ -7,7 +7,7 @@
         "@assets/*": ["assets/*"],
         "@pages/*": ["pages/*"],
         "@constants/*": ["constants/*"],
-        "@utils": ["/src/utils"]
+        "@utils/*": ["utils/*"]
       }
     }
 }

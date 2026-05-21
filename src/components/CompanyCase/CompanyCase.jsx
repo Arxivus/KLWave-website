@@ -8,6 +8,7 @@ const CompanyCase = ({
     caseDescr,
     aboutClientText,
     children,
+    onClick
 }) => {
     return (
         <div className={styles.caseBlock}>
@@ -20,6 +21,7 @@ const CompanyCase = ({
                     className={styles.caseBtn}
                     isSecondStyleUsed={true}
                     arrowOrientation={"right"}
+                    onClick={onClick}
                 >
                     Подробнее о кейсе
                 </ButtonComponent>

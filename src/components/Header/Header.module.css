@@ -33,3 +33,12 @@ header {
     font-size: var(--fs-regular);
     font-weight: var(--fw-medium);
 }
+
+.navItem {
+    color: var(--fc-primary);
+    transition: color var(--anim-transition);
+}
+
+.navItemActive {
+    color: var(--bg-primary);
+}

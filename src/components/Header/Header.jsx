@@ -1,19 +1,40 @@
 import styles from './Header.module.css'
-import { Link } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { ReactComponent as Login } from '@assets/icons/Login.svg'
 import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
+import { ROUTER } from "@utils/router-path";
+
+const matchesPathSegment = (pathname, segment) => {
+    const prefix = `/${segment}`;
+    return pathname === prefix || pathname.startsWith(`${prefix}/`);
+};
+
+const isTabActive = (tab, { pathname }) => {
+    if (matchesPathSegment(pathname, tab.path)) {
+        return true;
+    }
+    return (tab.alsoActiveOn ?? []).some((segment) =>
+        matchesPathSegment(pathname, segment),
+    );
+};
 
 export const tabs = [
-    { name: 'Главная', path: '' },
-    { name: 'Рассчитать стоимость', path: '' },
-    { name: 'Кейсы', path: '/cases' },
-    { name: 'Услуги', path: '' },
-    { name: 'О компании', path: '' },
-    { name: 'Контакты', path: '' },
+    { name: 'Главная', path: ROUTER.INDEX.children.MAIN },
+    { name: 'Рассчитать стоимость', path: ROUTER.INDEX.children.CALCULATE_COST },
+    {
+        name: 'Кейсы',
+        path: ROUTER.INDEX.children.CASES,
+        alsoActiveOn: [ROUTER.CASES_DETAIL.path],
+    },
+    { name: 'Услуги', path: ROUTER.INDEX.children.SERVICES },
+    { name: 'О компании', path: ROUTER.INDEX.children.ABOUT_COMPANY },
+    { name: 'Контакты', path: ROUTER.INDEX.children.CONTACTS },
 ]
 
 const Header = () => {
+    const { pathname } = useLocation();
+
     return (
         <header>
             <div className='container'>
@@ -30,13 +51,17 @@ const Header = () => {
                     <nav className={styles.navList}>
                         {
                             tabs.map((tab, index) => (
-                                <Link
-                                    to={tab.path}
+                                <NavLink
+                                    to={`/${tab.path}`}
                                     key={index}
-                                    className={styles.navItem}
+                                    className={
+                                        isTabActive(tab, { pathname })
+                                            ? `${styles.navItem} ${styles.navItemActive}`
+                                            : styles.navItem
+                                    }
                                 >
                                     {tab.name}
-                                </Link>
+                                </NavLink>
                             ))
                         }
                     </nav>
