@@ -42,7 +42,7 @@ const BiometricModulesPage = () => {
                         <div className={styles.aboutCard}>
                             <p className={`${styles.text} ${styles.textBold}`}>Model P помогает автоматизировать идентификацию людей при входе в офисы, 
                                 здания, сервисные зоны или при удалённой проверке личности.</p>
-                            <p className={styles.text}>Модуль подходит для компаний, которым важно быстро и безопасно подтверждать личность 
+                            <p className={`${styles.text} ${styles.textGray}`}>Модуль подходит для компаний, которым важно быстро и безопасно подтверждать личность 
                                 клиента или сотрудника без оператора и лишней ручной проверки.</p>
                         </div>
 
@@ -82,7 +82,7 @@ const BiometricModulesPage = () => {
                         <h3 className={styles.cardTitle}>Model C — транспорт</h3>
                         <div className={styles.aboutCard}>
                             <p className={`${styles.text} ${styles.textBold}`}>Model C устанавливается в транспортное средство и помогает контролировать, кто находится за рулём.</p>
-                            <p className={styles.text}>Модуль подходит для транспортных компаний, автопарков, логистики, общественного и коммерческого транспорта.</p>
+                            <p className={`${styles.text} ${styles.textGray}`}>Модуль подходит для транспортных компаний, автопарков, логистики, общественного и коммерческого транспорта.</p>
                         </div>
 
                         <ul className={styles.benefitsCard}>
@@ -122,7 +122,7 @@ const BiometricModulesPage = () => {
                         <div className={styles.aboutCard}>
                             <p className={`${styles.text} ${styles.textBold}`}>Model M помогает сотрудникам безопасно входить в 
                                 корпоративные программы, ноутбуки, планшеты и компьютеры без использования логина и пароля.</p>
-                            <p className={styles.text}>Модуль подходит компаниям, где важно контролировать доступ к 
+                            <p className={`${styles.text} ${styles.textGray}`} >Модуль подходит компаниям, где важно контролировать доступ к 
                                 внутренним системам и фиксировать события входа.</p>
                         </div>
 
@@ -143,6 +143,18 @@ const BiometricModulesPage = () => {
                     </div>
                 </li>
             </ul>
+
+            <div className={`${styles.services}`}>
+                <h3 className={styles.servicesTitle}>Наши услуги</h3>
+                <p className={`${styles.textServices} ${styles.textBold}  ${styles.textGray}`}>В этом разделе вы сможете ознакомиться со всем списком услуг, 
+                    которые мы предоставляем. А также рассчитать примерную стоимость решения конкретно под ваши задачи</p>
+                <ButtonComponent
+                    isContentCentered={true}
+                    size='sm'
+                >
+                    Перейти к списку услуг
+                </ButtonComponent>
+            </div>
         </div>
     )
 }
