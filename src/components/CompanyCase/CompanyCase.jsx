@@ -1,14 +1,28 @@
-import styles from './CompanyCase.module.css'
-import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
-import { ReactComponent as SuitcaseIcon } from '@assets/icons/Suitcase.svg';
+import styles from "./CompanyCase.module.css";
+import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
+import { ReactComponent as SuitcaseIcon } from "@assets/icons/Suitcase.svg";
 
-const CompanyCase = ({ caseImageUrl, caseTitle, caseDescr, aboutClientText, buttonText, children }) => {
-
+const CompanyCase = ({
+    caseImageUrl,
+    caseTitle,
+    caseDescr,
+    aboutClientText,
+    children,
+}) => {
     return (
         <div className={styles.caseBlock}>
             <div className={styles.titleBlock}>
-                <SuitcaseIcon></SuitcaseIcon>
-                <h3>{caseTitle}</h3>
+                <div className={styles.titleLeft}>
+                    <SuitcaseIcon />
+                    <h3>{caseTitle}</h3>
+                </div>
+                <ButtonComponent
+                    className={styles.caseBtn}
+                    isSecondStyleUsed={true}
+                    arrowOrientation={"right"}
+                >
+                    Подробнее о кейсе
+                </ButtonComponent>
             </div>
             <div className={styles.caseDescr}>
                 <p>{caseDescr}</p>
@@ -19,16 +33,9 @@ const CompanyCase = ({ caseImageUrl, caseTitle, caseDescr, aboutClientText, butt
                 className={styles.caseImage}
                 alt="Изображение к реализованному кейсу"
             />
-                {children}
-            <ButtonComponent
-                className={styles.caseBtn}
-                isSecondStyleUsed={true}
-                arrowOrientation={'right'}
-            >
-                {buttonText}
-            </ButtonComponent>
+            {children}
         </div>
-    )
-}
+    );
+};
 
-export default CompanyCase
+export default CompanyCase;
