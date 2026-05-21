@@ -1,0 +1,54 @@
+.faqPage {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+}
+
+.faqPage p,
+.faqPage li {
+    color: var(--fc-primary);
+}
+
+.faqHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.faqHeader h1 {
+    margin: 0;
+}
+
+.faqHeader p {
+    font-size: var(--fs-big);
+    font-weight: var(--fw-bold);
+    margin: 0;
+    max-width: 900px;
+}
+
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+p.answerText {
+    margin: 0 !important;
+}
+
+.answerText:last-child {
+    margin-bottom: 0;
+}
+
+.answerList {
+    margin: 4px 0 0 9px;
+    padding-left: 20px;
+}
+
+.answerList li {
+    margin-bottom: 4px;
+}
+
+.answerList li:last-child {
+    margin-bottom: 0;
+}
