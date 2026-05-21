@@ -16,8 +16,6 @@ const activityTypes = [
     { name: 'ОКВЭД 63.12',  url: 'https://companies.rbc.ru/okved/63.12/', text: 'Деятельность web-порталов' },
 ]
 
-
-
 const AboutCompanyPage = () => {
 
     return (

@@ -1,6 +1,7 @@
 import styles from './Footer.module.css'
 import { Link } from 'react-router-dom'
 import { tabs } from '../Header/Header'
+import { ROUTER } from "@utils/router-path";
 
 const Footer = () => {
 
@@ -82,8 +83,12 @@ const Footer = () => {
                         <div className={styles.footerBlock}>
                             <h3 className={styles.blockTitle}>Информация</h3>
                             <div className={styles.blockList}>
-                                <p>Политика конфиденциальности</p>
-                                <p>FAQ</p>
+                                <Link to={ROUTER.PRIVACY_POLICY.path}>
+                                    <p>Политика конфиденциальности</p>
+                                </Link>
+                                <Link to={ROUTER.FAQ.path}>
+                                    <p>FAQ</p>
+                                </Link>
                             </div>
                         </div>
 

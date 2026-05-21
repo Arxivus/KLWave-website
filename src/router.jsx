@@ -1,0 +1,69 @@
+import {
+    createBrowserRouter,
+} from "react-router-dom";
+
+import { ROUTER } from "@utils/router-path";
+import Layout from '@components/Layout/Layout';
+import ListServicesPage from '@pages/ListServicesPage/ListServicesPage';
+import CompanyCasesPage from '@pages/CompanyCasesPage/CompanyCasesPage';
+import AboutCompanyPage from '@pages/AboutCompanyPage/AboutCompanyPage';
+import MainPage from '@pages/MainPage/MainPage';
+import BiometricModulesPage from '@pages/Cases/BiometricModulesPage/BiometricModulesPage';
+import AnalyticsZolotoyPage from '@pages/Cases/AnalyticsZolotoyPage/AnalyticsZolotoyPage';
+import LogisticsAppPage from '@pages/Cases/LogisticsAppPage/LogisticsAppPage';
+import PrivacyPolicyPage from '@pages/PrivacyPolicyPage/PrivacyPolicyPage';
+import FAQPage from '@pages/FAQPage/FAQPage';
+
+export const router = createBrowserRouter([
+    {
+        element: <Layout />,
+        children: [
+            {
+                path: ROUTER.INDEX.path,
+                children: [
+                    {
+                        path: ROUTER.INDEX.children.MAIN,
+                        element: <MainPage />
+                    },
+                    {
+                        path: ROUTER.INDEX.children.CASES,
+                        element: <CompanyCasesPage />
+                    },
+                    {
+                        path: ROUTER.INDEX.children.SERVICES,
+                        element: <ListServicesPage /> 
+                    },
+                    {
+                        path: ROUTER.INDEX.children.ABOUT_COMPANY,
+                        element: <AboutCompanyPage /> 
+                    },
+                ]
+            },
+            {
+                path: ROUTER.CASES_DETAIL.path,
+                children: [
+                    {
+                        path: ROUTER.CASES_DETAIL.children.ANALYSIS,
+                        element: <AnalyticsZolotoyPage />
+                    },
+                    {
+                        path: ROUTER.CASES_DETAIL.children.LOGISTIC,
+                        element: <LogisticsAppPage />
+                    },
+                    {
+                        path: ROUTER.CASES_DETAIL.children.BIOMETRICS,
+                        element: <BiometricModulesPage /> 
+                    }
+                ]
+            },
+            {
+                path: ROUTER.PRIVACY_POLICY.path,
+                element: <PrivacyPolicyPage />
+            },
+            {
+                path: ROUTER.FAQ.path,
+                element: <FAQPage />
+            }
+        ]
+    }
+])
