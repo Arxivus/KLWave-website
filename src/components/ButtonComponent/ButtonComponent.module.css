@@ -61,10 +61,11 @@
 
 .small .textContent {
     font-size: var(--fs-regular);
+    line-height: 24px;
 }
 
 .textContent {
-    font-size: 20px;
+    font-size: 26px;
     color: var(--bg-primary);
     text-wrap: nowrap;
     font-weight: var(--fw-medium);

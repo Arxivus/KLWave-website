@@ -59,6 +59,44 @@
     color: var(--fc-error);
 }
 
+.input:not(:placeholder-shown) {
+    border-color: var(--fc-secondary);
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.iconWrapper {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    right: 16px;
+    top: 15px;
+}
+
+.iconWrapper svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.1s ease;
+}
+
+.iconWrapper svg path {
+    stroke: var(--br-default);
+}
+
+.input:not(:placeholder-shown) + .iconWrapper svg path {
+    stroke: var(--bg-primary);
+}
+
+.iconWrapper:active svg {
+    transform: scale(0.8);
+}
+
 @media (max-width: 768px) {
     .input {
         font-size: var(--fs-small);

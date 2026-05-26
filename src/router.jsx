@@ -13,6 +13,9 @@ import AnalyticsZolotoyPage from '@pages/Cases/AnalyticsZolotoyPage/AnalyticsZol
 import LogisticsAppPage from '@pages/Cases/LogisticsAppPage/LogisticsAppPage';
 import PrivacyPolicyPage from '@pages/PrivacyPolicyPage/PrivacyPolicyPage';
 import FAQPage from '@pages/FAQPage/FAQPage';
+import PersonalAccountLayout from '@components/PersonalAccountLayout/PersonalAccountLayout';
+import PersonalAccountPage from '@pages/PersonalAccountPage/PersonalAccountPage';
+import ApplicationsPage from '@pages/ApplicationsPage/ApplicationsPage';
 
 export const router = createBrowserRouter([
     {
@@ -22,7 +25,7 @@ export const router = createBrowserRouter([
                 path: ROUTER.INDEX.path,
                 children: [
                     {
-                        path: ROUTER.INDEX.children.MAIN,
+                        index: true,
                         element: <MainPage />
                     },
                     {
@@ -64,6 +67,20 @@ export const router = createBrowserRouter([
                 path: ROUTER.FAQ.path,
                 element: <FAQPage />
             }
+        ]
+    },
+    {
+        path: ROUTER.PERSONAL_ACCOUNT.path,
+        element: <PersonalAccountLayout />,
+        children: [
+            {
+                index: true,
+                element: <PersonalAccountPage />
+            },
+            {
+                path: ROUTER.PERSONAL_ACCOUNT.children.APPLICATIONS,
+                element: <ApplicationsPage />
+            },
         ]
     }
 ])

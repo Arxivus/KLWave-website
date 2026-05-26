@@ -2,7 +2,6 @@ export const ROUTER = {
     INDEX: {
         path: "/",
         children: {
-            MAIN: "main",
             CALCULATE_COST: "calculate-cost",
             CASES: "cases",
             SERVICES: "services",
@@ -24,4 +23,10 @@ export const ROUTER = {
     FAQ: {
         path: "faq",
     },
+    PERSONAL_ACCOUNT: {
+        path: "personal-account",
+        children: {
+            APPLICATIONS: "applications",
+        },
+    }
 };
