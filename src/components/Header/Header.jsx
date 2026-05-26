@@ -6,7 +6,8 @@ import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 import { ROUTER } from "@utils/router-path";
 
 const matchesPathSegment = (pathname, segment) => {
-    const prefix = `/${segment}`;
+    const prefix = segment.startsWith('/') ? segment : `/${segment}`;
+
     return pathname === prefix || pathname.startsWith(`${prefix}/`);
 };
 
@@ -20,7 +21,7 @@ const isTabActive = (tab, { pathname }) => {
 };
 
 export const tabs = [
-    { name: 'Главная', path: ROUTER.INDEX.children.MAIN },
+    { name: 'Главная', path: ROUTER.INDEX.path },
     { name: 'Рассчитать стоимость', path: ROUTER.INDEX.children.CALCULATE_COST },
     {
         name: 'Кейсы',

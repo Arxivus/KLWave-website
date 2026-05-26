@@ -1,0 +1,68 @@
+.personalAccountPage {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.profileHeader {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    text-align: center;
+    min-height: 56px;
+}
+
+.userName {
+    font-weight: var(--fw-bold);
+    font-size: var(--h2-size);
+    line-height: 56px;
+}
+
+.profilePhoto {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--bg-primary);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-big);
+    line-height: 28px;
+}
+
+.divider {
+    width: 100%;
+    height: 2px;
+    background: var(--bg-secondary);
+}
+
+.title {
+    font-weight: var(--fw-bold);
+    font-size: var(--h3-size);
+    line-height: 40px;
+    color: var(--fc-secondary);
+    margin-bottom: 16px;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 395px;
+}
+
+.customLabel {
+    color: var(--fc-primary);
+    font-size: var(--fs-regular);
+    line-height: 24px;
+    font-weight: var(--fw-medium);
+}
+
+.containerButton {
+    max-width: 395px;
+    margin-top: 36px;
+    display: flex;
+    gap: 16px;
+}
