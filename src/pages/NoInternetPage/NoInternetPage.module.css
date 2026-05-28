@@ -1,0 +1,55 @@
+.noInternetPage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 70px;
+}
+
+.noInternetDecoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    margin-bottom: 50px;
+}
+
+.errorCode {
+    font-size: 96px;
+    line-height: 96px;
+    font-weight: var(--fw-bold);
+    background: linear-gradient(270deg, #50C4F1 0%, #174BF9 100%);
+    color: transparent;
+    background-clip: text;
+}
+
+.titleMessage {
+    line-height: 40px;
+    color: var(--fc-primary);
+    margin-bottom: 8px;
+}
+
+.textMessage {
+    max-width: 550px;
+    font-size: var(--fs-big);
+    line-height: 28px;
+    font-weight: var(--fw-medium);
+    color: var(--fc-secondary);
+}
+
+.noConnectionImage {
+    margin-top: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-height: 930px) {
+    .noInternetDecoration {
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+}
+

@@ -28,5 +28,8 @@ export const ROUTER = {
         children: {
             APPLICATIONS: "applications",
         },
+    },
+    NOTFOUND: {
+        path: "*"
     }
 };
