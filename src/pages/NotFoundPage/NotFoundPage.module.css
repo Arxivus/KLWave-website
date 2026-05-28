@@ -1,0 +1,78 @@
+.notFoundPage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 70px 0;
+}
+
+.notFoundDecoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+}
+
+.errorCode {
+    font-size: 144px;
+    line-height: 144px;
+    font-weight: var(--fw-bold);
+    background: linear-gradient(270deg, #50C4F1 0%, #174BF9 100%);
+    color: transparent;
+    background-clip: text;
+}
+
+.titleMessage {
+    line-height: 40px;
+    color: var(--fc-primary);
+    margin-bottom: 8px;
+}
+
+.textMessage {
+    max-width: 550px;
+    font-size: var(--fs-big);
+    line-height: 28px;
+    font-weight: var(--fw-medium);
+    color: var(--fc-secondary);
+}
+
+.containerButton {
+    display: flex;
+    gap: 16px;
+}
+
+.bottomDecoration {
+    position: relative;
+    width: 100%;
+    margin-top: auto;
+}
+
+.tumbleweed {
+    position: absolute;
+    left: 10%;
+    bottom: 8px;
+}
+
+.divider {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--succes-color);
+}
+
+@media (max-height: 930px) {
+    .notFoundPage {
+        padding-top: 30px;
+    }
+
+    .notFoundDecoration {
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .tumbleweed {
+        height: 190px;
+    }
+}

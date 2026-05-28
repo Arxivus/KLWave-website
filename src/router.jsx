@@ -16,6 +16,8 @@ import FAQPage from '@pages/FAQPage/FAQPage';
 import PersonalAccountLayout from '@components/PersonalAccountLayout/PersonalAccountLayout';
 import PersonalAccountPage from '@pages/PersonalAccountPage/PersonalAccountPage';
 import ApplicationsPage from '@pages/ApplicationsPage/ApplicationsPage';
+import NotFoundPage from '@pages/NotFoundPage/NotFoundPage';
+import NoInternetPage from '@pages/NoInternetPage/NoInternetPage';
 
 export const router = createBrowserRouter([
     {
@@ -82,5 +84,9 @@ export const router = createBrowserRouter([
                 element: <ApplicationsPage />
             },
         ]
-    }
+    },
+    {
+        path: ROUTER.NOTFOUND.path,
+        element: <NotFoundPage />,
+    },
 ])
