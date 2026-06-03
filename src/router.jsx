@@ -13,8 +13,13 @@ import AnalyticsZolotoyPage from '@pages/Cases/AnalyticsZolotoyPage/AnalyticsZol
 import LogisticsAppPage from '@pages/Cases/LogisticsAppPage/LogisticsAppPage';
 import PrivacyPolicyPage from '@pages/PrivacyPolicyPage/PrivacyPolicyPage';
 import FAQPage from '@pages/FAQPage/FAQPage';
+import RegisterPage from '@pages/RegisterPage/RegisterPage';
 
 export const router = createBrowserRouter([
+    {
+        path: ROUTER.REGISTER.path,
+        element: <RegisterPage />,
+    },
     {
         element: <Layout />,
         children: [

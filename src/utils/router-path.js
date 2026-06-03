@@ -24,4 +24,7 @@ export const ROUTER = {
     FAQ: {
         path: "faq",
     },
+    REGISTER: {
+        path: "register",
+    },
 };
