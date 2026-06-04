@@ -1,0 +1,38 @@
+.navList {
+    display: flex;
+    justify-content: space-between;
+}
+
+.navItem {
+    display: flex;
+    justify-content: space-between;
+    border-radius: 8px;
+    border: 1px solid var(--fc-secondary);
+    padding: 8px;
+    line-height: 16px;
+    font-size: 12px;
+    font-weight: var(--fw-regular);
+    gap: 4px;
+}
+
+.numberLink {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--fc-secondary);
+}
+
+.active {
+    background-color: var(--bg-primary);
+    color: var(--fc-btn-primary);
+    border: none;
+}
+
+.active .numberLink {
+    background-color: var(--fc-btn-primary);
+    color: var(--bg-primary);
+    border: none;
+}

@@ -69,6 +69,7 @@ const Header = () => {
                     <ButtonComponent
                         icon={<LoginBtn/>}
                         arrowOrientation={'right'}
+                        size='sm'
                     >
                         Войти в сервис
                     </ButtonComponent>

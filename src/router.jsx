@@ -17,7 +17,9 @@ import PersonalAccountLayout from '@components/PersonalAccountLayout/PersonalAcc
 import PersonalAccountPage from '@pages/PersonalAccountPage/PersonalAccountPage';
 import ApplicationsPage from '@pages/ApplicationsPage/ApplicationsPage';
 import NotFoundPage from '@pages/NotFoundPage/NotFoundPage';
-import NoInternetPage from '@pages/NoInternetPage/NoInternetPage';
+import LogisticsDemoPage from '@pages/Demo/LogisticsDemoPage/LogisticsDemoPage';
+import DemoLayout from '@components/DemoLayout/DemoLayout';
+import LogisticDemoCompleted from '@components/LogisticDemoCompleted/LogisticDemoCompleted';
 
 export const router = createBrowserRouter([
     {
@@ -70,6 +72,29 @@ export const router = createBrowserRouter([
                 element: <FAQPage />
             }
         ]
+    },
+    {
+        element: <DemoLayout />,
+        children: [
+            {
+                path: ROUTER.DEMO.path,
+                children: [
+                    {
+                        path: ROUTER.DEMO.children.LOGISTIC_DEMO.path,
+                        children: [
+                            {
+                                path: ":step",
+                                element: <LogisticsDemoPage />,
+                            },
+                            {
+                                path: ROUTER.DEMO.children.LOGISTIC_DEMO.children.LOGISTIC_DEMO_COMPLETED,
+                                element: <LogisticDemoCompleted />,
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
     },
     {
         path: ROUTER.PERSONAL_ACCOUNT.path,

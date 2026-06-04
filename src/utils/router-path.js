@@ -17,6 +17,17 @@ export const ROUTER = {
             BIOMETRICS: "biometrics",
         },
     },
+    DEMO: {
+        path: "demo",
+        children: {
+            LOGISTIC_DEMO: {
+                path: "logistic-demo",
+                children: {
+                    LOGISTIC_DEMO_COMPLETED: "completed",
+                }
+            },
+        }
+    },
     PRIVACY_POLICY: {
         path: "privacy-policy",
     },
