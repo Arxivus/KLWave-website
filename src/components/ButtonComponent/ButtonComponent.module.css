@@ -64,7 +64,18 @@
     line-height: 24px;
 }
 
+.middle {
+    height: 52px;
+}
+
+.middle .textContent {
+    font-size: var(--fs-big);
+    line-height: 28px;
+    font-weight: var(--fw-medium);
+}
+
 .textContent {
+    margin: 0;
     font-size: 26px;
     color: var(--bg-primary);
     text-wrap: nowrap;

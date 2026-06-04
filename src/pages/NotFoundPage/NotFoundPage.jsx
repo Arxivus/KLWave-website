@@ -36,7 +36,7 @@ const NotFoundPage = () => {
                     <ButtonComponent
                         size='sm'
                         isContentCentered={true}
-                        onClick={handleCaseClick(ROUTER.INDEX.children.CASES)}
+                        onClick={handleCaseClick(ROUTER.INDEX.children.SERVICES)}
                     >
                         Смотреть услуги
                     </ButtonComponent>

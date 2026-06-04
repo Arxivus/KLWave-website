@@ -43,6 +43,7 @@ const ButtonComponent = ({
                 styles.wrapper,
                 isSecondStyleUsed ? styles.secondStyle : "",
                 size === "sm" ? styles.small : "",
+                size === "md" ? styles.middle : "",
                 isWidthGriddy ? styles.griddyWidth : "",
                 className,
             ].filter(Boolean).join(" ")}
