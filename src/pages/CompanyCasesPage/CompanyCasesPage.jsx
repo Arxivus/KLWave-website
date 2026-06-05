@@ -27,7 +27,7 @@ const CompanyCasesPage = () => {
                 aboutClientText={
                     "ТРЦ «Золотой» — новая визитная карточка Екатеринбурга. Это крупнейший в России, за пределами Москвы, суперрегиональный торгово-развлекательный центр, интегрированный в транспортную систему города."
                 }
-                onClick={handleCaseClick(ROUTER.CASES_DETAIL.children.ANALYSIS)}
+                onClick={handleCaseClick(ROUTER.CASES_DETAIL.children.ZOLOTOY)}
             />
             <CompanyCase
                 caseImageUrl={LogisticImg}

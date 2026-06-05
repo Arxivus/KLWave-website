@@ -1,5 +1,5 @@
-import styles from './DemoLayout.module.css'
-import Header from '../Header/Header'
+import styles from './DemoLayout.module.css';
+import Header from '@components/Header/Header';
 import { Outlet } from "react-router";
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';

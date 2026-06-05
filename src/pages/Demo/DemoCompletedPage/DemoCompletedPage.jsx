@@ -1,13 +1,13 @@
 import styles from './DemoCompletedPage.module.css';
-import NavigateDemo from '@components/NavigateDemo/NavigateDemo';
+import NavigateDemo from '@components/Demo/NavigateDemo/NavigateDemo';
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
 import { useNavigate } from "react-router";
 import { ROUTER } from "@utils/router-path";
 
-const DemoCompletedPage = ({step, previousStep, tabsNames}) => {
+const DemoCompletedPage = ({step, previousStep, tabsNames, demoAgainURL}) => {
     const navigate = useNavigate();
 
-    const handleClick = ({url}) => {
+    const handleClick = (url) => {
         navigate(`/${url}`);
     };
 
@@ -42,7 +42,7 @@ const DemoCompletedPage = ({step, previousStep, tabsNames}) => {
                 <div className={styles.blurOverlay}>
                     <ButtonComponent
                         size='md'
-                        onClick={() => handleClick({url: `${ROUTER.DEMO.path}/${ROUTER.DEMO.children.LOGISTIC_DEMO.path}/1`})}
+                        onClick={() => handleClick(demoAgainURL)}
                     >
                         Пройти демо заново
                     </ButtonComponent>
@@ -52,13 +52,13 @@ const DemoCompletedPage = ({step, previousStep, tabsNames}) => {
                 <ButtonComponent
                     size='md'
                     isSecondStyleUsed
-                    onClick={() => handleClick({url: `${ROUTER.INDEX.children.CALCULATE_COST}`})}
+                    onClick={() => handleClick(ROUTER.INDEX.children.CALCULATE_COST)}
                 >
                     Рассчитать стоимость
                 </ButtonComponent>
                 <div 
                     className={styles.btnServices}
-                    onClick={() => handleClick({url: `${ROUTER.INDEX.children.SERVICES}`})}
+                    onClick={() => handleClick(ROUTER.INDEX.children.SERVICES)}
                 >Смотреть другие услуги</div>
             </div>
         </div>
