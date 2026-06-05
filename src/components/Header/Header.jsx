@@ -26,7 +26,7 @@ export const tabs = [
     {
         name: 'Кейсы',
         path: ROUTER.INDEX.children.CASES,
-        alsoActiveOn: [ROUTER.CASES_DETAIL.path],
+        alsoActiveOn: [ROUTER.CASES_DETAIL.path, ROUTER.DEMO.path],
     },
     { name: 'Услуги', path: ROUTER.INDEX.children.SERVICES },
     { name: 'О компании', path: ROUTER.INDEX.children.ABOUT_COMPANY },

@@ -17,9 +17,11 @@ import PersonalAccountLayout from '@components/PersonalAccountLayout/PersonalAcc
 import PersonalAccountPage from '@pages/PersonalAccountPage/PersonalAccountPage';
 import ApplicationsPage from '@pages/ApplicationsPage/ApplicationsPage';
 import NotFoundPage from '@pages/NotFoundPage/NotFoundPage';
-import LogisticsDemoPage from '@pages/Demo/LogisticsDemoPage/LogisticsDemoPage';
-import DemoLayout from '@components/DemoLayout/DemoLayout';
-import LogisticDemoCompleted from '@components/LogisticDemoCompleted/LogisticDemoCompleted';
+import DemoLayout from '@components/Demo/DemoLayout/DemoLayout';
+import LogisticDemoCompleted from '@components/Demo/LogisticDemoCompleted/LogisticDemoCompleted';
+import LogisticDemo from "@components/Demo/LogisticDemo/LogisticDemo";
+import ZolotoyDemo from "@components/Demo/ZolotoyDemo/ZolotoyDemo";
+import ZolotoyDemoCompleted from "@components/Demo/ZolotoyDemoCompleted/ZolotoyDemoCompleted";
 
 export const router = createBrowserRouter([
     {
@@ -50,7 +52,7 @@ export const router = createBrowserRouter([
                 path: ROUTER.CASES_DETAIL.path,
                 children: [
                     {
-                        path: ROUTER.CASES_DETAIL.children.ANALYSIS,
+                        path: ROUTER.CASES_DETAIL.children.ZOLOTOY,
                         element: <AnalyticsZolotoyPage />
                     },
                     {
@@ -84,11 +86,24 @@ export const router = createBrowserRouter([
                         children: [
                             {
                                 path: ":step",
-                                element: <LogisticsDemoPage />,
+                                element: <LogisticDemo />,
                             },
                             {
                                 path: ROUTER.DEMO.children.LOGISTIC_DEMO.children.LOGISTIC_DEMO_COMPLETED,
                                 element: <LogisticDemoCompleted />,
+                            },
+                        ],
+                    },
+                    {
+                        path: ROUTER.DEMO.children.ZOLOTOY_DEMO.path,
+                        children: [
+                            {
+                                path: ":step",
+                                element: <ZolotoyDemo />,
+                            },
+                            {
+                                path: ROUTER.DEMO.children.ZOLOTOY_DEMO.children.ZOLOTOY_DEMO_COMPLETED,
+                                element: <ZolotoyDemoCompleted />,
                             },
                         ],
                     },
