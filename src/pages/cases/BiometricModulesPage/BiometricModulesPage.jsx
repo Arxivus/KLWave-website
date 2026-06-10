@@ -1,12 +1,21 @@
-import styles from './BiometricModulesPage.module.css'
-import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
+import styles from './BiometricModulesPage.module.css';
+import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
+import { useNavigate } from "react-router";
+import { ROUTER } from "@utils/router-path";
 
 import ModelPImg from '@assets/images/Model-P.png';
 import ModelMImg from '@assets/images/Model-M.png';
 import ModelCImg from '@assets/images/Model-C.png';
-import { ReactComponent as CircleCheck } from '@assets/icons/Circle_Check.svg'
+import { ReactComponent as CircleCheck } from '@assets/icons/Circle_Check.svg';
 
 const BiometricModulesPage = () => {
+    const navigate = useNavigate();
+
+    const handleClick = (url) => {
+        return () => {
+            navigate(`/${url}`);
+        };
+    };
 
     return (
         <div className={styles.biometricBlock}>
@@ -151,6 +160,7 @@ const BiometricModulesPage = () => {
                 <ButtonComponent
                     isContentCentered={true}
                     size='sm'
+                    onClick={handleClick(ROUTER.INDEX.children.SERVICES)}
                 >
                     Перейти к списку услуг
                 </ButtonComponent>

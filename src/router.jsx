@@ -23,6 +23,7 @@ import LogisticDemo from "@components/Demo/LogisticDemo/LogisticDemo";
 import ZolotoyDemo from "@components/Demo/ZolotoyDemo/ZolotoyDemo";
 import ZolotoyDemoCompleted from "@components/Demo/ZolotoyDemoCompleted/ZolotoyDemoCompleted";
 import RegisterPage from "@pages/RegisterPage/RegisterPage";
+import ContactsPage from "@pages/ContactsPage/ContactsPage";
 
 export const router = createBrowserRouter([
     {
@@ -50,6 +51,10 @@ export const router = createBrowserRouter([
                     {
                         path: ROUTER.INDEX.children.ABOUT_COMPANY,
                         element: <AboutCompanyPage /> 
+                    },
+                    {
+                        path: ROUTER.INDEX.children.CONTACTS,
+                        element: <ContactsPage /> 
                     },
                 ]
             },

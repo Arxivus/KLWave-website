@@ -8,7 +8,7 @@
     border-radius: 8px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     align-self: flex-start;
     cursor: pointer;
     gap: 10px;

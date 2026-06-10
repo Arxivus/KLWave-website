@@ -19,11 +19,17 @@ const HeroSection = () => {
                 <h2>Автоматизация, которая приносит результат</h2>
                 <p className={styles.heroText}>Строительство, логистика, вендинг, строительство. Находим болевые точки, автоматизируем процессы и экономим деньги</p>
                 <div className={styles.heroBtns}>
-                    <ButtonComponent 
+                    <ButtonComponent
+                        size='sm' 
                         isSecondStyleUsed='true'
                         onClick={handleClick(ROUTER.INDEX.children.CASES)}
                     >Перейти к услугам</ButtonComponent>
-                    <ButtonComponent onClick={handleClick(ROUTER.INDEX.children.ABOUT_COMPANY)}>Подробнее о нас</ButtonComponent>
+                    <ButtonComponent 
+                        onClick={handleClick(ROUTER.INDEX.children.ABOUT_COMPANY)}
+                        size='sm' 
+                    >
+                        Подробнее о нас
+                    </ButtonComponent>
                 </div>
             </div>
             <MainImg></MainImg>
