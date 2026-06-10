@@ -25,6 +25,10 @@ import ZolotoyDemoCompleted from "@components/Demo/ZolotoyDemoCompleted/ZolotoyD
 
 export const router = createBrowserRouter([
     {
+        path: ROUTER.REGISTER.path,
+        element: <RegisterPage />,
+    },
+    {
         element: <Layout />,
         children: [
             {
