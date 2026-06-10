@@ -4,6 +4,8 @@ import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { ReactComponent as Login } from '@assets/icons/Login.svg'
 import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 import { ROUTER } from "@utils/router-path";
+import { useState } from 'react';
+import DropDownMenu from '@components/DropDownMenu/DropDownMenu';
 
 const matchesPathSegment = (pathname, segment) => {
     const prefix = segment.startsWith('/') ? segment : `/${segment}`;
@@ -36,6 +38,26 @@ export const tabs = [
 const Header = () => {
     const { pathname } = useLocation();
 
+    const menuItems = [
+        {
+            label: 'Перейти в профиль',
+            onClick: () => console.log('Перейти в профиль')
+        },
+        {
+            label: 'Выйти',
+            onClick: () => console.log('Выйти')
+        }
+    ];
+
+    const isRegistered = true;
+    const userName = 'Артём Конышев';
+    const initials = userName
+        .split(' ')
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase();
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
+
     return (
         <header>
             <div className='container'>
@@ -66,13 +88,25 @@ const Header = () => {
                             ))
                         }
                     </nav>
-                    <ButtonComponent
-                        icon={<LoginBtn/>}
-                        arrowOrientation={'right'}
-                        size='sm'
-                    >
-                        Войти в сервис
-                    </ButtonComponent>
+                    {isRegistered ? (
+                        <div className={styles.profileWrapper}>
+                            <div 
+                                className={`${styles.profilePhoto} ${isMenuOpen ? styles.menuOpen : ''}`} 
+                                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            >
+                                {initials}
+                            </div>
+                            {isMenuOpen && <DropDownMenu items={menuItems} position='right' />}
+                        </div>
+                    ) : (
+                        <ButtonComponent
+                            icon={<LoginBtn/>}
+                            arrowOrientation={'right'}
+                            size='sm'
+                        >
+                            Войти в сервис
+                        </ButtonComponent>
+                    )}
                 </div>
             </div>
         </header>
