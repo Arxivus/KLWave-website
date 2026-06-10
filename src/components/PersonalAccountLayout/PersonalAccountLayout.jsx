@@ -53,7 +53,7 @@ const PersonalAccountLayout = () => {
                             size='sm'
                             arrowOrientation='left'
                             icon={<Settings />}
-                            className={!isProfilePage ? styles.notActive : ""}
+                            className={`${!isProfilePage ? styles.notActive : ""} ${styles.btn}`}
                             onClick={handleGoProfile}
                         >
                             Личные данные
@@ -65,7 +65,7 @@ const PersonalAccountLayout = () => {
                             size='sm'
                             arrowOrientation='left'
                             icon={<Note />}
-                            className={!isApplicationsPage ? styles.notActive : ""}
+                            className={`${!isApplicationsPage ? styles.notActive : ""} ${styles.btn}`}
                             onClick={handleGoApplications}
                         >
                             Мои заявки

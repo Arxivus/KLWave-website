@@ -83,3 +83,11 @@
     background-color: var(--bg-primary);
     color: var(--fc-btn-primary);
 }
+
+.editableInput input {
+    border-color: var(--bg-primary) !important;
+}
+
+.editableInput button svg path {
+    stroke: var(--fc-primary) !important;
+}

@@ -40,6 +40,9 @@ export const ROUTER = {
     FAQ: {
         path: "faq",
     },
+    REGISTER: {
+        path: "register",
+    },
     PERSONAL_ACCOUNT: {
         path: "personal-account",
         children: {

@@ -1,5 +1,5 @@
 import styles from './Header.module.css'
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { ReactComponent as Login } from '@assets/icons/Login.svg'
 import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
@@ -36,20 +36,23 @@ export const tabs = [
 ]
 
 const Header = () => {
+    const navigate = useNavigate();
     const { pathname } = useLocation();
 
     const menuItems = [
         {
             label: 'Перейти в профиль',
-            onClick: () => console.log('Перейти в профиль')
+            onClick: () => { navigate(`/${ROUTER.PERSONAL_ACCOUNT.path}`) }
         },
         {
             label: 'Выйти',
-            onClick: () => console.log('Выйти')
+            onClick: () => {
+                setIsRegistered(!isRegistered)
+            }
         }
     ];
 
-    const isRegistered = true;
+    const [isRegistered, setIsRegistered] = useState(false)
     const userName = 'Артём Конышев';
     const initials = userName
         .split(' ')
@@ -103,6 +106,7 @@ const Header = () => {
                             icon={<LoginBtn/>}
                             arrowOrientation={'right'}
                             size='sm'
+                            onClick={() => { navigate(`/${ROUTER.REGISTER.path}`) }}
                         >
                             Войти в сервис
                         </ButtonComponent>

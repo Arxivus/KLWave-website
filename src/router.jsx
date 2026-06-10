@@ -22,6 +22,7 @@ import LogisticDemoCompleted from '@components/Demo/LogisticDemoCompleted/Logist
 import LogisticDemo from "@components/Demo/LogisticDemo/LogisticDemo";
 import ZolotoyDemo from "@components/Demo/ZolotoyDemo/ZolotoyDemo";
 import ZolotoyDemoCompleted from "@components/Demo/ZolotoyDemoCompleted/ZolotoyDemoCompleted";
+import RegisterPage from "@pages/RegisterPage/RegisterPage";
 
 export const router = createBrowserRouter([
     {
