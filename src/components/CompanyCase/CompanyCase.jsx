@@ -8,7 +8,8 @@ const CompanyCase = ({
     caseDescr,
     aboutClientText,
     children,
-    onClick
+    onClick,
+    hideButton = false
 }) => {
     return (
         <div className={styles.caseBlock}>
@@ -17,14 +18,16 @@ const CompanyCase = ({
                     <SuitcaseIcon />
                     <h3>{caseTitle}</h3>
                 </div>
-                <ButtonComponent
-                    className={styles.caseBtn}
-                    isSecondStyleUsed={true}
-                    arrowOrientation={"right"}
-                    onClick={onClick}
-                >
-                    Подробнее о кейсе
-                </ButtonComponent>
+                {!hideButton && (
+                    <ButtonComponent
+                        className={styles.caseBtn}
+                        isSecondStyleUsed={true}
+                        arrowOrientation={"right"}
+                        onClick={onClick}
+                    >
+                        Подробнее о кейсе
+                    </ButtonComponent>
+                )}
             </div>
             <div className={styles.caseDescr}>
                 <p>{caseDescr}</p>

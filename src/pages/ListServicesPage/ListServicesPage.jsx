@@ -1,10 +1,10 @@
-import styles from './ListServicesPage.module.css'
-import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
-import ConsultationForm from '@components/ConsultationForm/ConsultationForm'
+import styles from './ListServicesPage.module.css';
+import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
+import ConsultationForm from '@components/ConsultationForm/ConsultationForm';
 
-import { ReactComponent as ChartBarVertical } from '@assets/icons/Chart_Bar_Vertical.svg'
-import { ReactComponent as Devices } from '@assets/icons/Devices.svg'
-import { ReactComponent as UserCardID } from '@assets/icons/User_Card_ID.svg'
+import { ReactComponent as ChartBarVertical } from '@assets/icons/Chart_Bar_Vertical.svg';
+import { ReactComponent as Devices } from '@assets/icons/Devices.svg';
+import { ReactComponent as UserCardID } from '@assets/icons/User_Card_ID.svg';
 
 const ListServicesPage = () => {
 

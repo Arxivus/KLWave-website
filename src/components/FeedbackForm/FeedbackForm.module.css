@@ -19,6 +19,11 @@ button {
     margin-top: 16px;
 }
 
+.commentTextarea textarea {
+    min-height: 134px;
+    resize: vertical;
+}
+
 @media (max-width: 560px) {
     .row {
         flex-direction: column;
