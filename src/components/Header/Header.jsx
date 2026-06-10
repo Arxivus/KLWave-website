@@ -4,9 +4,12 @@ import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { ReactComponent as Login } from '@assets/icons/Login.svg'
 import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 import { ROUTER } from "@utils/router-path";
+import { useState } from 'react';
+import DropDownMenu from '@components/DropDownMenu/DropDownMenu';
 
 const matchesPathSegment = (pathname, segment) => {
-    const prefix = `/${segment}`;
+    const prefix = segment.startsWith('/') ? segment : `/${segment}`;
+
     return pathname === prefix || pathname.startsWith(`${prefix}/`);
 };
 
@@ -20,12 +23,12 @@ const isTabActive = (tab, { pathname }) => {
 };
 
 export const tabs = [
-    { name: 'Главная', path: ROUTER.INDEX.children.MAIN },
+    { name: 'Главная', path: ROUTER.INDEX.path },
     { name: 'Рассчитать стоимость', path: ROUTER.INDEX.children.CALCULATE_COST },
     {
         name: 'Кейсы',
         path: ROUTER.INDEX.children.CASES,
-        alsoActiveOn: [ROUTER.CASES_DETAIL.path],
+        alsoActiveOn: [ROUTER.CASES_DETAIL.path, ROUTER.DEMO.path],
     },
     { name: 'Услуги', path: ROUTER.INDEX.children.SERVICES },
     { name: 'О компании', path: ROUTER.INDEX.children.ABOUT_COMPANY },
@@ -34,6 +37,26 @@ export const tabs = [
 
 const Header = () => {
     const { pathname } = useLocation();
+
+    const menuItems = [
+        {
+            label: 'Перейти в профиль',
+            onClick: () => console.log('Перейти в профиль')
+        },
+        {
+            label: 'Выйти',
+            onClick: () => console.log('Выйти')
+        }
+    ];
+
+    const isRegistered = true;
+    const userName = 'Артём Конышев';
+    const initials = userName
+        .split(' ')
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase();
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     return (
         <header>
@@ -65,12 +88,25 @@ const Header = () => {
                             ))
                         }
                     </nav>
-                    <ButtonComponent
-                        icon={<LoginBtn/>}
-                        arrowOrientation={'right'}
-                    >
-                        Войти в сервис
-                    </ButtonComponent>
+                    {isRegistered ? (
+                        <div className={styles.profileWrapper}>
+                            <div 
+                                className={`${styles.profilePhoto} ${isMenuOpen ? styles.menuOpen : ''}`} 
+                                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            >
+                                {initials}
+                            </div>
+                            {isMenuOpen && <DropDownMenu items={menuItems} position='right' />}
+                        </div>
+                    ) : (
+                        <ButtonComponent
+                            icon={<LoginBtn/>}
+                            arrowOrientation={'right'}
+                            size='sm'
+                        >
+                            Войти в сервис
+                        </ButtonComponent>
+                    )}
                 </div>
             </div>
         </header>

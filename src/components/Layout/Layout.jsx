@@ -7,7 +7,6 @@ import { useLocation } from 'react-router-dom';
 
 const Layout = () => {
     const { pathname } = useLocation();
-
     useEffect(() => {
         window.scrollTo({
             top: 0,
@@ -18,13 +17,13 @@ const Layout = () => {
 
     return (
         <div className={styles.wrapper}>
-            <Header></Header>
+            <Header />
             <main>
                 <div className='container'>
                     <Outlet />
                 </div>
             </main>
-            <Footer></Footer>
+            <Footer />
         </div>
     )
 }

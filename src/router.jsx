@@ -13,7 +13,15 @@ import AnalyticsZolotoyPage from '@pages/Cases/AnalyticsZolotoyPage/AnalyticsZol
 import LogisticsAppPage from '@pages/Cases/LogisticsAppPage/LogisticsAppPage';
 import PrivacyPolicyPage from '@pages/PrivacyPolicyPage/PrivacyPolicyPage';
 import FAQPage from '@pages/FAQPage/FAQPage';
-import RegisterPage from '@pages/RegisterPage/RegisterPage';
+import PersonalAccountLayout from '@components/PersonalAccountLayout/PersonalAccountLayout';
+import PersonalAccountPage from '@pages/PersonalAccountPage/PersonalAccountPage';
+import ApplicationsPage from '@pages/ApplicationsPage/ApplicationsPage';
+import NotFoundPage from '@pages/NotFoundPage/NotFoundPage';
+import DemoLayout from '@components/Demo/DemoLayout/DemoLayout';
+import LogisticDemoCompleted from '@components/Demo/LogisticDemoCompleted/LogisticDemoCompleted';
+import LogisticDemo from "@components/Demo/LogisticDemo/LogisticDemo";
+import ZolotoyDemo from "@components/Demo/ZolotoyDemo/ZolotoyDemo";
+import ZolotoyDemoCompleted from "@components/Demo/ZolotoyDemoCompleted/ZolotoyDemoCompleted";
 
 export const router = createBrowserRouter([
     {
@@ -27,7 +35,7 @@ export const router = createBrowserRouter([
                 path: ROUTER.INDEX.path,
                 children: [
                     {
-                        path: ROUTER.INDEX.children.MAIN,
+                        index: true,
                         element: <MainPage />
                     },
                     {
@@ -48,7 +56,7 @@ export const router = createBrowserRouter([
                 path: ROUTER.CASES_DETAIL.path,
                 children: [
                     {
-                        path: ROUTER.CASES_DETAIL.children.ANALYSIS,
+                        path: ROUTER.CASES_DETAIL.children.ZOLOTOY,
                         element: <AnalyticsZolotoyPage />
                     },
                     {
@@ -70,5 +78,59 @@ export const router = createBrowserRouter([
                 element: <FAQPage />
             }
         ]
-    }
+    },
+    {
+        element: <DemoLayout />,
+        children: [
+            {
+                path: ROUTER.DEMO.path,
+                children: [
+                    {
+                        path: ROUTER.DEMO.children.LOGISTIC_DEMO.path,
+                        children: [
+                            {
+                                path: ":step",
+                                element: <LogisticDemo />,
+                            },
+                            {
+                                path: ROUTER.DEMO.children.LOGISTIC_DEMO.children.LOGISTIC_DEMO_COMPLETED,
+                                element: <LogisticDemoCompleted />,
+                            },
+                        ],
+                    },
+                    {
+                        path: ROUTER.DEMO.children.ZOLOTOY_DEMO.path,
+                        children: [
+                            {
+                                path: ":step",
+                                element: <ZolotoyDemo />,
+                            },
+                            {
+                                path: ROUTER.DEMO.children.ZOLOTOY_DEMO.children.ZOLOTOY_DEMO_COMPLETED,
+                                element: <ZolotoyDemoCompleted />,
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        path: ROUTER.PERSONAL_ACCOUNT.path,
+        element: <PersonalAccountLayout />,
+        children: [
+            {
+                index: true,
+                element: <PersonalAccountPage />
+            },
+            {
+                path: ROUTER.PERSONAL_ACCOUNT.children.APPLICATIONS,
+                element: <ApplicationsPage />
+            },
+        ]
+    },
+    {
+        path: ROUTER.NOTFOUND.path,
+        element: <NotFoundPage />,
+    },
 ])

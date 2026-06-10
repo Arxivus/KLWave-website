@@ -61,10 +61,22 @@
 
 .small .textContent {
     font-size: var(--fs-regular);
+    line-height: 24px;
+}
+
+.middle {
+    height: 52px;
+}
+
+.middle .textContent {
+    font-size: var(--fs-big);
+    line-height: 28px;
+    font-weight: var(--fw-medium);
 }
 
 .textContent {
-    font-size: 20px;
+    margin: 0;
+    font-size: 26px;
     color: var(--bg-primary);
     text-wrap: nowrap;
     font-weight: var(--fw-medium);

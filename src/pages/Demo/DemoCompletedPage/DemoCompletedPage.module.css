@@ -1,0 +1,123 @@
+.logisticsDemoSection {
+    display: grid;
+    grid-template-columns: minmax(850px, auto) minmax(0, 581px);
+    column-gap: 32px;
+    align-items: start;
+    width: 100%;
+    max-width: 1613px;
+}
+
+.leftHeader {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.rightHeader {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.demoTitle {
+    line-height: 40px;
+    font-size: var(--h3-size);
+    font-weight: var(--fw-bold);
+    margin-bottom: 4px;
+}
+
+.highlight {
+    color: var(--bg-primary);
+}
+
+.textMessage {
+    line-height: 24px;
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
+    color: var(--fc-secondary);
+}
+
+.stepTitle {
+    line-height: 28px;
+    font-size: var(--fs-big);
+    font-weight: var(--fw-medium);
+}
+
+.wizardStep {
+    margin-bottom: 0;
+}
+
+.demoField {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    min-height: 595px;
+    background-color: var(--demo-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.blurOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blurOverlay > * {
+    margin: auto 0;
+}
+
+.imageWrapper {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+}
+
+.imageWrapper img {
+    display: block;
+    max-width: 100%;
+    max-height: 595px;
+    width: auto;
+    height: auto;
+}
+
+.hotspots {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.completedContainer {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btnServices {
+    line-height: 28px;
+    font-size: var(--fs-big);
+    font-weight: var(--fw-medium);
+    color: var(--bg-primary);
+    cursor: pointer;
+}
