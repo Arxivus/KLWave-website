@@ -18,6 +18,7 @@ import PersonalAccountPage from '@pages/PersonalAccountPage/PersonalAccountPage'
 import ApplicationsPage from '@pages/ApplicationsPage/ApplicationsPage';
 import NotFoundPage from '@pages/NotFoundPage/NotFoundPage';
 import NoInternetPage from '@pages/NoInternetPage/NoInternetPage';
+import CalculateCostPage from '@pages/CalculateCostPage/CalculateCostPage';
 
 export const router = createBrowserRouter([
     {
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
                     {
                         index: true,
                         element: <MainPage />
+                    },
+                    {
+                        path: ROUTER.INDEX.children.CALCULATE_COST,
+                        element: <CalculateCostPage />
                     },
                     {
                         path: ROUTER.INDEX.children.CASES,

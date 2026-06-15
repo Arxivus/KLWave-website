@@ -31,6 +31,9 @@ const Popup = ({
     useEffect(() => {
         onCloseRef.current = onClose;
     });
+    useEffect(() => {
+        setIsOpened(isOpen);
+    }, [isOpen]);
 
     useEffect(() => {
         if (!isOpened) return;
