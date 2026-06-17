@@ -3,6 +3,9 @@ import zolotoyImg from "@assets/images/zolotoy.png";
 import AccordionCard from "@components/AccordionCard/AccordionCard";
 import Card from "@components/Card/Card";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
+import { useNavigate } from "react-router";
+import { ROUTER } from "@utils/router-path";
+
 import { ReactComponent as TriangleWarn } from "@assets/icons/Triangle_Warn.svg";
 import { ReactComponent as Checked } from "@assets/icons/Checked.svg";
 import { ReactComponent as TrendingUp } from "@assets/icons/Trending_Up.svg";
@@ -10,8 +13,15 @@ import { ReactComponent as BuildingIcon } from "@assets/icons/Building.svg";
 import { ReactComponent as UsersGroupIcon } from "@assets/icons/Users_Group.svg";
 import { ReactComponent as FileDocumentIcon } from "@assets/icons/File_Document.svg";
 import { ReactComponent as TriangleWarning } from "@assets/icons/Triangle_Warning.svg";
+import step1ImgZolotoy from '@assets/images/demo/zolotoy/step-1.png';
 
 const AnalyticsZolotoyPage = () => {
+    const navigate = useNavigate();
+
+    const handleLaunchDemo = () => {
+        navigate(`/${ROUTER.DEMO.path}/${ROUTER.DEMO.children.ZOLOTOY_DEMO.path}/1`);
+    };
+
     return (
         <div className={styles.page}>
             <h1>Аналитическая система для ТРЦ «Золотой»</h1>
@@ -199,6 +209,10 @@ const AnalyticsZolotoyPage = () => {
                     отклонения по строительным блокам
                 </p>
                 <div className={styles.demoContainer}>
+                    <img
+                        src={step1ImgZolotoy}
+                        alt="Визуализация демо"
+                    />
                     <div className={styles.demoContent}>
                         <div className={styles.warningCard}>
                             <div className={styles.warningHeader}>
@@ -216,7 +230,10 @@ const AnalyticsZolotoyPage = () => {
                             </p>
                         </div>
                         <div className={styles.demoButtonWrapper}>
-                            <ButtonComponent isContentCentered size="sm">
+                            <ButtonComponent 
+                                isContentCentered size="sm"
+                                onClick={handleLaunchDemo}
+                            >
                                 Запустить демо
                             </ButtonComponent>
                         </div>

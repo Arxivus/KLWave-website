@@ -77,3 +77,7 @@
     align-self: flex-start;
     width: 100%;
 }
+
+.btn:hover {
+    background-color: var(--bg-secondary);
+}

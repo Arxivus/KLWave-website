@@ -60,6 +60,7 @@ const FeedbackForm = ({
             </div>
 
             <Textarea
+                className={styles.commentTextarea}
                 fullWidth
                 placeholder="Комментарий"
                 value={values.comment}

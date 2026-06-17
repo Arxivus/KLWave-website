@@ -1,0 +1,16 @@
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.containerDemoLayout {
+    width: 100%;
+    max-width: 1613px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    margin: 0 auto;
+}

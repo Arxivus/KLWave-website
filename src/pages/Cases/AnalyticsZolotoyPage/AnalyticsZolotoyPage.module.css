@@ -116,19 +116,38 @@
 
 .demoContainer {
     background-color: #1e2237;
-    border-radius: var(--br-radius-main);
-    min-height: 620px;
+    border-radius: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.demoContainer img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 .demoContent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 20px;
+    border-radius: 32px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    background-color: rgba(255, 255, 255, 0.25);
 }
 
 .demoButtonWrapper {
@@ -176,9 +195,6 @@
 }
 
 .ctaButtons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
     width: 100%;
     max-width: 480px;
     margin: 0 auto;

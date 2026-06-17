@@ -8,7 +8,7 @@
     border-radius: 8px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     align-self: flex-start;
     cursor: pointer;
     gap: 10px;
@@ -64,7 +64,18 @@
     line-height: 24px;
 }
 
+.middle {
+    height: 52px;
+}
+
+.middle .textContent {
+    font-size: var(--fs-big);
+    line-height: 28px;
+    font-weight: var(--fw-medium);
+}
+
 .textContent {
+    margin: 0;
     font-size: 26px;
     color: var(--bg-primary);
     text-wrap: nowrap;

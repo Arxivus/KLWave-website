@@ -12,16 +12,36 @@ export const ROUTER = {
     CASES_DETAIL: {
         path: "cases-detail",
         children: {
-            ANALYSIS: "analysis-zolotoy",
+            ZOLOTOY: "analysis-zolotoy",
             LOGISTIC: "logistic-app",
             BIOMETRICS: "biometrics",
         },
+    },
+    DEMO: {
+        path: "demo",
+        children: {
+            LOGISTIC_DEMO: {
+                path: "logistic-demo",
+                children: {
+                    LOGISTIC_DEMO_COMPLETED: "completed",
+                }
+            },
+            ZOLOTOY_DEMO: {
+                path: "zolotoy-demo",
+                children: {
+                    ZOLOTOY_DEMO_COMPLETED: "completed",
+                }
+            },
+        }
     },
     PRIVACY_POLICY: {
         path: "privacy-policy",
     },
     FAQ: {
         path: "faq",
+    },
+    REGISTER: {
+        path: "register",
     },
     PERSONAL_ACCOUNT: {
         path: "personal-account",

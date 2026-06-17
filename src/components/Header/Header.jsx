@@ -1,9 +1,11 @@
 import styles from './Header.module.css'
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { ReactComponent as Login } from '@assets/icons/Login.svg'
 import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 import { ROUTER } from "@utils/router-path";
+import { useState } from 'react';
+import DropDownMenu from '@components/DropDownMenu/DropDownMenu';
 
 const matchesPathSegment = (pathname, segment) => {
     const prefix = segment.startsWith('/') ? segment : `/${segment}`;
@@ -26,7 +28,7 @@ export const tabs = [
     {
         name: 'Кейсы',
         path: ROUTER.INDEX.children.CASES,
-        alsoActiveOn: [ROUTER.CASES_DETAIL.path],
+        alsoActiveOn: [ROUTER.CASES_DETAIL.path, ROUTER.DEMO.path],
     },
     { name: 'Услуги', path: ROUTER.INDEX.children.SERVICES },
     { name: 'О компании', path: ROUTER.INDEX.children.ABOUT_COMPANY },
@@ -34,7 +36,30 @@ export const tabs = [
 ]
 
 const Header = () => {
+    const navigate = useNavigate();
     const { pathname } = useLocation();
+
+    const menuItems = [
+        {
+            label: 'Перейти в профиль',
+            onClick: () => { navigate(`/${ROUTER.PERSONAL_ACCOUNT.path}`) }
+        },
+        {
+            label: 'Выйти',
+            onClick: () => {
+                setIsRegistered(!isRegistered)
+            }
+        }
+    ];
+
+    const [isRegistered, setIsRegistered] = useState(false)
+    const userName = 'Артём Конышев';
+    const initials = userName
+        .split(' ')
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase();
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     return (
         <header>
@@ -66,12 +91,26 @@ const Header = () => {
                             ))
                         }
                     </nav>
-                    <ButtonComponent
-                        icon={<LoginBtn/>}
-                        arrowOrientation={'right'}
-                    >
-                        Войти в сервис
-                    </ButtonComponent>
+                    {isRegistered ? (
+                        <div className={styles.profileWrapper}>
+                            <div 
+                                className={`${styles.profilePhoto} ${isMenuOpen ? styles.menuOpen : ''}`} 
+                                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            >
+                                {initials}
+                            </div>
+                            {isMenuOpen && <DropDownMenu items={menuItems} position='right' />}
+                        </div>
+                    ) : (
+                        <ButtonComponent
+                            icon={<LoginBtn/>}
+                            arrowOrientation={'right'}
+                            size='sm'
+                            onClick={() => { navigate(`/${ROUTER.REGISTER.path}`) }}
+                        >
+                            Войти в сервис
+                        </ButtonComponent>
+                    )}
                 </div>
             </div>
         </header>

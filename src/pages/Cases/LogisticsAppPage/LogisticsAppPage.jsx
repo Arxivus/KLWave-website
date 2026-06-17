@@ -3,6 +3,9 @@ import logisticImg from "@assets/images/logistic.png";
 import AccordionCard from "@components/AccordionCard/AccordionCard";
 import Card from "@components/Card/Card";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
+import { useNavigate } from "react-router";
+import { ROUTER } from "@utils/router-path";
+
 import { ReactComponent as TriangleWarning } from "@assets/icons/Triangle_Warning.svg";
 import { ReactComponent as TriangleWarn } from "@assets/icons/Triangle_Warn.svg";
 import { ReactComponent as Checked } from "@assets/icons/Checked.svg";
@@ -10,8 +13,15 @@ import { ReactComponent as TrendingUp } from "@assets/icons/Trending_Up.svg";
 import { ReactComponent as ShoppingBag } from "@assets/icons/Shopping_Bag.svg";
 import { ReactComponent as SupportIcon } from "@assets/icons/Support.svg";
 import { ReactComponent as B2BIcon } from "@assets/icons/B2B.svg";
+import step2ImgLogistic from '@assets/images/demo/logistics/step-2.png';
 
 const LogisticsAppPage = () => {
+    const navigate = useNavigate();
+
+    const handleLaunchDemo = () => {
+        navigate(`/${ROUTER.DEMO.path}/${ROUTER.DEMO.children.LOGISTIC_DEMO.path}/1`);
+    };
+
     return (
         <div className={styles.page}>
             <h1>Мини-приложение для логистической компании</h1>
@@ -173,6 +183,10 @@ const LogisticsAppPage = () => {
                     путь от выбора услуги до отправки заявки.
                 </p>
                 <div className={styles.demoContainer}>
+                    <img
+                        src={step2ImgLogistic}
+                        alt="Визуализация демо"
+                    />
                     <div className={styles.demoContent}>
                         <div className={styles.warningCard}>
                             <div className={styles.warningHeader}>
@@ -187,7 +201,11 @@ const LogisticsAppPage = () => {
                             </p>
                         </div>
                         <div className={styles.demoButtonWrapper}>
-                            <ButtonComponent isContentCentered size="sm">
+                            <ButtonComponent
+                                isContentCentered
+                                size="sm"
+                                onClick={handleLaunchDemo}
+                            >
                                 Запустить демо
                             </ButtonComponent>
                         </div>

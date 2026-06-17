@@ -1,0 +1,50 @@
+.contactsPage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+}
+
+.contactsCards {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.contactCard {
+    width: 100%;
+    max-width: 588px;
+}
+
+.contactCard [class*="title"] {
+    font-size: var(--h3-size);
+    color: var(--fc-secondary);
+}
+
+.contactCard [class*="content"] {
+    gap: 16px;
+}
+
+.contactCard [class*="description"],
+.address {
+    font-size: var(--fs-big);
+    color: var(--bg-primary);
+}
+
+.addressBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.addressTitle {
+    display: flex;
+    gap: 8px;
+    color: var(--fc-secondary);
+}
+
+.locationBlock {
+    width: 100%;
+    max-height: 480px;
+    border: 1px solid var(--bg-primary);
+    border-radius: 16px;
+}
