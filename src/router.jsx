@@ -41,6 +41,10 @@ export const router = createBrowserRouter([
                         element: <MainPage />
                     },
                     {
+                        path: ROUTER.INDEX.children.CALCULATE_COST,
+                        element: <CalculateCostPage />
+                    },
+                    {
                         path: ROUTER.INDEX.children.CASES,
                         element: <CompanyCasesPage />
                     },

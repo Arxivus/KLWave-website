@@ -1,0 +1,828 @@
+.page {
+    padding: 40px 24px 64px;
+    min-height: 100vh;
+    background: #fff;
+}
+
+/* Two-column outer layout: leftBlock (1100px) | scrollbar | rightPanel (448px) */
+/* Total: 1100 + 16 (scrollbar gap) + 4 (scrollbar) + 32 (panel gap) + 448 = 1600px */
+.twoCol {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+/* Left block: title + stepper + cards + nav */
+.leftBlock {
+    flex: 0 0 1100px;
+    width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pageTitle {
+    font-size: 32px;
+    font-weight: var(--fw-bold);
+    color: var(--fc-primary);
+}
+
+.pageTitleAccent {
+    color: var(--bg-primary);
+}
+
+.pageSubtitle {
+    font-size: var(--fs-regular);
+    color: var(--fc-secondary);
+    margin: 4px 0 0;
+}
+
+.summaryHeader {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.summaryPrice {
+    font-size: 36px;
+    font-weight: var(--fw-bold);
+    color: var(--bg-primary);
+    margin: 0;
+}
+
+/* Stepper */
+.stepper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.stepperItem {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.stepperItem:first-child {
+    flex: 0 0 auto;
+}
+
+.stepperLine {
+    flex: 1;
+    height: 1.5px;
+    background: #C5D3E8;
+}
+
+.stepperLineDone {
+    background: var(--bg-primary);
+}
+
+.stepperDot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bg-primary);
+    background: #fff;
+    color: var(--bg-primary);
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stepperDotActive {
+    background: var(--bg-primary);
+    color: #fff;
+    border-color: var(--bg-primary);
+}
+
+/* cardsSection = fixed question title + cardsRow */
+.cardsSection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* cardsRow = scrollable content + custom scrollbar track */
+.cardsRow {
+    display: flex;
+    align-items: flex-start;
+    /* scrollbar track is inside leftBlock, 32px gap goes to rightPanel via twoCol gap */
+}
+
+/* Scrollable content area — no native scrollbar */
+.cardsScroll {
+    flex: 1;
+    min-width: 0;
+    max-height: 435px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+}
+.cardsScroll::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Custom scrollbar track: 16px from content (margin-left), sits in leftBlock */
+.scrollbarTrack {
+    width: 4px;
+    height: 435px;
+    flex-shrink: 0;
+    margin-left: 16px;
+    background: #D4D7D7;
+    border-radius: 4px;
+    position: relative;
+}
+
+.scrollbarThumb {
+    position: absolute;
+    left: 0;
+    width: 4px;
+    background: var(--bg-air-blue);
+    border-radius: 4px;
+    transition: top 0.05s linear;
+}
+
+/* Question */
+.questionTitle {
+    font-size: 24px;
+    font-weight: var(--fw-bold);
+    color: var(--fc-secondary);
+    margin: 0;
+}
+
+/* Cards grid */
+.cardsArea {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.cardsAreaList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cardsAreaGrid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Option card */
+.cardWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.optionCard {
+    position: relative;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #6B6E6E;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: left;
+    width: 100%;
+    height: 192px;
+    cursor: pointer;
+    transition: border-color var(--anim-transition), background var(--anim-transition);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.optionCard:hover:not(.optionCardIncluded) {
+    border-color: var(--bg-primary);
+}
+
+.optionCardSelected {
+    border-color: var(--bg-primary);
+    background: #EBF2FF;
+}
+
+.optionCardIncluded {
+    border-color: #8AA4D6;
+    cursor: default;
+}
+
+.cardTopRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.cardIcon {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cardIcon svg {
+    width: auto;
+    height: auto;
+}
+
+.cardTexts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.cardTitle {
+    font-size: 20px;
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    line-height: 1.3;
+}
+
+.cardDesc {
+    font-size: var(--fs-regular);
+    color: var(--fc-primary);
+    line-height: 1.5;
+}
+
+.cardControl {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Radio circle 32×32 */
+.radioCircle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid #6B6E6E;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--anim-transition);
+}
+
+.radioCircleActive {
+    border-color: var(--bg-primary);
+    background: #fff;
+}
+
+.radioInner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+}
+
+/* Checkbox square 32×32 */
+.checkSquare {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #6B6E6E;
+    background: #fff;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--anim-transition), background var(--anim-transition);
+    box-sizing: border-box;
+}
+
+.checkSquareActive {
+    background: var(--bg-primary);
+    border-color: var(--bg-primary);
+}
+
+/* Included badge */
+.includedBadge {
+    align-self: flex-end;
+    background: #8AA4D6;
+    color: #fff;
+    font-size: 13px;
+    font-weight: var(--fw-medium);
+    padding: 4px 10px;
+    border-radius: 6px;
+    line-height: 1;
+}
+
+/* Price badge */
+.priceBadge {
+    align-self: flex-end;
+    background: var(--bg-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: var(--fw-medium);
+    padding: 4px 10px;
+    border-radius: 6px;
+    line-height: 1;
+}
+
+/* Hint bar */
+.hintBar {
+    height: 56px;
+    background: #EBF2FF;
+    border-radius: 10px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-regular);
+    color: var(--fc-primary);
+    white-space: nowrap;
+}
+
+.hintLink {
+    color: var(--bg-primary);
+    font-weight: var(--fw-medium);
+}
+
+/* Messenger card */
+.messengerCard {
+    position: relative;
+    background: #fff;
+    border: 1px solid #6B6E6E;
+    border-radius: 12px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color var(--anim-transition), background var(--anim-transition);
+}
+
+.messengerCard:hover {
+    border-color: var(--bg-primary);
+}
+
+.messengerCardSelected {
+    border-color: var(--bg-primary);
+    background: #EBF2FF;
+}
+
+.messengerCardControl {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.messengerLogo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+.messengerTitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+}
+
+.messengerBadge {
+    background: #8AA4D6;
+    color: #fff;
+    font-size: 12px;
+    font-weight: var(--fw-medium);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+/* List card (step 6) */
+.listCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #6B6E6E;
+    border-radius: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color var(--anim-transition), background var(--anim-transition);
+    gap: 16px;
+}
+
+.listCard:hover {
+    border-color: var(--bg-primary);
+}
+
+.listCardSelected {
+    border-color: var(--bg-primary);
+    background: #EBF2FF;
+}
+
+.listCardIcon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.listCardIcon svg {
+    width: 40px;
+    height: 40px;
+}
+
+.listCardLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.listCardRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.listBadge {
+    font-size: 13px;
+    font-weight: var(--fw-medium);
+    padding: 4px 12px;
+    border-radius: 6px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.listBadgeNeutral {
+    background: #C5D3E8;
+    color: var(--fc-primary);
+}
+
+.listBadgePrimary {
+    background: var(--bg-primary);
+    color: #fff;
+}
+
+/* Right panel */
+.rightPanel {
+    width: 448px;
+    flex-shrink: 0;
+    background: #D7E6FD;
+    border: 1.5px solid #74A0ED;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.panelPriceBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.panelPriceLabel {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+.panelPrice {
+    font-size: var(--fs-regular);
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+.panelPriceNum {
+    font-size: 36px;
+    font-weight: var(--fw-bold);
+    color: var(--bg-primary);
+}
+
+.panelPriceSub {
+    font-size: 13px;
+    color: var(--bg-primary);
+    margin: 0;
+}
+
+.panelSection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panelSectionTitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+.panelList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.panelListItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-regular);
+    color: var(--fc-primary);
+}
+
+.panelOptLabel {
+    color: var(--bg-primary);
+}
+
+.panelCheckIcon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--bg-primary);
+}
+
+.infoIcon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+.lockIcon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #8AA4D6;
+}
+
+.trashIcon {
+    width: 18px;
+    height: 18px;
+    color: #E53935;
+}
+
+.panelInfoText {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 13px;
+    color: #74A0ED;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Panel step 7 */
+.panelTitle {
+    font-size: 20px;
+    font-weight: var(--fw-bold);
+    color: var(--fc-primary);
+    margin: 0 0 16px;
+}
+
+.panelAccent {
+    font-size: var(--fs-regular);
+    color: var(--bg-primary);
+    font-weight: var(--fw-medium);
+    margin: 0 0 8px;
+}
+
+.panelNextDesc {
+    font-size: var(--fs-regular);
+    color: var(--bg-primary);
+    line-height: 1.5;
+    margin: 0 0 32px;
+}
+
+.panelSubtitle {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    margin: 0 0 16px;
+}
+
+/* Contact form */
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contactFields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 14px;
+    background: var(--bg-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--br-radius);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    font-family: var(--font-regular);
+    transition: opacity var(--anim-transition);
+    margin-bottom: 38px;
+}
+
+.submitBtn:hover {
+    opacity: 0.88;
+}
+
+.consentText {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--fc-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.consentInfoIcon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--fc-secondary);
+    margin-top: 2px;
+}
+
+.consentLink {
+    color: var(--bg-primary);
+    text-decoration: underline;
+}
+
+/* Summary */
+.summaryBlock {
+    display: flex;
+    flex-direction: column;
+}
+
+.summaryLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.summaryTable {
+    border: 1px solid #D4D7D7;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 32px;
+}
+
+.summaryTableTitle {
+    font-size: 20px;
+    font-weight: var(--fw-bold);
+    color: var(--fc-secondary);
+    margin: 0;
+}
+
+.summaryRows {
+    display: flex;
+    flex-direction: column;
+}
+
+.summaryRow {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid #D4D7D7;
+    gap: 16px;
+}
+
+.summaryRow:last-child {
+    border-bottom: none;
+}
+
+.summaryCat {
+    font-size: var(--fs-regular);
+    color: var(--fc-secondary);
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+.summaryItems {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.summaryItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.summaryItemLabel {
+    font-size: var(--fs-regular);
+    color: var(--bg-primary);
+    flex: 1;
+}
+
+.summaryItemPrice {
+    background: var(--bg-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: var(--fw-medium);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.trashBtn {
+    background: none;
+    border: none;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background var(--anim-transition);
+}
+
+.trashBtn:hover {
+    background: #FFF2F2;
+}
+
+/* Nav buttons */
+.navRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btnOutline {
+    padding: 12px 28px;
+    height: 48px;
+    background: #fff;
+    border: 1.5px solid var(--bg-primary);
+    border-radius: var(--br-radius);
+    color: var(--bg-primary);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    font-family: var(--font-regular);
+    cursor: pointer;
+    transition: background var(--anim-transition), color var(--anim-transition);
+    white-space: nowrap;
+}
+
+.btnOutline:hover {
+    background: #EBF2FF;
+}
+
+.btnPrimary {
+    padding: 12px 40px;
+    height: 48px;
+    background: var(--bg-primary);
+    border: none;
+    border-radius: var(--br-radius);
+    color: #fff;
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    font-family: var(--font-regular);
+    cursor: pointer;
+    transition: opacity var(--anim-transition);
+    white-space: nowrap;
+}
+
+.btnPrimary:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+.btnPrimaryDisabled {
+    background: var(--bg-btn-disabled);
+    color: var(--fc-btn-disabled);
+    cursor: default;
+}
+
+.rightPanelStep7 {
+    gap: 0;
+}
