@@ -1,0 +1,78 @@
+.applicationsPage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.title {
+    font-weight: var(--fw-bold);
+    font-size: var(--h3-size);
+    line-height: 40px;
+    color: var(--fc-secondary);
+}
+
+.stateText {
+    color: var(--fc-primary);
+    font-size: var(--fs-regular);
+}
+
+.errorText {
+    color: #d32f2f;
+    font-size: var(--fs-regular);
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    margin: 0;
+}
+
+.card {
+    border: 1px solid var(--bg-secondary);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.cardId {
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-big);
+}
+
+.status {
+    font-size: var(--fs-small);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    color: var(--fc-secondary);
+}
+
+.cardDate {
+    color: var(--fc-primary);
+    font-size: var(--fs-small);
+}
+
+.cardCost {
+    font-weight: var(--fw-medium);
+    color: var(--fc-secondary);
+}
+
+.cardComment,
+.cardBrief {
+    color: var(--fc-primary);
+    font-size: var(--fs-regular);
+    line-height: 1.5;
+    white-space: pre-wrap;
+}

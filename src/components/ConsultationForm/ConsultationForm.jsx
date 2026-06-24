@@ -1,9 +1,18 @@
 import styles from './ConsultationForm.module.css'
+import { submitFeedback } from "@utils/api";
 import FeedbackForm from '@components/FeedbackForm/FeedbackForm'
 
 import { ReactComponent as CircleCheck } from '@assets/icons/Circle_Check.svg'
 
 const ConsultationForm = () => {
+    const handleSubmit = async (values) => {
+        await submitFeedback({
+            name: values.name,
+            phone: values.phone,
+            email: values.email,
+            comment: values.comment,
+        });
+    };
 
     return (
         <div className={styles.consultationContainer}>
@@ -28,6 +37,7 @@ const ConsultationForm = () => {
                 </ul>
             </div>
             <FeedbackForm
+                onSubmit={handleSubmit}
                 buttonText='Отправить' 
                 className={styles.form}
             />
