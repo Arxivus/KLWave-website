@@ -24,6 +24,7 @@ import ZolotoyDemo from "@components/Demo/ZolotoyDemo/ZolotoyDemo";
 import ZolotoyDemoCompleted from "@components/Demo/ZolotoyDemoCompleted/ZolotoyDemoCompleted";
 import RegisterPage from "@pages/RegisterPage/RegisterPage";
 import ContactsPage from "@pages/ContactsPage/ContactsPage";
+import CalculateCostPage from "@pages/CalculateCostPage/CalculateCostPage";
 
 export const router = createBrowserRouter([
     {

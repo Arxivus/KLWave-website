@@ -3,8 +3,9 @@ import styles from './PersonalAccountLayout.module.css';
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 
 import { Outlet, useLocation, useNavigate } from "react-router";
-
+import { useEffect } from "react";
 import { ROUTER } from "@utils/router-path";
+import { useAuth } from "@context/AuthContext";
 
 import { ReactComponent as LogoKLWave } from "@assets/icons/Logo_KLWave.svg";
 import { ReactComponent as Settings } from "@assets/icons/Settings.svg";
@@ -13,6 +14,13 @@ import { ReactComponent as Note } from "@assets/icons/Note.svg";
 const PersonalAccountLayout = () => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
+    const { isAuthenticated } = useAuth();
+
+    useEffect(() => {
+        if (!isAuthenticated) {
+            navigate(`/${ROUTER.REGISTER.path}`);
+        }
+    }, [isAuthenticated, navigate]);
 
     const isProfilePage = pathname === `/${ROUTER.PERSONAL_ACCOUNT.path}`;
 

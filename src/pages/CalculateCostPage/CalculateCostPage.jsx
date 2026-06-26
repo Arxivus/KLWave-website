@@ -1,11 +1,21 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import styles from "./CalculateCostPage.module.css";
 import { STEPS_DATA, SOLUTION_TYPES, BASE_INCLUDED } from "./briefData";
 import { ROUTER } from "@utils/router-path";
 import Input from "@components/Input/Input";
 import Textarea from "@components/Textarea/Textarea";
 import Popup from "@components/Popup/Popup";
+import {
+    buildCostJsonPayload,
+    buildCalculatorSummary,
+} from "@utils/calculateCostPayload";
+import {
+    fetchCalculatedCost,
+    submitFeedback,
+    fetchProfile,
+} from "@utils/api";
+import { useAuth } from "@context/AuthContext";
 import { ReactComponent as HandshakeIcon } from "@assets/icons/Handshake.svg";
 import { ReactComponent as FileEditIcon } from "@assets/icons/File_Edit.svg";
 import { ReactComponent as DataIcon } from "@assets/icons/Data.svg";
@@ -57,6 +67,11 @@ const MESSENGER_LOGOS = {
 };
 
 const TOTAL_STEPS = 7;
+const STEP1_BY_SERVICE = {
+    miniapp: "requests",
+    analytics: "data",
+    biometrics: "access",
+};
 
 const formatPrice = (n) => n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₽";
 
@@ -678,8 +693,14 @@ const SCROLLBAR_TRACK_H = 435;
 // --- Main page ---
 const CalculateCostPage = () => {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const { isAuthenticated, user } = useAuth();
     const [currentStep, setCurrentStep] = useState(1);
     const [showModal, setShowModal] = useState(false);
+    const [calculatedPrice, setCalculatedPrice] = useState(null);
+    const [priceLoading, setPriceLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState("");
     const [selections, setSelections] = useState({
         step1: null,
         step2: ["accept_requests"],
@@ -716,6 +737,28 @@ const CalculateCostPage = () => {
     }, []);
 
     useEffect(() => {
+        const service = searchParams.get("service");
+        const presetStep1 = service ? STEP1_BY_SERVICE[service] : null;
+
+        if (!presetStep1) {
+            return;
+        }
+
+        setSelections((prev) => {
+            if (prev.step1 === presetStep1) {
+                return prev;
+            }
+
+            return {
+                ...prev,
+                step1: presetStep1,
+            };
+        });
+
+        setCurrentStep((prev) => (prev < 2 ? 2 : prev));
+    }, [searchParams]);
+
+    useEffect(() => {
         const el = cardsScrollRef.current;
         if (!el) return;
         updateThumb();
@@ -728,7 +771,83 @@ const CalculateCostPage = () => {
         };
     }, [currentStep, updateThumb]);
 
-    const price = computePrice(selections);
+    useEffect(() => {
+        if (currentStep !== 7 || !isAuthenticated) {
+            return undefined;
+        }
+
+        let cancelled = false;
+
+        (async () => {
+            let profileUser = user;
+
+            try {
+                const data = await fetchProfile();
+                profileUser = data.user;
+            } catch {
+                // оставляем user из контекста
+            }
+
+            if (cancelled || !profileUser) {
+                return;
+            }
+
+            setContactForm((prev) => ({
+                ...prev,
+                name: prev.name || profileUser.name || "",
+                phone: prev.phone || profileUser.phone || "",
+                email: prev.email || profileUser.email || "",
+            }));
+        })();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [currentStep, isAuthenticated, user]);
+
+    const costPayload = buildCostJsonPayload(selections);
+    const localPrice = computePrice(selections);
+    const price = calculatedPrice ?? localPrice;
+
+    useEffect(() => {
+        if (!costPayload) {
+            setCalculatedPrice(null);
+            return undefined;
+        }
+
+        const controller = new AbortController();
+        setPriceLoading(true);
+
+        (async () => {
+            try {
+                const url = `/api/calculatedCost?costJson=${encodeURIComponent(JSON.stringify(costPayload))}`;
+                const response = await fetch(url, { signal: controller.signal });
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (
+                    typeof data.calculatedCost === "number" &&
+                    Number.isFinite(data.calculatedCost)
+                ) {
+                    setCalculatedPrice(data.calculatedCost);
+                }
+            } catch (err) {
+                if (err.name !== "AbortError") {
+                    console.error("[CalculateCostPage] calculatedCost", err);
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    setPriceLoading(false);
+                }
+            }
+        })();
+
+        return () => controller.abort();
+    }, [JSON.stringify(costPayload)]);
 
     const stepData = currentStep <= 6 ? STEPS_DATA[currentStep - 1] : null;
 
@@ -766,8 +885,36 @@ const CalculateCostPage = () => {
         }
     };
 
-    const handleSubmit = () => {
-        setShowModal(true);
+    const handleSubmit = async () => {
+        setSubmitError("");
+
+        if (!contactForm.name.trim() || !contactForm.phone.trim() || !contactForm.email.trim()) {
+            setSubmitError("Заполните имя, телефон и почту");
+            return;
+        }
+
+        const payload = buildCostJsonPayload(selections);
+        const summary = buildCalculatorSummary(selections);
+        const commentParts = [contactForm.comment.trim(), summary].filter(Boolean);
+        const body = {
+            name: contactForm.name.trim(),
+            phone: contactForm.phone.trim(),
+            email: contactForm.email.trim(),
+            comment: commentParts.join("\n\n"),
+            calculatedCost: price,
+            costPayload: payload,
+        };
+
+        setIsSubmitting(true);
+
+        try {
+            await submitFeedback(body);
+            setShowModal(true);
+        } catch (err) {
+            setSubmitError(err instanceof Error ? err.message : "Не удалось отправить заявку");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const sol = selections.step1
@@ -1048,12 +1195,16 @@ const CalculateCostPage = () => {
                                 rows={4}
                             />
                         </div>
+                        {submitError && (
+                            <p className={styles.submitError}>{submitError}</p>
+                        )}
                         <button
                             className={styles.submitBtn}
                             onClick={handleSubmit}
                             type="button"
+                            disabled={isSubmitting}
                         >
-                            Отправить заявку
+                            {isSubmitting ? "Отправка…" : "Отправить заявку"}
                         </button>
                         <div className={styles.consentText}>
                             <InfoSvg className={styles.consentInfoIcon} />

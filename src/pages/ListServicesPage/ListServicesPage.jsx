@@ -1,12 +1,19 @@
 import styles from './ListServicesPage.module.css';
+import { useNavigate } from "react-router-dom";
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
 import ConsultationForm from '@components/ConsultationForm/ConsultationForm';
+import { ROUTER } from "@utils/router-path";
 
 import { ReactComponent as ChartBarVertical } from '@assets/icons/Chart_Bar_Vertical.svg';
 import { ReactComponent as Devices } from '@assets/icons/Devices.svg';
 import { ReactComponent as UserCardID } from '@assets/icons/User_Card_ID.svg';
 
 const ListServicesPage = () => {
+    const navigate = useNavigate();
+
+    const goToCalculator = (service) => {
+        navigate(`/${ROUTER.INDEX.children.CALCULATE_COST}?service=${service}`);
+    };
 
     return (
         <div className={styles.servicesBlock}>
@@ -27,6 +34,7 @@ const ListServicesPage = () => {
                     <ButtonComponent 
                         arrowOrientation="right"
                         isContentCentered={true}
+                        onClick={() => goToCalculator("analytics")}
                     >
                         Рассчитать стоимость
                     </ButtonComponent>
@@ -42,6 +50,7 @@ const ListServicesPage = () => {
                     <ButtonComponent 
                         arrowOrientation="right"
                         isContentCentered={true}
+                        onClick={() => goToCalculator("miniapp")}
                     >
                         Рассчитать стоимость
                     </ButtonComponent>
@@ -57,6 +66,7 @@ const ListServicesPage = () => {
                     <ButtonComponent 
                         arrowOrientation="right"
                         isContentCentered={true}
+                        onClick={() => goToCalculator("biometrics")}
                     >
                         Рассчитать стоимость
                     </ButtonComponent>

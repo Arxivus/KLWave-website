@@ -141,6 +141,12 @@
     margin: 0;
 }
 
+.apiError {
+    color: #d32f2f;
+    font-size: var(--fs-small);
+    margin: 0;
+}
+
 @media (max-width: 520px) {
     .card {
         padding: 32px 24px;
