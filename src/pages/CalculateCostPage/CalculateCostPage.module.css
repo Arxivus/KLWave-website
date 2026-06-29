@@ -11,6 +11,7 @@
     margin: 0 auto;
     display: flex;
     align-items: flex-start;
+    justify-content: center;
     gap: 32px;
 }
 
@@ -49,8 +50,9 @@
 .summaryHeader {
     display: flex;
     align-items: center;
-    gap: 24px;
+    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 16px;
 }
 
 .summaryPrice {
@@ -80,7 +82,7 @@
 .stepperLine {
     flex: 1;
     height: 1.5px;
-    background: #C5D3E8;
+    background: #c5d3e8;
 }
 
 .stepperLineDone {
@@ -141,7 +143,7 @@
     height: 435px;
     flex-shrink: 0;
     margin-left: 16px;
-    background: #D4D7D7;
+    background: #d4d7d7;
     border-radius: 4px;
     position: relative;
 }
@@ -157,8 +159,9 @@
 
 /* Question */
 .questionTitle {
-    font-size: 24px;
-    font-weight: var(--fw-bold);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
     color: var(--fc-secondary);
     margin: 0;
 }
@@ -166,8 +169,9 @@
 /* Cards grid */
 .cardsArea {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 542px);
     gap: 16px;
+    align-items: start;
 }
 
 .cardsAreaList {
@@ -193,14 +197,16 @@
     position: relative;
     box-sizing: border-box;
     background: #fff;
-    border: 1px solid #6B6E6E;
+    border: 1px solid #6b6e6e;
     border-radius: 12px;
     padding: 32px;
     text-align: left;
     width: 100%;
-    height: 192px;
+    min-height: 146px;
     cursor: pointer;
-    transition: border-color var(--anim-transition), background var(--anim-transition);
+    transition:
+        border-color var(--anim-transition),
+        background var(--anim-transition);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -212,11 +218,11 @@
 
 .optionCardSelected {
     border-color: var(--bg-primary);
-    background: #EBF2FF;
+    background: #ebf2ff;
 }
 
 .optionCardIncluded {
-    border-color: #8AA4D6;
+    border-color: #8aa4d6;
     cursor: default;
 }
 
@@ -272,7 +278,7 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    border: 1.5px solid #6B6E6E;
+    border: 1.5px solid #6b6e6e;
     background: #fff;
     display: flex;
     align-items: center;
@@ -297,13 +303,15 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    border: 1px solid #6B6E6E;
+    border: 1px solid #6b6e6e;
     background: #fff;
     padding: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: border-color var(--anim-transition), background var(--anim-transition);
+    transition:
+        border-color var(--anim-transition),
+        background var(--anim-transition);
     box-sizing: border-box;
 }
 
@@ -315,7 +323,7 @@
 /* Included badge */
 .includedBadge {
     align-self: flex-end;
-    background: #8AA4D6;
+    background: #8aa4d6;
     color: #fff;
     font-size: 13px;
     font-weight: var(--fw-medium);
@@ -338,16 +346,16 @@
 
 /* Hint bar */
 .hintBar {
-    height: 56px;
-    background: #EBF2FF;
+    min-height: 56px;
+    background: #ebf2ff;
     border-radius: 10px;
-    padding: 0 16px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: var(--fs-regular);
     color: var(--fc-primary);
-    white-space: nowrap;
+    flex-wrap: wrap;
 }
 
 .hintLink {
@@ -359,7 +367,7 @@
 .messengerCard {
     position: relative;
     background: #fff;
-    border: 1px solid #6B6E6E;
+    border: 1px solid #6b6e6e;
     border-radius: 12px;
     padding: 16px 12px;
     display: flex;
@@ -367,7 +375,9 @@
     align-items: center;
     gap: 10px;
     cursor: pointer;
-    transition: border-color var(--anim-transition), background var(--anim-transition);
+    transition:
+        border-color var(--anim-transition),
+        background var(--anim-transition);
 }
 
 .messengerCard:hover {
@@ -376,7 +386,7 @@
 
 .messengerCardSelected {
     border-color: var(--bg-primary);
-    background: #EBF2FF;
+    background: #ebf2ff;
 }
 
 .messengerCardControl {
@@ -399,7 +409,7 @@
 }
 
 .messengerBadge {
-    background: #8AA4D6;
+    background: #8aa4d6;
     color: #fff;
     font-size: 12px;
     font-weight: var(--fw-medium);
@@ -413,12 +423,14 @@
     align-items: center;
     justify-content: space-between;
     background: #fff;
-    border: 1px solid #6B6E6E;
+    border: 1px solid #6b6e6e;
     border-radius: 12px;
     padding: 20px 24px;
     cursor: pointer;
     text-align: left;
-    transition: border-color var(--anim-transition), background var(--anim-transition);
+    transition:
+        border-color var(--anim-transition),
+        background var(--anim-transition);
     gap: 16px;
 }
 
@@ -428,7 +440,7 @@
 
 .listCardSelected {
     border-color: var(--bg-primary);
-    background: #EBF2FF;
+    background: #ebf2ff;
 }
 
 .listCardIcon {
@@ -470,7 +482,7 @@
 }
 
 .listBadgeNeutral {
-    background: #C5D3E8;
+    background: #c5d3e8;
     color: var(--fc-primary);
 }
 
@@ -483,8 +495,8 @@
 .rightPanel {
     width: 448px;
     flex-shrink: 0;
-    background: #D7E6FD;
-    border: 1.5px solid #74A0ED;
+    background: #d7e6fd;
+    border: 1.5px solid #74a0ed;
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -554,14 +566,18 @@
 }
 
 .panelOptLabel {
-    color: var(--bg-primary);
+    color: var(--fc-primary);
 }
 
 .panelCheckIcon {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    color: var(--bg-primary);
+    color: #2D2E2E;
+}
+
+.hintBar .infoIcon {
+    color: #0553DB;
 }
 
 .infoIcon {
@@ -575,13 +591,13 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    color: #8AA4D6;
+    color: #8aa4d6;
 }
 
 .trashIcon {
     width: 18px;
     height: 18px;
-    color: #E53935;
+    color: #e53935;
 }
 
 .panelInfoText {
@@ -589,7 +605,7 @@
     align-items: flex-start;
     gap: 6px;
     font-size: 13px;
-    color: #74A0ED;
+    color: #74a0ed;
     margin: 0;
     line-height: 1.5;
 }
@@ -691,7 +707,7 @@
 }
 
 .summaryTable {
-    border: 1px solid #D4D7D7;
+    border: 1px solid #d4d7d7;
     border-radius: 12px;
     overflow: hidden;
     padding: 32px;
@@ -713,7 +729,7 @@
     display: flex;
     align-items: flex-start;
     padding: 16px 0;
-    border-bottom: 1px solid #D4D7D7;
+    border-bottom: 1px solid #d4d7d7;
     gap: 16px;
 }
 
@@ -769,7 +785,7 @@
 }
 
 .trashBtn:hover {
-    background: #FFF2F2;
+    background: #fff2f2;
 }
 
 /* Nav buttons */
@@ -790,12 +806,14 @@
     font-weight: var(--fw-medium);
     font-family: var(--font-regular);
     cursor: pointer;
-    transition: background var(--anim-transition), color var(--anim-transition);
+    transition:
+        background var(--anim-transition),
+        color var(--anim-transition);
     white-space: nowrap;
 }
 
 .btnOutline:hover {
-    background: #EBF2FF;
+    background: #ebf2ff;
 }
 
 .btnPrimary {
@@ -825,4 +843,273 @@
 
 .rightPanelStep7 {
     gap: 0;
+}
+
+/* Blue prompt text shown in right panel when access control is selected on step 1 */
+.panelPromptText {
+    font-family: var(--font-regular);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #0553DB;
+    margin: 0;
+}
+
+/* Model thumbnail in summary table row */
+.summaryModelImage {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Biometric model card: 1100×136px, padding 16px top/bottom/left, 32px right */
+.biometricCard {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 136px;
+    background: #fff;
+    border: 1px solid #6b6e6e;
+    border-radius: 12px;
+    padding: 16px 32px 16px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    text-align: left;
+    transition:
+        border-color var(--anim-transition),
+        background var(--anim-transition);
+}
+
+.biometricCard:hover {
+    border-color: var(--bg-primary);
+}
+
+.biometricCardSelected {
+    border-color: var(--bg-primary);
+    background: #ebf2ff;
+}
+
+.biometricCardImage {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.biometricCardTexts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.biometricCardTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--fc-primary);
+    line-height: 28px;
+}
+
+.biometricCardDesc {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--fc-primary);
+    line-height: 24px;
+}
+
+/* Tall variant for step 1 cards */
+.optionCardTall {
+    min-height: 192px;
+}
+
+/* Auto-height variant of optionCard (used for quantity cards) */
+.optionCardAuto {
+    height: auto;
+    min-height: 146px;
+}
+
+/* Quantity counter (+/- control) */
+.quantityCounter {
+    width: 217px;
+    height: 56px;
+    border-radius: 16px;
+    background: #E8F0FD;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Extra spacing when counter is inside a card (step 3) */
+.quantityCounterCard {
+    margin-top: 8px;
+    align-self: flex-start;
+}
+
+/* Selected card state: counter colors */
+.optionCardSelected .quantityCounter {
+    background: #C6D8FA;
+}
+
+.optionCardSelected .counterBtn {
+    background: #8AA4D6;
+}
+
+.optionCardSelected .counterBtn:hover {
+    background: #7a93c5;
+}
+
+.optionCardSelected .counterBtn rect {
+    fill: #FFFFFF;
+}
+
+.counterBtn {
+    box-sizing: border-box;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #D7E6FD;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background var(--anim-transition);
+    margin-top: 0;
+}
+
+.counterBtn:hover {
+    background: #c4d4f6;
+}
+
+.counterValue {
+    flex: 1;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    color: var(--fc-primary);
+    font-family: var(--font-regular);
+}
+
+/* Final step header title (larger than regular pageTitle) */
+.pageTitleFinal {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+/* Access control summary step styles */
+.acSummaryTitle {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    color: var(--fc-secondary);
+    margin: 0;
+}
+
+.summaryRowVertical {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acSummaryRowHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+}
+
+.acSummaryRowRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.acSummaryCat {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    color: var(--fc-secondary);
+}
+
+.acSummaryItemLabel {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    color: var(--bg-primary);
+}
+
+.acSummaryModelImage {
+    width: 96px;
+    height: 96px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Standalone quantity counter (always visible on step 3) */
+.acQuantityStandalone {
+    background: #E8F0FD;
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.acQuantityLabel {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    color: var(--fc-primary);
+}
+
+.acCounterControl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.acCounterBtn {
+    width: 56px;
+    height: 56px;
+    background: #D7E6FD;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--anim-transition);
+}
+
+.acCounterBtn:hover:not(:disabled) {
+    background: #c4d4f6;
+}
+
+.acCounterBtnDisabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.acCounterValue {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    color: var(--fc-primary);
+    min-width: 56px;
+    text-align: center;
 }
