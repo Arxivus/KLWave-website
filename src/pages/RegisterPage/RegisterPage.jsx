@@ -4,6 +4,7 @@ import styles from "./RegisterPage.module.css";
 import Input from "@components/Input/Input";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import { ROUTER } from "@utils/router-path";
+import { useAuth } from "@context/AuthContext";
 import LetterSentImg from "@assets/images/Letter_Sent.png";
 import CompleteImg from "@assets/images/Complete.png";
 import RegisterBg from "@assets/images/Register-Background.svg?url";
@@ -49,7 +50,11 @@ const KLWaveLogo = () => (
 
 const RegisterPage = () => {
     const navigate = useNavigate();
+    const { register, login } = useAuth();
+    const [mode, setMode] = useState("register");
     const [step, setStep] = useState(STEPS.FORM);
+    const [apiError, setApiError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [form, setForm] = useState({
         name: "",
         lastName: "",
@@ -71,7 +76,7 @@ const RegisterPage = () => {
             setCountdown((prev) => {
                 if (prev <= 1) {
                     clearInterval(timerRef.current);
-                    navigate(`/${ROUTER.INDEX.children.MAIN}`);
+                    navigate(`/${ROUTER.PERSONAL_ACCOUNT.path}`);
                     return 0;
                 }
                 return prev - 1;
@@ -115,9 +120,39 @@ const RegisterPage = () => {
     const handleBlur = (field) => () =>
         setTouched((prev) => ({ ...prev, [field]: true }));
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         setTouched({ name: true, lastName: true, email: true, password: true });
-        if (isFormValid) setStep(STEPS.CONFIRMATION);
+        setApiError("");
+
+        if (mode === "login") {
+            if (!form.email.trim() || !form.password) return;
+            setIsSubmitting(true);
+            try {
+                await login(form.email.trim(), form.password);
+                navigate(`/${ROUTER.PERSONAL_ACCOUNT.path}`);
+            } catch (err) {
+                setApiError(err instanceof Error ? err.message : "Ошибка входа");
+            } finally {
+                setIsSubmitting(false);
+            }
+            return;
+        }
+
+        if (!isFormValid) return;
+
+        setIsSubmitting(true);
+        try {
+            await register({
+                email: form.email.trim(),
+                password: form.password,
+                name: `${form.name.trim()} ${form.lastName.trim()}`.trim(),
+            });
+            setStep(STEPS.SUCCESS);
+        } catch (err) {
+            setApiError(err instanceof Error ? err.message : "Ошибка регистрации");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -126,29 +161,35 @@ const RegisterPage = () => {
             <div className={styles.card}>
                 <div className={styles.logoBlock}>
                     <KLWaveLogo />
-                    <p className={styles.subtitle}>Создание аккаунта</p>
+                    <p className={styles.subtitle}>
+                        {mode === "register" ? "Создание аккаунта" : "Вход в сервис"}
+                    </p>
                 </div>
 
                 {step === STEPS.FORM && (
                     <div className={styles.form}>
-                        <Input
-                            label="Имя"
-                            value={form.name}
-                            onChange={handleChange("name")}
-                            onBlur={handleBlur("name")}
-                            placeholder="Введите имя"
-                            error={errors.name}
-                            fullWidth
-                        />
-                        <Input
-                            label="Фамилия"
-                            value={form.lastName}
-                            onChange={handleChange("lastName")}
-                            onBlur={handleBlur("lastName")}
-                            placeholder="Введите фамилию"
-                            error={errors.lastName}
-                            fullWidth
-                        />
+                        {mode === "register" && (
+                            <>
+                                <Input
+                                    label="Имя"
+                                    value={form.name}
+                                    onChange={handleChange("name")}
+                                    onBlur={handleBlur("name")}
+                                    placeholder="Введите имя"
+                                    error={errors.name}
+                                    fullWidth
+                                />
+                                <Input
+                                    label="Фамилия"
+                                    value={form.lastName}
+                                    onChange={handleChange("lastName")}
+                                    onBlur={handleBlur("lastName")}
+                                    placeholder="Введите фамилию"
+                                    error={errors.lastName}
+                                    fullWidth
+                                />
+                            </>
+                        )}
                         <Input
                             label="Почта"
                             value={form.email}
@@ -169,26 +210,41 @@ const RegisterPage = () => {
                             error={errors.password}
                             fullWidth
                         />
+                        {apiError && <p className={styles.apiError}>{apiError}</p>}
                         <ButtonComponent
                             isSecondStyleUsed
                             isWidthGriddy
                             isContentCentered
                             size="sm"
-                            disabled={!isFormValid}
+                            disabled={mode === "register" ? !isFormValid || isSubmitting : isSubmitting}
                             onClick={handleSubmit}
                         >
-                            Продолжить
+                            {mode === "register" ? "Зарегистрироваться" : "Войти"}
                         </ButtonComponent>
-                        <p className={styles.consent}>
-                            Регистрируясь, я подтверждаю свое{" "}
-                            <Link
-                                to={`/${ROUTER.PRIVACY_POLICY.path}`}
-                                className={styles.link}
-                            >
-                                согласие
-                            </Link>{" "}
-                            на обработку персональных данных
-                        </p>
+                        <button
+                            type="button"
+                            className={styles.link}
+                            onClick={() => {
+                                setMode(mode === "register" ? "login" : "register");
+                                setApiError("");
+                            }}
+                        >
+                            {mode === "register"
+                                ? "Уже есть аккаунт? Войти"
+                                : "Нет аккаунта? Зарегистрироваться"}
+                        </button>
+                        {mode === "register" && (
+                            <p className={styles.consent}>
+                                Регистрируясь, я подтверждаю свое{" "}
+                                <Link
+                                    to={`/${ROUTER.PRIVACY_POLICY.path}`}
+                                    className={styles.link}
+                                >
+                                    согласие
+                                </Link>{" "}
+                                на обработку персональных данных
+                            </p>
+                        )}
                     </div>
                 )}
 
@@ -246,9 +302,7 @@ const RegisterPage = () => {
                             isWidthGriddy
                             isContentCentered
                             size="sm"
-                            onClick={() =>
-                                navigate(`/${ROUTER.INDEX.children.MAIN}`)
-                            }
+                            onClick={() => navigate(`/${ROUTER.INDEX.path}`)}
                         >
                             Перейти в сервис
                         </ButtonComponent>
@@ -256,7 +310,9 @@ const RegisterPage = () => {
                             isWidthGriddy
                             isContentCentered
                             size="sm"
-                            onClick={() => {}}
+                            onClick={() =>
+                                navigate(`/${ROUTER.PERSONAL_ACCOUNT.path}`)
+                            }
                         >
                             Перейти в личный кабинет
                         </ButtonComponent>

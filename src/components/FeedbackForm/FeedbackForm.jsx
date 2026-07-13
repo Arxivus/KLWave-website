@@ -20,13 +20,47 @@ const FeedbackForm = ({
         email: "",
         comment: "",
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState("");
+    const [isSuccess, setIsSuccess] = useState(false);
 
     const handleChange = (field) => (e) =>
         setValues((prev) => ({ ...prev, [field]: e.target.value }));
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        onSubmit?.(values);
+        setSubmitError("");
+        setIsSuccess(false);
+
+        if (!values.name.trim() || !values.phone.trim() || !values.email.trim()) {
+            setSubmitError("Заполните имя, телефон и email");
+            return;
+        }
+
+        if (typeof onSubmit !== "function") {
+            return;
+        }
+
+        setIsSubmitting(true);
+        try {
+            await onSubmit({
+                name: values.name.trim(),
+                phone: values.phone.trim(),
+                email: values.email.trim(),
+                comment: values.comment.trim(),
+            });
+            setValues({
+                name: "",
+                phone: "",
+                email: "",
+                comment: "",
+            });
+            setIsSuccess(true);
+        } catch (err) {
+            setSubmitError(err instanceof Error ? err.message : "Не удалось отправить заявку");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -72,9 +106,12 @@ const FeedbackForm = ({
                 isSecondStyleUsed
                 isWidthGriddy
                 isContentCentered
+                disabled={isSubmitting}
             >
-                {buttonText}
+                {isSubmitting ? "Отправляем..." : buttonText}
             </ButtonComponent>
+            {submitError ? <p className={styles.errorText}>{submitError}</p> : null}
+            {isSuccess ? <p className={styles.successText}>Заявка отправлена. Мы скоро свяжемся с вами.</p> : null}
         </form>
     );
 };
