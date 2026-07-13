@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import styles from "./CalculateCostPage.module.css";
-import { STEPS_DATA, SOLUTION_TYPES, BASE_INCLUDED } from "./briefData";
+import { STEPS_DATA, ACCESS_CONTROL_STEPS, SOLUTION_TYPES, BASE_INCLUDED, DATA_BASE_INCLUDED } from "./briefData";
 import { ROUTER } from "@utils/router-path";
 import Input from "@components/Input/Input";
 import Textarea from "@components/Textarea/Textarea";
@@ -40,6 +40,9 @@ import TgLogo from "@assets/images/tg lofo.png";
 import MaxLogo from "@assets/images/Логотип_MAX.png";
 import VkLogo from "@assets/images/vk logo.png";
 import AllLogo from "@assets/images/messangers logo.png";
+import ModelMImg from "@assets/images/Model-M.png";
+import ModelCImg from "@assets/images/Model-C.png";
+import ModelPImg from "@assets/images/Model-P.png";
 
 const OPTION_ICONS = {
     File_Edit: FileEditIcon,
@@ -73,7 +76,7 @@ const STEP1_BY_SERVICE = {
     biometrics: "access",
 };
 
-const formatPrice = (n) => n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₽";
+const formatPrice = (n) => n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₽";
 
 const CheckIcon = () => (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -89,35 +92,40 @@ const CheckIcon = () => (
 
 // --- Price calculation ---
 function computePrice(selections) {
-    const { step1, step2, step3, step5, step6 } = selections;
-    if (!step1) return 0;
+    if (!selections.step1) return 0;
 
-    const sol =
-        SOLUTION_TYPES[
-            STEPS_DATA[0].options.find((o) => o.id === step1)?.solutionType
-        ];
+    const step1opt = STEPS_DATA[0].options.find((o) => o.id === selections.step1);
+    const sol = SOLUTION_TYPES[step1opt?.solutionType];
     if (!sol) return 0;
 
+    if (selections.step1 === "access") {
+        if (!selections.ac_model) return 0;
+        const modelOpt = ACCESS_CONTROL_STEPS[0].options.find(
+            (o) => o.id === selections.ac_model,
+        );
+        const modelPrice = modelOpt?.price ?? 0;
+        if (selections.ac_quantity_type === "single") return modelPrice;
+        if (selections.ac_quantity_type === "exact") return modelPrice * selections.ac_quantity;
+        return 0;
+    }
+
+    const { step2, step3, step5, step6 } = selections;
     let base = sol.basePrice;
     let addons = 0;
 
-    // step2 checkboxes
     STEPS_DATA[1].options.forEach((opt) => {
         if (!opt.included && opt.price && step2.includes(opt.id))
             addons += opt.price;
     });
 
-    // step3 checkboxes
     STEPS_DATA[2].options.forEach((opt) => {
         if (!opt.included && opt.price && step3.includes(opt.id))
             addons += opt.price;
     });
 
-    // step5 radio upgrade
     const s5opt = STEPS_DATA[4].options.find((o) => o.id === step5);
     if (s5opt && !s5opt.included && s5opt.price) addons += s5opt.price;
 
-    // step6 multiplier
     const s6opt = STEPS_DATA[5].options.find((o) => o.id === step6);
     const multiplier = s6opt ? s6opt.multiplier : 1;
 
@@ -125,6 +133,27 @@ function computePrice(selections) {
 }
 
 function computeAdditionalOptions(selections) {
+    if (selections.step1 === "access") {
+        const opts = [];
+        if (selections.ac_model) {
+            const modelOpt = ACCESS_CONTROL_STEPS[0].options.find(
+                (o) => o.id === selections.ac_model,
+            );
+            if (modelOpt)
+                opts.push({ id: "ac_model", label: modelOpt.title, price: null });
+        }
+        if (selections.ac_quantity_type) {
+            const qtyLabel =
+                selections.ac_quantity_type === "single"
+                    ? "1 устройство"
+                    : selections.ac_quantity_type === "exact"
+                      ? `${selections.ac_quantity} устройств`
+                      : "Уточняется";
+            opts.push({ id: "ac_qty", label: qtyLabel, price: null });
+        }
+        return opts;
+    }
+
     const { step2, step3, step4, step5, step6 } = selections;
     const opts = [];
 
@@ -191,9 +220,9 @@ function computeAdditionalOptions(selections) {
 }
 
 // --- Stepper ---
-const Stepper = ({ current }) => (
+const Stepper = ({ current, total }) => (
     <div className={styles.stepper}>
-        {Array.from({ length: TOTAL_STEPS }, (_, i) => {
+        {Array.from({ length: total }, (_, i) => {
             const n = i + 1;
             const done = n < current;
             const active = n === current;
@@ -216,7 +245,7 @@ const Stepper = ({ current }) => (
 );
 
 // --- Option cards ---
-const RadioCard = ({ option, selected, onChange, showHint }) => {
+const RadioCard = ({ option, selected, onChange, showHint, tall }) => {
     const isIncluded = option.included;
     const isSelected = selected === option.id;
     const Icon = option.icon ? OPTION_ICONS[option.icon] : null;
@@ -224,7 +253,7 @@ const RadioCard = ({ option, selected, onChange, showHint }) => {
     return (
         <div className={styles.cardWrapper}>
             <button
-                className={`${styles.optionCard} ${isSelected ? styles.optionCardSelected : ""} ${isIncluded ? styles.optionCardIncluded : ""}`}
+                className={`${styles.optionCard} ${tall ? styles.optionCardTall : ""} ${isSelected ? styles.optionCardSelected : ""} ${isIncluded ? styles.optionCardIncluded : ""}`}
                 onClick={() => !isIncluded && onChange(option.id)}
                 type="button"
             >
@@ -391,6 +420,118 @@ const ListRadioCard = ({ option, selected, onChange }) => {
     );
 };
 
+const BiometricModelCard = ({ option, selected, onChange }) => {
+    const isSelected = selected === option.id;
+    const img = MODEL_IMAGES[option.image];
+    return (
+        <button
+            className={`${styles.biometricCard} ${isSelected ? styles.biometricCardSelected : ""}`}
+            onClick={() => onChange(option.id)}
+            type="button"
+        >
+            {img && (
+                <img
+                    src={img}
+                    alt={option.title}
+                    className={styles.biometricCardImage}
+                />
+            )}
+            <div className={styles.biometricCardTexts}>
+                <span className={styles.biometricCardTitle}>{option.title}</span>
+                <span className={styles.biometricCardDesc}>{option.description}</span>
+            </div>
+            <span className={`${styles.listBadge} ${styles.listBadgePrimary}`}>
+                от {formatPrice(option.price)} за устройство
+            </span>
+            <div className={styles.cardControl}>
+                <div
+                    className={`${styles.radioCircle} ${isSelected ? styles.radioCircleActive : ""}`}
+                >
+                    {isSelected && <div className={styles.radioInner} />}
+                </div>
+            </div>
+        </button>
+    );
+};
+
+const QuantityOptionCard = ({ option, selected, onChange, quantity, onQuantityChange }) => {
+    const isSelected = selected === option.id;
+    return (
+        <div className={styles.cardWrapper}>
+            <div
+                className={`${styles.optionCard} ${styles.optionCardAuto} ${isSelected ? styles.optionCardSelected : ""}`}
+                onClick={() => onChange(option.id)}
+                role="radio"
+                aria-checked={isSelected}
+                tabIndex={0}
+                onKeyDown={(e) =>
+                    (e.key === "Enter" || e.key === " ") && onChange(option.id)
+                }
+            >
+                <div className={styles.cardTopRow}>
+                    <div className={styles.cardTexts}>
+                        <span className={styles.cardTitle}>{option.title}</span>
+                        {option.description && (
+                            <span className={styles.cardDesc}>{option.description}</span>
+                        )}
+                    </div>
+                    <div className={styles.cardControl}>
+                        <div
+                            className={`${styles.radioCircle} ${isSelected ? styles.radioCircleActive : ""}`}
+                        >
+                            {isSelected && <div className={styles.radioInner} />}
+                        </div>
+                    </div>
+                </div>
+                {option.hasCounter && (
+                    <div
+                        className={`${styles.quantityCounter} ${styles.quantityCounterCard}`}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            className={styles.counterBtn}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onQuantityChange(Math.max(1, quantity - 1));
+                            }}
+                            type="button"
+                        >
+                            <svg width="24" height="4" viewBox="0 0 24 4" fill="none">
+                                <rect width="24" height="4" rx="2" fill="#6B6E6E" />
+                            </svg>
+                        </button>
+                        <span className={styles.counterValue}>{quantity}</span>
+                        <button
+                            className={styles.counterBtn}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onQuantityChange(Math.min(100, quantity + 1));
+                            }}
+                            type="button"
+                        >
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="0" y="10" width="24" height="4" rx="2" fill="#6B6E6E" />
+                                <rect x="10" y="0" width="4" height="24" rx="2" fill="#6B6E6E" />
+                            </svg>
+                        </button>
+                    </div>
+                )}
+            </div>
+            {isSelected && option.hint && (
+                <div className={styles.hintBar}>
+                    <InfoSvg className={styles.infoIcon} />
+                    {typeof option.hint === "string" ? option.hint : (
+                        <>
+                            {option.hint.prefix}
+                            <span className={styles.hintLink}>{option.hint.highlighted}</span>
+                        </>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+};
+
 // --- Right Panel ---
 const RightPanel = ({ step, selections, price }) => {
     const sol = selections.step1
@@ -400,6 +541,103 @@ const RightPanel = ({ step, selections, price }) => {
           ]
         : null;
 
+    // --- Access control path ---
+    if (selections.step1 === "access") {
+        const acModelOpt = selections.ac_model
+            ? ACCESS_CONTROL_STEPS[0].options.find((o) => o.id === selections.ac_model)
+            : null;
+        const acModelPrice = acModelOpt?.price ?? 0;
+
+        // Step 1: zero price + blue prompt + info
+        if (step === 1) {
+            return (
+                <div className={styles.rightPanel}>
+                    <div className={styles.panelPriceBlock}>
+                        <p className={styles.panelPriceLabel}>
+                            Предварительная стоимость
+                        </p>
+                        <p className={styles.panelPrice}>
+                            <span className={styles.panelPriceNum}>0 ₽</span>
+                        </p>
+                    </div>
+                    <p className={styles.panelPromptText}>
+                        Нажмите «Продолжить» и выберите модель модуля, чтобы
+                        начать расчёт
+                    </p>
+                    <p className={styles.panelInfoText}>
+                        <InfoSvg className={styles.infoIcon} />
+                        Точная стоимость будет известна после получения обратной
+                        связи от компании
+                    </p>
+                </div>
+            );
+        }
+
+        // Compute display price and subtitle for steps 2+
+        let acDisplayPrice = 0;
+        let acSubtitleText = null;
+        let acSubtitleBlue = false;
+
+        if (step === 2 && acModelOpt) {
+            acDisplayPrice = acModelPrice;
+            const letter = acModelOpt.title.replace("Model ", "");
+            acSubtitleText = `Это базовая стоимость модуля ${letter}`;
+        } else if (step >= 3) {
+            if (selections.ac_quantity_type === "single") {
+                acDisplayPrice = acModelPrice;
+                acSubtitleText = "Это стоимость за 1 устройство";
+            } else if (selections.ac_quantity_type === "exact") {
+                acDisplayPrice = acModelPrice * selections.ac_quantity;
+                acSubtitleText = `Стоимость за ${selections.ac_quantity} устройств`;
+            } else {
+                acDisplayPrice = 0;
+                acSubtitleText = "Выберите количество модулей";
+                acSubtitleBlue = true;
+            }
+        }
+
+        const includedLabel = acModelOpt ? `Модуль "${acModelOpt.title}"` : null;
+
+        return (
+            <div className={styles.rightPanel}>
+                <div className={styles.panelPriceBlock}>
+                    <p className={styles.panelPriceLabel}>
+                        Предварительная стоимость
+                    </p>
+                    <p className={styles.panelPrice}>
+                        <span className={styles.panelPriceNum}>
+                            {acDisplayPrice > 0
+                                ? `≈ ${formatPrice(acDisplayPrice)}`
+                                : "0 ₽"}
+                        </span>
+                    </p>
+                    {acSubtitleText && (
+                        <p className={acSubtitleBlue ? styles.panelPromptText : styles.panelPriceSub}>
+                            {acSubtitleText}
+                        </p>
+                    )}
+                </div>
+                {includedLabel && (
+                    <div className={styles.panelSection}>
+                        <p className={styles.panelSectionTitle}>Что включено?</p>
+                        <ul className={styles.panelList}>
+                            <li className={styles.panelListItem}>
+                                <CircleCheckSvg className={styles.panelCheckIcon} />
+                                <span className={styles.panelOptLabel}>{includedLabel}</span>
+                            </li>
+                        </ul>
+                    </div>
+                )}
+                <p className={styles.panelInfoText}>
+                    <InfoSvg className={styles.infoIcon} />
+                    Точная стоимость будет известна после получения обратной
+                    связи от компании
+                </p>
+            </div>
+        );
+    }
+
+    // --- Default (mini-app / data) path ---
     const additionalOptions = computeAdditionalOptions(selections);
     const basePrice = sol ? sol.basePrice : 0;
     const priceAboveBase = price > basePrice;
@@ -408,27 +646,11 @@ const RightPanel = ({ step, selections, price }) => {
         ? STEPS_DATA[3].options.find((o) => o.id === selections.step4)
         : null;
 
+    const baseIncluded = selections.step1 === "data" ? DATA_BASE_INCLUDED : BASE_INCLUDED;
     const includedItems = [
-        ...BASE_INCLUDED,
+        ...baseIncluded,
         ...(messengerOpt ? [messengerOpt.includedLabel] : []),
     ];
-
-    if (step === 7) {
-        return (
-            <div className={styles.rightPanel}>
-                <h3 className={styles.panelTitle}>Следующий шаг</h3>
-                <p className={styles.panelNextDesc}>
-                    <span className={styles.panelAccent}>
-                        Вы заполняете заявку
-                    </span>
-                    <br />
-                    Мы получаем ваш запрос, уточняем детали проекта,
-                    подготавливаем рекомендации и сообщаем точную стоимость
-                </p>
-                <p className={styles.panelSubtitle}>Заполните данные</p>
-            </div>
-        );
-    }
 
     return (
         <div className={styles.rightPanel}>
@@ -437,9 +659,7 @@ const RightPanel = ({ step, selections, price }) => {
                     Предварительная стоимость
                 </p>
                 <p className={styles.panelPrice}>
-                    <span
-                        className={styles.panelPriceNum}
-                    >{`${selections.step1 ? "≈ " : ""} ${formatPrice(price)}`}</span>
+                    <span className={styles.panelPriceNum}>{selections.step1 ? `≈ ${formatPrice(price)}` : formatPrice(price)}</span>
                 </p>
                 {sol && !priceAboveBase && (
                     <p className={styles.panelPriceSub}>
@@ -468,31 +688,21 @@ const RightPanel = ({ step, selections, price }) => {
                                     {item}
                                 </li>
                             ))}
+                            {additionalOptions.map((opt) => (
+                                <li
+                                    key={opt.id}
+                                    className={styles.panelListItem}
+                                >
+                                    <CircleCheckSvg
+                                        className={styles.panelCheckIcon}
+                                    />
+                                    <span className={styles.panelOptLabel}>
+                                        {opt.label}
+                                    </span>
+                                </li>
+                            ))}
                         </ul>
                     </div>
-
-                    {additionalOptions.length > 0 && (
-                        <div className={styles.panelSection}>
-                            <p className={styles.panelSectionTitle}>
-                                Выбранные дополнительные опции
-                            </p>
-                            <ul className={styles.panelList}>
-                                {additionalOptions.map((opt) => (
-                                    <li
-                                        key={opt.id}
-                                        className={styles.panelListItem}
-                                    >
-                                        <CircleCheckSvg
-                                            className={styles.panelCheckIcon}
-                                        />
-                                        <span className={styles.panelOptLabel}>
-                                            {opt.label}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
 
                     <p className={styles.panelInfoText}>
                         <InfoSvg className={styles.infoIcon} />
@@ -505,7 +715,7 @@ const RightPanel = ({ step, selections, price }) => {
     );
 };
 
-// --- Summary step ---
+// --- Summary step (mini-app / data-platform) ---
 const SummaryStep = ({ selections, onRemove }) => {
     const sol = selections.step1
         ? SOLUTION_TYPES[
@@ -688,6 +898,107 @@ const SummaryStep = ({ selections, onRemove }) => {
     );
 };
 
+// --- Summary step (access control) ---
+const AccessControlSummaryStep = ({ selections, onQuantityChange }) => {
+    const modelOpt = ACCESS_CONTROL_STEPS[0].options.find(
+        (o) => o.id === selections.ac_model,
+    );
+    const modelImg = modelOpt ? MODEL_IMAGES[modelOpt.image] : null;
+
+    const quantityLabel =
+        selections.ac_quantity_type === "single"
+            ? "1 устройство"
+            : selections.ac_quantity_type === "exact"
+              ? `${selections.ac_quantity} устройств`
+              : "Уточняется";
+
+    return (
+        <div className={styles.summaryLeft}>
+            <p className={styles.acSummaryTitle}>Что вошло в расчет?</p>
+            <div className={styles.summaryTable}>
+                <div className={styles.summaryRows}>
+                    {/* Biometric module row */}
+                    {modelOpt && (
+                        <div className={`${styles.summaryRow} ${styles.summaryRowVertical}`}>
+                            <div className={styles.acSummaryRowHeader}>
+                                <span className={styles.acSummaryCat}>
+                                    Биометрический модуль
+                                </span>
+                                <div className={styles.acSummaryRowRight}>
+                                    <span className={styles.acSummaryItemLabel}>
+                                        {modelOpt.title}
+                                    </span>
+                                    {modelOpt.price > 0 && (
+                                        <span className={styles.summaryItemPrice}>
+                                            ≈ {formatPrice(modelOpt.price)}
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+                            {modelImg && (
+                                <img
+                                    src={modelImg}
+                                    alt={modelOpt.title}
+                                    className={styles.acSummaryModelImage}
+                                />
+                            )}
+                        </div>
+                    )}
+
+                    {/* Quantity row */}
+                    {selections.ac_quantity_type && (
+                        <div className={`${styles.summaryRow} ${styles.summaryRowVertical}`}>
+                            <div className={styles.acSummaryRowHeader}>
+                                <span className={styles.acSummaryCat}>Количество</span>
+                                <div className={styles.acSummaryRowRight}>
+                                    <span className={styles.acSummaryItemLabel}>
+                                        {quantityLabel}
+                                    </span>
+                                    {selections.ac_quantity_type === "exact" && (
+                                        <span className={`${styles.listBadge} ${styles.listBadgePrimary}`}>
+                                            множитель × {selections.ac_quantity}
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+                            {selections.ac_quantity_type === "exact" && onQuantityChange && (
+                                <div className={styles.quantityCounter}>
+                                    <button
+                                        className={styles.counterBtn}
+                                        onClick={() =>
+                                            onQuantityChange(Math.max(1, selections.ac_quantity - 1))
+                                        }
+                                        type="button"
+                                    >
+                                        <svg width="24" height="4" viewBox="0 0 24 4" fill="none">
+                                            <rect width="24" height="4" rx="2" fill="#6B6E6E" />
+                                        </svg>
+                                    </button>
+                                    <span className={styles.counterValue}>
+                                        {selections.ac_quantity}
+                                    </span>
+                                    <button
+                                        className={styles.counterBtn}
+                                        onClick={() =>
+                                            onQuantityChange(Math.min(100, selections.ac_quantity + 1))
+                                        }
+                                        type="button"
+                                    >
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect x="0" y="10" width="24" height="4" rx="2" fill="#6B6E6E" />
+                                            <rect x="10" y="0" width="4" height="24" rx="2" fill="#6B6E6E" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+};
+
 const SCROLLBAR_TRACK_H = 435;
 
 // --- Main page ---
@@ -708,6 +1019,9 @@ const CalculateCostPage = () => {
         step4: null,
         step5: null,
         step6: null,
+        ac_model: null,
+        ac_quantity_type: null,
+        ac_quantity: 1,
     });
     const [contactForm, setContactForm] = useState({
         name: "",
@@ -849,10 +1163,22 @@ const CalculateCostPage = () => {
         return () => controller.abort();
     }, [JSON.stringify(costPayload)]);
 
-    const stepData = currentStep <= 6 ? STEPS_DATA[currentStep - 1] : null;
+    const stepData = (() => {
+        if (currentStep === 1) return STEPS_DATA[0];
+        if (isAccessControl && currentStep === 2) return ACCESS_CONTROL_STEPS[0];
+        if (isAccessControl && currentStep === 3) return ACCESS_CONTROL_STEPS[1];
+        if (!isAccessControl && currentStep >= 2 && currentStep <= 6)
+            return STEPS_DATA[currentStep - 1];
+        return null;
+    })();
 
     const canContinue = () => {
         if (currentStep === 1) return !!selections.step1;
+        if (isAccessControl) {
+            if (currentStep === 2) return !!selections.ac_model;
+            if (currentStep === 3) return !!selections.ac_quantity_type;
+            return true;
+        }
         if (currentStep === 4) return !!selections.step4;
         if (currentStep === 6) return !!selections.step6;
         return true;
@@ -924,22 +1250,49 @@ const CalculateCostPage = () => {
           ]
         : null;
 
+    const acModelOpt = isAccessControl && selections.ac_model
+        ? ACCESS_CONTROL_STEPS[0].options.find((o) => o.id === selections.ac_model)
+        : null;
+
+    const pageTitleSuffix = (() => {
+        if (!selections.step1) return null;
+        if (isAccessControl) {
+            if (acModelOpt) {
+                return `биометрического модуля ${acModelOpt.title.replace("Model ", "")}`;
+            }
+            return "биометрических модулей";
+        }
+        return sol?.name ?? null;
+    })();
+
+    const cardsAreaClass = [
+        styles.cardsArea,
+        stepData &&
+        (stepData.layout === "list" || stepData.layout === "biometric-list")
+            ? styles.cardsAreaList
+            : "",
+        stepData && stepData.layout === "grid-4" ? styles.cardsAreaGrid4 : "",
+    ]
+        .filter(Boolean)
+        .join(" ");
+
     return (
         <div className={styles.page}>
             <div className={styles.twoCol}>
                 {/* Left block */}
                 <div className={styles.leftBlock}>
                     {/* Header */}
-                    {currentStep < 7 && (
+                    {!isFinalStep && (
                         <div className={styles.header}>
                             <h1 className={styles.pageTitle}>
                                 Расчет стоимости{" "}
-                                {sol && (
+                                {pageTitleSuffix ? (
                                     <span className={styles.pageTitleAccent}>
-                                        {sol.name}
+                                        {pageTitleSuffix}
                                     </span>
+                                ) : (
+                                    "решения"
                                 )}
-                                {!sol && "решения"}
                             </h1>
                             <p className={styles.pageSubtitle}>
                                 Ответьте на несколько простых вопросов. Мы
@@ -948,9 +1301,9 @@ const CalculateCostPage = () => {
                         </div>
                     )}
 
-                    {currentStep === 7 && (
+                    {isFinalStep && (
                         <div className={styles.summaryHeader}>
-                            <h1 className={styles.pageTitle}>
+                            <h1 className={styles.pageTitleFinal}>
                                 Предварительная стоимость
                             </h1>
                             <p className={styles.summaryPrice}>
@@ -959,10 +1312,10 @@ const CalculateCostPage = () => {
                         </div>
                     )}
 
-                    <Stepper current={currentStep} />
+                    <Stepper current={currentStep} total={totalSteps} />
 
-                    {/* Steps 1-6: fixed question title + scrollable cards + custom scrollbar */}
-                    {currentStep < 7 && (
+                    {/* Steps: fixed question title + scrollable cards + custom scrollbar */}
+                    {!isFinalStep && (
                         <div className={styles.cardsSection}>
                             {stepData && (
                                 <p className={styles.questionTitle}>
@@ -975,12 +1328,12 @@ const CalculateCostPage = () => {
                                     className={styles.cardsScroll}
                                 >
                                     {stepData && (
-                                        <div
-                                            className={`${styles.cardsArea} ${stepData.layout === "list" ? styles.cardsAreaList : ""} ${stepData.layout === "grid-4" ? styles.cardsAreaGrid4 : ""}`}
-                                        >
+                                        <div className={cardsAreaClass}>
+                                            {/* Standard radio grid */}
                                             {stepData.type === "radio" &&
                                                 stepData.layout !== "list" &&
                                                 stepData.layout !== "grid-4" &&
+                                                stepData.layout !== "biometric-list" &&
                                                 stepData.options.map((opt) => (
                                                     <RadioCard
                                                         key={opt.id}
@@ -1001,8 +1354,10 @@ const CalculateCostPage = () => {
                                                             selections.step1 ===
                                                                 opt.id
                                                         }
+                                                        tall={currentStep === 1}
                                                     />
                                                 ))}
+                                            {/* Checkbox grid */}
                                             {stepData.type === "checkbox" &&
                                                 stepData.options.map((opt) => (
                                                     <CheckboxCard
@@ -1021,6 +1376,7 @@ const CalculateCostPage = () => {
                                                         }
                                                     />
                                                 ))}
+                                            {/* Messenger grid-4 */}
                                             {stepData.layout === "grid-4" &&
                                                 stepData.options.map((opt) => (
                                                     <MessengerCard
@@ -1037,6 +1393,7 @@ const CalculateCostPage = () => {
                                                         }
                                                     />
                                                 ))}
+                                            {/* Urgency list */}
                                             {stepData.layout === "list" &&
                                                 stepData.options.map((opt) => (
                                                     <ListRadioCard
@@ -1053,11 +1410,62 @@ const CalculateCostPage = () => {
                                                         }
                                                     />
                                                 ))}
+                                            {/* Biometric model list */}
+                                            {stepData.layout === "biometric-list" &&
+                                                stepData.options.map((opt) => (
+                                                    <BiometricModelCard
+                                                        key={opt.id}
+                                                        option={opt}
+                                                        selected={
+                                                            selections.ac_model
+                                                        }
+                                                        onChange={(id) =>
+                                                            setSelections(
+                                                                (prev) => ({
+                                                                    ...prev,
+                                                                    ac_model: id,
+                                                                }),
+                                                            )
+                                                        }
+                                                    />
+                                                ))}
+                                            {/* Quantity selection */}
+                                            {stepData.layout === "quantity" &&
+                                                stepData.options.map((opt) => (
+                                                    <QuantityOptionCard
+                                                        key={opt.id}
+                                                        option={opt}
+                                                        selected={
+                                                            selections.ac_quantity_type
+                                                        }
+                                                        onChange={(id) =>
+                                                            setSelections(
+                                                                (prev) => ({
+                                                                    ...prev,
+                                                                    ac_quantity_type:
+                                                                        id,
+                                                                }),
+                                                            )
+                                                        }
+                                                        quantity={
+                                                            selections.ac_quantity
+                                                        }
+                                                        onQuantityChange={(qty) =>
+                                                            setSelections(
+                                                                (prev) => ({
+                                                                    ...prev,
+                                                                    ac_quantity:
+                                                                        qty,
+                                                                }),
+                                                            )
+                                                        }
+                                                    />
+                                                ))}
                                         </div>
                                     )}
                                 </div>
 
-                                {/* Custom scrollbar track — 16px from content, 32px to right panel */}
+                                {/* Custom scrollbar track */}
                                 <div
                                     ref={trackRef}
                                     className={styles.scrollbarTrack}
@@ -1071,13 +1479,25 @@ const CalculateCostPage = () => {
                         </div>
                     )}
 
-                    {/* Step 7: non-scrolling summary, height 472px */}
-                    {currentStep === 7 && (
+                    {/* Final step: summary */}
+                    {isFinalStep && (
                         <div className={styles.summaryBlock}>
-                            <SummaryStep
-                                selections={selections}
-                                onRemove={handleRemove}
-                            />
+                            {isAccessControl ? (
+                                <AccessControlSummaryStep
+                                    selections={selections}
+                                    onQuantityChange={(qty) =>
+                                        setSelections((prev) => ({
+                                            ...prev,
+                                            ac_quantity: qty,
+                                        }))
+                                    }
+                                />
+                            ) : (
+                                <SummaryStep
+                                    selections={selections}
+                                    onRemove={handleRemove}
+                                />
+                            )}
                         </div>
                     )}
 
@@ -1105,7 +1525,7 @@ const CalculateCostPage = () => {
                             </button>
                         )}
 
-                        {currentStep < 7 && (
+                        {!isFinalStep && (
                             <button
                                 className={`${styles.btnPrimary} ${!canContinue() ? styles.btnPrimaryDisabled : ""}`}
                                 onClick={() =>
@@ -1115,7 +1535,7 @@ const CalculateCostPage = () => {
                                 type="button"
                                 disabled={!canContinue()}
                             >
-                                {currentStep === 6
+                                {currentStep === totalSteps - 1
                                     ? "Перейти к результатам"
                                     : "Продолжить"}
                             </button>
@@ -1125,7 +1545,7 @@ const CalculateCostPage = () => {
                 {/* end leftBlock */}
 
                 {/* Right panel */}
-                {currentStep < 7 && (
+                {!isFinalStep && (
                     <RightPanel
                         step={currentStep}
                         selections={selections}
@@ -1133,7 +1553,7 @@ const CalculateCostPage = () => {
                     />
                 )}
 
-                {currentStep === 7 && (
+                {isFinalStep && (
                     <div
                         className={`${styles.rightPanel} ${styles.rightPanelStep7}`}
                     >

@@ -5,9 +5,9 @@ export const SOLUTION_TYPES = {
         basePrice: 500000,
     },
     data_platform: {
-        name: "платформы данных",
-        label: "Платформа данных",
-        basePrice: 500000,
+        name: "аналитической системы",
+        label: "Аналитическая система",
+        basePrice: 2000000,
     },
     access_control: {
         name: "системы контроля",
@@ -19,6 +19,14 @@ export const SOLUTION_TYPES = {
 export const BASE_INCLUDED = [
     "Базовый сценарий",
     "Форма заявки",
+    "Базовый дизайн",
+];
+
+export const DATA_BASE_INCLUDED = [
+    "Базовая структура системы",
+    "1 источник данных",
+    "Стандартные фильтры",
+    "До 5 пользователей",
     "Базовый дизайн",
 ];
 
@@ -44,7 +52,7 @@ export const STEPS_DATA = [
                 description:
                     "Чтобы видеть важную информацию в одном месте и контролировать процессы",
                 solutionType: "data_platform",
-                hint: null,
+                hint: "аналитическая система",
                 icon: "Chart_Bar_Vertical_1",
             },
             {
@@ -53,7 +61,7 @@ export const STEPS_DATA = [
                 description:
                     "Чтобы проверять людей, которые входят в помещение, следить за тем, кто управляет транспортом или пользуется электронными системами",
                 solutionType: "access_control",
-                hint: null,
+                hint: "биометрические модули",
                 icon: "User_Check",
             },
         ],
@@ -256,6 +264,77 @@ export const STEPS_DATA = [
                 badgeType: "primary",
                 optionLabel: "Срочная разработка",
                 icon: "Flash_Payment",
+            },
+        ],
+    },
+];
+
+export const ACCESS_CONTROL_STEPS = [
+    {
+        step: 2,
+        question: "Выберите модель биометрического модуля",
+        type: "radio",
+        layout: "biometric-list",
+        options: [
+            {
+                id: "model_m",
+                title: "Model M",
+                description:
+                    "Вход в информационные системы. Подходит, если нужно безопасно входить в корпоративные программы, ноутбуки, планшеты или компьютеры без логина и пароля",
+                image: "Model-M",
+                price: 45000,
+            },
+            {
+                id: "model_c",
+                title: "Model C",
+                description:
+                    "Транспорт. Подходит, если нужно контролировать, кто находится за рулём транспортного средства",
+                image: "Model-C",
+                price: 65000,
+            },
+            {
+                id: "model_p",
+                title: "Model P",
+                description:
+                    "Контроль доступа. Подходит, если нужно автоматизировать идентификацию людей при входе в офисы, здания, сервисные зоны или при удалённой проверке личности",
+                image: "Model-P",
+                price: 85000,
+            },
+        ],
+    },
+    {
+        step: 3,
+        question: "Сколько устройств вам нужно?",
+        type: "quantity",
+        layout: "quantity",
+        options: [
+            {
+                id: "single",
+                title: "1 устройство",
+                description: "Для одной точки доступа или тестового внедрения",
+                hint: null,
+                hasCounter: false,
+            },
+            {
+                id: "unknown",
+                title: "Не знаю, сколько нужно",
+                description:
+                    "После заполнения заявки, мы свяжемся с вами, проконсультируем и определим нужное количество",
+                hint: {
+                    prefix: "Подсказка: ",
+                    highlighted: "отправьте заявку и мы обсудим количество",
+                },
+                hasCounter: false,
+            },
+            {
+                id: "exact",
+                title: "Точное количество",
+                description: null,
+                hint: {
+                    prefix: "Максимальное количество: ",
+                    highlighted: "100",
+                },
+                hasCounter: true,
             },
         ],
     },
