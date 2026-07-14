@@ -1,7 +1,14 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./CalculateCostPage.module.css";
-import { STEPS_DATA, ACCESS_CONTROL_STEPS, SOLUTION_TYPES, BASE_INCLUDED, DATA_BASE_INCLUDED } from "./briefData";
+import {
+    STEPS_DATA,
+    ACCESS_CONTROL_STEPS,
+    DATA_BRANCH_STEPS,
+    SOLUTION_TYPES,
+    BASE_INCLUDED,
+    DATA_BASE_INCLUDED,
+} from "./briefData";
 import { ROUTER } from "@utils/router-path";
 import Input from "@components/Input/Input";
 import Textarea from "@components/Textarea/Textarea";
@@ -26,6 +33,19 @@ import { ReactComponent as InfoSvg } from "@assets/icons/Info.svg";
 import { ReactComponent as LockSvg } from "@assets/icons/Lock_Little.svg";
 import { ReactComponent as TrashSvg } from "@assets/icons/Trash_Full.svg";
 import { ReactComponent as ChartBarVerticalIcon } from "@assets/icons/Chart_Bar_Vertical_1.svg";
+import { ReactComponent as ALotOfDataIcon } from "@assets/icons/A_Lot_Of_Data.svg";
+import { ReactComponent as FilesIcon } from "@assets/icons/Files.svg";
+import { ReactComponent as FilterIcon } from "@assets/icons/Filter.svg";
+import { ReactComponent as MediaIcon } from "@assets/icons/Media.svg";
+import { ReactComponent as MoreDataIcon } from "@assets/icons/More_Data.svg";
+import { ReactComponent as ShuffleIcon } from "@assets/icons/Shuffle.svg";
+import { ReactComponent as TableIcon } from "@assets/icons/Table.svg";
+import { ReactComponent as WindowSidebarIcon } from "@assets/icons/Window_Sidebar.svg";
+import { ReactComponent as TriangleWarningIcon } from "@assets/icons/Triangle_Warning.svg";
+import { ReactComponent as UsersIcon } from "@assets/icons/Users.svg";
+import { ReactComponent as UsersGroupIcon } from "@assets/icons/Users_Group.svg";
+import { ReactComponent as WavyCheckIcon } from "@assets/icons/Wavy_Check.svg";
+import { ReactComponent as CheckBigIcon } from "@assets/icons/Check_Big.svg";
 import TgLogo from "@assets/images/tg lofo.png";
 import MaxLogo from "@assets/images/Логотип_MAX.png";
 import VkLogo from "@assets/images/vk logo.png";
@@ -50,6 +70,18 @@ const OPTION_ICONS = {
     Calendar_Check: CalendarCheckIcon,
     Clock: ClockIcon,
     Flash_Payment: FlashPaymentIcon,
+    A_Lot_Of_Data: ALotOfDataIcon,
+    Files: FilesIcon,
+    Filter: FilterIcon,
+    Media: MediaIcon,
+    More_Data: MoreDataIcon,
+    Shuffle: ShuffleIcon,
+    Table: TableIcon,
+    Window_Sidebar: WindowSidebarIcon,
+    Triangle_Warning: TriangleWarningIcon,
+    Users: UsersIcon,
+    Users_Group: UsersGroupIcon,
+    Wavy_Check: WavyCheckIcon,
 };
 
 const MESSENGER_LOGOS = {
@@ -73,23 +105,13 @@ const getTotalSteps = (step1) => {
 
 const formatPrice = (n) => n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₽";
 
-const CheckIcon = () => (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path
-            d="M3 8l3.5 3.5L13 5"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
-    </svg>
-);
-
 // --- Price calculation ---
 function computePrice(selections) {
     if (!selections.step1) return 0;
 
-    const step1opt = STEPS_DATA[0].options.find((o) => o.id === selections.step1);
+    const step1opt = STEPS_DATA[0].options.find(
+        (o) => o.id === selections.step1,
+    );
     const sol = SOLUTION_TYPES[step1opt?.solutionType];
     if (!sol) return 0;
 
@@ -100,8 +122,66 @@ function computePrice(selections) {
         );
         const modelPrice = modelOpt?.price ?? 0;
         if (selections.ac_quantity_type === "single") return modelPrice;
-        if (selections.ac_quantity_type === "exact") return modelPrice * selections.ac_quantity;
+        if (selections.ac_quantity_type === "exact")
+            return modelPrice * selections.ac_quantity;
         return 0;
+    }
+
+    if (selections.step1 === "data") {
+        let base = 2000000;
+        let addons = 0;
+
+        if (selections.data_source) {
+            const srcOpt = DATA_BRANCH_STEPS[0].options.find(
+                (o) => o.id === selections.data_source,
+            );
+            if (srcOpt?.price) addons += srcOpt.price;
+        }
+        DATA_BRANCH_STEPS[1].options.forEach((opt) => {
+            if (
+                !opt.included &&
+                opt.price &&
+                selections.data_formats.includes(opt.id)
+            )
+                addons += opt.price;
+        });
+        DATA_BRANCH_STEPS[2].options.forEach((opt) => {
+            if (
+                !opt.included &&
+                opt.price &&
+                selections.data_analysis.includes(opt.id)
+            )
+                addons += opt.price;
+        });
+        DATA_BRANCH_STEPS[3].options.forEach((opt) => {
+            if (
+                !opt.included &&
+                opt.price &&
+                selections.data_users.includes(opt.id)
+            )
+                addons += opt.price;
+        });
+        if (selections.data_design) {
+            const dOpt = DATA_BRANCH_STEPS[4].options.find(
+                (o) => o.id === selections.data_design,
+            );
+            if (dOpt && !dOpt.included && dOpt.price) addons += dOpt.price;
+        }
+        DATA_BRANCH_STEPS[5].options.forEach((opt) => {
+            if (
+                !opt.included &&
+                opt.price &&
+                selections.data_extras.includes(opt.id)
+            )
+                addons += opt.price;
+        });
+        const tlOpt = selections.data_timeline
+            ? DATA_BRANCH_STEPS[6].options.find(
+                  (o) => o.id === selections.data_timeline,
+              )
+            : null;
+        const mult = tlOpt?.multiplier ?? 1;
+        return Math.round((base + addons) * mult);
     }
 
     const { step2, step3, step5, step6 } = selections;
@@ -135,7 +215,11 @@ function computeAdditionalOptions(selections) {
                 (o) => o.id === selections.ac_model,
             );
             if (modelOpt)
-                opts.push({ id: "ac_model", label: modelOpt.title, price: null });
+                opts.push({
+                    id: "ac_model",
+                    label: modelOpt.title,
+                    price: null,
+                });
         }
         if (selections.ac_quantity_type) {
             const qtyLabel =
@@ -176,11 +260,11 @@ function computeAdditionalOptions(selections) {
 
     if (step4) {
         const s4opt = STEPS_DATA[3].options.find((o) => o.id === step4);
-        if (s4opt && s4opt.id !== "max")
+        if (s4opt)
             opts.push({
                 id: "s4",
                 label: s4opt.includedLabel,
-                price: s4opt.price,
+                price: s4opt.id === "max" ? null : s4opt.price,
                 stepKey: "step4",
                 optId: step4,
             });
@@ -252,10 +336,32 @@ const RadioCard = ({ option, selected, onChange, showHint, tall }) => {
                 onClick={() => !isIncluded && onChange(option.id)}
                 type="button"
             >
+                <div className={styles.cardControl}>
+                    {isIncluded ? (
+                        <div className={styles.cardLockBox}>
+                            <LockSvg className={styles.lockIcon} />
+                        </div>
+                    ) : (
+                        <div
+                            className={`${styles.radioCircle} ${isSelected ? styles.radioCircleActive : ""}`}
+                        >
+                            {isSelected && (
+                                <div className={styles.radioInner} />
+                            )}
+                        </div>
+                    )}
+                </div>
                 <div className={styles.cardTopRow}>
                     {Icon && (
                         <div className={styles.cardIcon}>
-                            <Icon />
+                            {option.iconW != null ? (
+                                <Icon
+                                    width={option.iconW}
+                                    height={option.iconH}
+                                />
+                            ) : (
+                                <Icon />
+                            )}
                         </div>
                     )}
                     <div className={styles.cardTexts}>
@@ -264,19 +370,6 @@ const RadioCard = ({ option, selected, onChange, showHint, tall }) => {
                             <span className={styles.cardDesc}>
                                 {option.description}
                             </span>
-                        )}
-                    </div>
-                    <div className={styles.cardControl}>
-                        {isIncluded ? (
-                            <LockSvg className={styles.lockIcon} />
-                        ) : (
-                            <div
-                                className={`${styles.radioCircle} ${isSelected ? styles.radioCircleActive : ""}`}
-                            >
-                                {isSelected && (
-                                    <div className={styles.radioInner} />
-                                )}
-                            </div>
                         )}
                     </div>
                 </div>
@@ -300,21 +393,38 @@ const RadioCard = ({ option, selected, onChange, showHint, tall }) => {
     );
 };
 
-const CheckboxCard = ({ option, selected, onChange }) => {
+const CheckboxCard = ({ option, selected, onChange, tall }) => {
     const isIncluded = option.included;
     const isSelected = isIncluded || selected.includes(option.id);
     const Icon = option.icon ? OPTION_ICONS[option.icon] : null;
 
     return (
         <button
-            className={`${styles.optionCard} ${isSelected ? styles.optionCardSelected : ""} ${isIncluded ? styles.optionCardIncluded : ""}`}
+            className={`${styles.optionCard} ${tall ? styles.optionCardTall : ""} ${isSelected ? styles.optionCardSelected : ""} ${isIncluded ? styles.optionCardIncluded : ""}`}
             onClick={() => !isIncluded && onChange(option.id)}
             type="button"
         >
+            <div className={styles.cardControl}>
+                {isIncluded ? (
+                    <div className={styles.cardLockBox}>
+                        <LockSvg className={styles.lockIcon} />
+                    </div>
+                ) : (
+                    <div
+                        className={`${styles.checkSquare} ${isSelected ? styles.checkSquareActive : ""}`}
+                    >
+                        {isSelected && <CheckBigIcon width={15} height={10} />}
+                    </div>
+                )}
+            </div>
             <div className={styles.cardTopRow}>
                 {Icon && (
                     <div className={styles.cardIcon}>
-                        <Icon />
+                        {option.iconW != null ? (
+                            <Icon width={option.iconW} height={option.iconH} />
+                        ) : (
+                            <Icon />
+                        )}
                     </div>
                 )}
                 <div className={styles.cardTexts}>
@@ -323,17 +433,6 @@ const CheckboxCard = ({ option, selected, onChange }) => {
                         <span className={styles.cardDesc}>
                             {option.description}
                         </span>
-                    )}
-                </div>
-                <div className={styles.cardControl}>
-                    {isIncluded ? (
-                        <LockSvg className={styles.lockIcon} />
-                    ) : (
-                        <div
-                            className={`${styles.checkSquare} ${isSelected ? styles.checkSquareActive : ""}`}
-                        >
-                            {isSelected && <CheckIcon />}
-                        </div>
                     )}
                 </div>
             </div>
@@ -392,7 +491,11 @@ const ListRadioCard = ({ option, selected, onChange }) => {
         >
             {Icon && (
                 <div className={styles.listCardIcon}>
-                    <Icon />
+                    {option.iconW != null ? (
+                        <Icon width={option.iconW} height={option.iconH} />
+                    ) : (
+                        <Icon />
+                    )}
                 </div>
             )}
             <div className={styles.listCardLeft}>
@@ -432,13 +535,17 @@ const BiometricModelCard = ({ option, selected, onChange }) => {
                 />
             )}
             <div className={styles.biometricCardTexts}>
-                <span className={styles.biometricCardTitle}>{option.title}</span>
-                <span className={styles.biometricCardDesc}>{option.description}</span>
+                <span className={styles.biometricCardTitle}>
+                    {option.title}
+                </span>
+                <span className={styles.biometricCardDesc}>
+                    {option.description}
+                </span>
             </div>
-            <span className={`${styles.listBadge} ${styles.listBadgePrimary}`}>
-                от {formatPrice(option.price)} за устройство
-            </span>
-            <div className={styles.cardControl}>
+            <div className={styles.biometricCardRight}>
+                <span className={`${styles.listBadge} ${styles.listBadgePrimary}`}>
+                    от {formatPrice(option.price)} за устройство
+                </span>
                 <div
                     className={`${styles.radioCircle} ${isSelected ? styles.radioCircleActive : ""}`}
                 >
@@ -449,12 +556,18 @@ const BiometricModelCard = ({ option, selected, onChange }) => {
     );
 };
 
-const QuantityOptionCard = ({ option, selected, onChange, quantity, onQuantityChange }) => {
+const QuantityOptionCard = ({
+    option,
+    selected,
+    onChange,
+    quantity,
+    onQuantityChange,
+}) => {
     const isSelected = selected === option.id;
     return (
         <div className={styles.cardWrapper}>
             <div
-                className={`${styles.optionCard} ${styles.optionCardAuto} ${isSelected ? styles.optionCardSelected : ""}`}
+                className={`${styles.optionCard} ${option.hasCounter ? styles.optionCardWithCounter : styles.optionCardAuto} ${isSelected ? styles.optionCardSelected : ""}`}
                 onClick={() => onChange(option.id)}
                 role="radio"
                 aria-checked={isSelected}
@@ -467,14 +580,18 @@ const QuantityOptionCard = ({ option, selected, onChange, quantity, onQuantityCh
                     <div className={styles.cardTexts}>
                         <span className={styles.cardTitle}>{option.title}</span>
                         {option.description && (
-                            <span className={styles.cardDesc}>{option.description}</span>
+                            <span className={styles.cardDesc}>
+                                {option.description}
+                            </span>
                         )}
                     </div>
                     <div className={styles.cardControl}>
                         <div
                             className={`${styles.radioCircle} ${isSelected ? styles.radioCircleActive : ""}`}
                         >
-                            {isSelected && <div className={styles.radioInner} />}
+                            {isSelected && (
+                                <div className={styles.radioInner} />
+                            )}
                         </div>
                     </div>
                 </div>
@@ -491,8 +608,18 @@ const QuantityOptionCard = ({ option, selected, onChange, quantity, onQuantityCh
                             }}
                             type="button"
                         >
-                            <svg width="24" height="4" viewBox="0 0 24 4" fill="none">
-                                <rect width="24" height="4" rx="2" fill="#6B6E6E" />
+                            <svg
+                                width="24"
+                                height="4"
+                                viewBox="0 0 24 4"
+                                fill="none"
+                            >
+                                <rect
+                                    width="24"
+                                    height="4"
+                                    rx="2"
+                                    fill="#6B6E6E"
+                                />
                             </svg>
                         </button>
                         <span className={styles.counterValue}>{quantity}</span>
@@ -504,9 +631,28 @@ const QuantityOptionCard = ({ option, selected, onChange, quantity, onQuantityCh
                             }}
                             type="button"
                         >
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <rect x="0" y="10" width="24" height="4" rx="2" fill="#6B6E6E" />
-                                <rect x="10" y="0" width="4" height="24" rx="2" fill="#6B6E6E" />
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                            >
+                                <rect
+                                    x="0"
+                                    y="10"
+                                    width="24"
+                                    height="4"
+                                    rx="2"
+                                    fill="#6B6E6E"
+                                />
+                                <rect
+                                    x="10"
+                                    y="0"
+                                    width="4"
+                                    height="24"
+                                    rx="2"
+                                    fill="#6B6E6E"
+                                />
                             </svg>
                         </button>
                     </div>
@@ -515,10 +661,14 @@ const QuantityOptionCard = ({ option, selected, onChange, quantity, onQuantityCh
             {isSelected && option.hint && (
                 <div className={styles.hintBar}>
                     <InfoSvg className={styles.infoIcon} />
-                    {typeof option.hint === "string" ? option.hint : (
+                    {typeof option.hint === "string" ? (
+                        option.hint
+                    ) : (
                         <>
                             {option.hint.prefix}
-                            <span className={styles.hintLink}>{option.hint.highlighted}</span>
+                            <span className={styles.hintLink}>
+                                {option.hint.highlighted}
+                            </span>
                         </>
                     )}
                 </div>
@@ -539,7 +689,9 @@ const RightPanel = ({ step, selections, price }) => {
     // --- Access control path ---
     if (selections.step1 === "access") {
         const acModelOpt = selections.ac_model
-            ? ACCESS_CONTROL_STEPS[0].options.find((o) => o.id === selections.ac_model)
+            ? ACCESS_CONTROL_STEPS[0].options.find(
+                  (o) => o.id === selections.ac_model,
+              )
             : null;
         const acModelPrice = acModelOpt?.price ?? 0;
 
@@ -591,7 +743,9 @@ const RightPanel = ({ step, selections, price }) => {
             }
         }
 
-        const includedLabel = acModelOpt ? `Модуль "${acModelOpt.title}"` : null;
+        const includedLabel = acModelOpt
+            ? `Модуль "${acModelOpt.title}"`
+            : null;
 
         return (
             <div className={styles.rightPanel}>
@@ -607,18 +761,30 @@ const RightPanel = ({ step, selections, price }) => {
                         </span>
                     </p>
                     {acSubtitleText && (
-                        <p className={acSubtitleBlue ? styles.panelPromptText : styles.panelPriceSub}>
+                        <p
+                            className={
+                                acSubtitleBlue
+                                    ? styles.panelPromptText
+                                    : styles.panelPriceSub
+                            }
+                        >
                             {acSubtitleText}
                         </p>
                     )}
                 </div>
                 {includedLabel && (
                     <div className={styles.panelSection}>
-                        <p className={styles.panelSectionTitle}>Что включено?</p>
+                        <p className={styles.panelSectionTitle}>
+                            Что включено?
+                        </p>
                         <ul className={styles.panelList}>
                             <li className={styles.panelListItem}>
-                                <CircleCheckSvg className={styles.panelCheckIcon} />
-                                <span className={styles.panelOptLabel}>{includedLabel}</span>
+                                <CircleCheckSvg
+                                    className={styles.panelCheckIcon}
+                                />
+                                <span className={styles.panelOptLabel}>
+                                    {includedLabel}
+                                </span>
                             </li>
                         </ul>
                     </div>
@@ -632,20 +798,139 @@ const RightPanel = ({ step, selections, price }) => {
         );
     }
 
-    // --- Default (mini-app / data) path ---
+    // --- Data branch path ---
+    if (selections.step1 === "data") {
+        const dataBasePrice = 2000000;
+        const priceAboveDataBase = price > dataBasePrice;
+
+        // Accumulate only user-selected non-default extras
+        const extraItems = [];
+
+        if (step >= 2 && selections.data_source) {
+            const opt = DATA_BRANCH_STEPS[0].options.find(
+                (o) => o.id === selections.data_source,
+            );
+            if (opt) extraItems.push({ label: opt.optionLabel || opt.title });
+        }
+        if (step >= 3) {
+            DATA_BRANCH_STEPS[1].options.forEach((opt) => {
+                if (!opt.included && selections.data_formats.includes(opt.id)) {
+                    extraItems.push({ label: opt.optionLabel || opt.title });
+                }
+            });
+        }
+        if (step >= 4) {
+            DATA_BRANCH_STEPS[2].options.forEach((opt) => {
+                if (
+                    !opt.included &&
+                    selections.data_analysis.includes(opt.id)
+                ) {
+                    extraItems.push({ label: opt.optionLabel || opt.title });
+                }
+            });
+        }
+        if (step >= 5) {
+            DATA_BRANCH_STEPS[3].options.forEach((opt) => {
+                if (!opt.included && selections.data_users.includes(opt.id)) {
+                    extraItems.push({ label: opt.optionLabel || opt.title });
+                }
+            });
+        }
+        if (step >= 6 && selections.data_design) {
+            const opt = DATA_BRANCH_STEPS[4].options.find(
+                (o) => o.id === selections.data_design,
+            );
+            if (opt && !opt.included)
+                extraItems.push({ label: opt.optionLabel || opt.title });
+        }
+        if (step >= 7) {
+            DATA_BRANCH_STEPS[5].options.forEach((opt) => {
+                if (
+                    !opt.included &&
+                    selections.data_extras.includes(opt.id) &&
+                    opt.optionLabel
+                ) {
+                    extraItems.push({ label: opt.optionLabel });
+                }
+            });
+        }
+        if (step >= 8 && selections.data_timeline) {
+            const opt = DATA_BRANCH_STEPS[6].options.find(
+                (o) => o.id === selections.data_timeline,
+            );
+            if (opt && opt.multiplier !== 1)
+                extraItems.push({ label: opt.badge });
+        }
+
+        return (
+            <div className={styles.rightPanel}>
+                <div className={styles.panelPriceBlock}>
+                    <p className={styles.panelPriceLabel}>
+                        Предварительная стоимость
+                    </p>
+                    <p className={styles.panelPrice}>
+                        <span className={styles.panelPriceNum}>
+                            ≈ {formatPrice(price)}
+                        </span>
+                    </p>
+                    {!priceAboveDataBase && (
+                        <p className={styles.panelPriceSub}>
+                            Это начальная стоимость аналитической системы
+                        </p>
+                    )}
+                    {priceAboveDataBase && (
+                        <p className={styles.panelPriceSub}>
+                            Начальная стоимость — {formatPrice(dataBasePrice)}
+                        </p>
+                    )}
+                </div>
+                <div className={styles.panelSection}>
+                    <p className={styles.panelSectionTitle}>Что включено?</p>
+                    <ul className={styles.panelList}>
+                        {DATA_BASE_INCLUDED.map((item) => (
+                            <li key={item} className={styles.panelListItem}>
+                                <CircleCheckSvg
+                                    className={styles.panelCheckIcon}
+                                />
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                {extraItems.length > 0 && (
+                    <div
+                        className={`${styles.panelSection} ${styles.panelSelectedSection}`}
+                    >
+                        <p className={styles.panelSectionTitle}>
+                            Выбранные опции
+                        </p>
+                        <ul className={styles.panelList}>
+                            {extraItems.map((item, i) => (
+                                <li key={i} className={styles.panelListItem}>
+                                    <CircleCheckSvg
+                                        className={styles.panelCheckIcon}
+                                    />
+                                    <span className={styles.panelOptLabel}>
+                                        {item.label}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+                <p className={styles.panelInfoText}>
+                    <InfoSvg className={styles.infoIcon} />
+                    Точная стоимость будет известна после получения обратной
+                    связи от компании
+                </p>
+            </div>
+        );
+    }
+
+    // --- Default (mini-app / requests) path ---
     const additionalOptions = computeAdditionalOptions(selections);
     const basePrice = sol ? sol.basePrice : 0;
     const priceAboveBase = price > basePrice;
-
-    const messengerOpt = selections.step4
-        ? STEPS_DATA[3].options.find((o) => o.id === selections.step4)
-        : null;
-
-    const baseIncluded = selections.step1 === "data" ? DATA_BASE_INCLUDED : BASE_INCLUDED;
-    const includedItems = [
-        ...baseIncluded,
-        ...(messengerOpt ? [messengerOpt.includedLabel] : []),
-    ];
 
     return (
         <div className={styles.rightPanel}>
@@ -654,7 +939,11 @@ const RightPanel = ({ step, selections, price }) => {
                     Предварительная стоимость
                 </p>
                 <p className={styles.panelPrice}>
-                    <span className={styles.panelPriceNum}>{selections.step1 ? `≈ ${formatPrice(price)}` : formatPrice(price)}</span>
+                    <span className={styles.panelPriceNum}>
+                        {selections.step1
+                            ? `≈ ${formatPrice(price)}`
+                            : formatPrice(price)}
+                    </span>
                 </p>
                 {sol && !priceAboveBase && (
                     <p className={styles.panelPriceSub}>
@@ -675,7 +964,7 @@ const RightPanel = ({ step, selections, price }) => {
                             Что включено?
                         </p>
                         <ul className={styles.panelList}>
-                            {includedItems.map((item) => (
+                            {BASE_INCLUDED.map((item) => (
                                 <li key={item} className={styles.panelListItem}>
                                     <CircleCheckSvg
                                         className={styles.panelCheckIcon}
@@ -683,21 +972,33 @@ const RightPanel = ({ step, selections, price }) => {
                                     {item}
                                 </li>
                             ))}
-                            {additionalOptions.map((opt) => (
-                                <li
-                                    key={opt.id}
-                                    className={styles.panelListItem}
-                                >
-                                    <CircleCheckSvg
-                                        className={styles.panelCheckIcon}
-                                    />
-                                    <span className={styles.panelOptLabel}>
-                                        {opt.label}
-                                    </span>
-                                </li>
-                            ))}
                         </ul>
                     </div>
+
+                    {additionalOptions.length > 0 && (
+                        <div
+                            className={`${styles.panelSection} ${styles.panelSelectedSection}`}
+                        >
+                            <p className={styles.panelSectionTitle}>
+                                Выбранные опции
+                            </p>
+                            <ul className={styles.panelList}>
+                                {additionalOptions.map((opt) => (
+                                    <li
+                                        key={opt.id}
+                                        className={styles.panelListItem}
+                                    >
+                                        <CircleCheckSvg
+                                            className={styles.panelCheckIcon}
+                                        />
+                                        <span className={styles.panelOptLabel}>
+                                            {opt.label}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
 
                     <p className={styles.panelInfoText}>
                         <InfoSvg className={styles.infoIcon} />
@@ -738,61 +1039,64 @@ const SummaryStep = ({ selections, onRemove }) => {
         (o) => !o.included && selections.step3.includes(o.id),
     );
 
+    const step2Items = step2Extras.map((o) => ({
+        label: o.optionLabel || o.title,
+        price: o.price,
+        locked: false,
+        key: "step2",
+        optId: o.id,
+    }));
+    const step3Items = step3Extras.map((o) => ({
+        label: o.optionLabel || o.title,
+        price: o.price,
+        locked: false,
+        key: "step3",
+        optId: o.id,
+    }));
+
+    const designItems =
+        s5opt && !s5opt.included
+            ? [
+                  {
+                      label: s5opt.optionLabel || s5opt.title,
+                      price: s5opt.price,
+                      locked: false,
+                      key: "step5",
+                  },
+              ]
+            : null;
+
+    const platformItems = s4opt
+        ? [
+              {
+                  label: s4opt.includedLabel,
+                  price: s4opt.id === "max" ? null : s4opt.price,
+                  locked: false,
+                  key: "step4",
+              },
+          ]
+        : null;
+
     const rows = [
         {
             category: "Тип решения + базовые функции",
-            items: [{ label: sol?.label, price: basePrice, locked: true }],
+            items: [
+                {
+                    label: sol?.label,
+                    price: basePrice,
+                    locked: true,
+                    isBase: true,
+                },
+            ],
         },
-        s4opt && s4opt.id !== "max"
-            ? {
-                  category: "Платформа",
-                  items: [
-                      {
-                          label: s4opt.includedLabel,
-                          price: null,
-                          locked: false,
-                          key: "step4",
-                      },
-                  ],
-              }
+        step2Items.length > 0
+            ? { category: "Основные функции", items: step2Items }
             : null,
-        step3Extras.length > 0
-            ? {
-                  category: "Передача данных",
-                  items: step3Extras.map((o) => ({
-                      label: o.optionLabel,
-                      price: o.price,
-                      locked: false,
-                      key: "step3",
-                      optId: o.id,
-                  })),
-              }
+        step3Items.length > 0
+            ? { category: "Передача данных", items: step3Items }
             : null,
-        s5opt && !s5opt.included
-            ? {
-                  category: "Дизайн",
-                  items: [
-                      {
-                          label: s5opt.optionLabel,
-                          price: s5opt.price,
-                          locked: false,
-                          key: "step5",
-                      },
-                  ],
-              }
-            : null,
-        step2Extras.length > 0
-            ? {
-                  category: "Дополнительные опции",
-                  items: step2Extras.map((o) => ({
-                      label: o.optionLabel,
-                      price: o.price,
-                      locked: false,
-                      key: "step2",
-                      optId: o.id,
-                  })),
-              }
-            : null,
+        platformItems ? { category: "Платформа", items: platformItems } : null,
+        designItems ? { category: "Дизайн", items: designItems } : null,
         s6opt && s6opt.multiplier !== 1
             ? {
                   category: "Скорость работы",
@@ -830,7 +1134,17 @@ const SummaryStep = ({ selections, onRemove }) => {
                                         >
                                             {item.label}
                                         </span>
-                                        {item.price != null &&
+                                        {item.isBase && item.price != null && (
+                                            <span
+                                                className={
+                                                    styles.summaryItemPrice
+                                                }
+                                            >
+                                                ≈ {formatPrice(item.price)}
+                                            </span>
+                                        )}
+                                        {!item.isBase &&
+                                            item.price != null &&
                                             item.price > 0 && (
                                                 <span
                                                     className={
@@ -840,48 +1154,39 @@ const SummaryStep = ({ selections, onRemove }) => {
                                                     + {formatPrice(item.price)}
                                                 </span>
                                             )}
-                                        {item.price != null &&
-                                            item.price === 0 &&
-                                            item.locked && (
-                                                <span
-                                                    className={
-                                                        styles.summaryItemPrice
-                                                    }
-                                                >
-                                                    ≈ {formatPrice(basePrice)}
-                                                </span>
-                                            )}
                                         {item.badge && (
                                             <span
-                                                className={
-                                                    styles.listBadgePrimary +
-                                                    " " +
-                                                    styles.listBadge
-                                                }
+                                                className={`${styles.listBadgePrimary} ${styles.listBadge}`}
                                             >
                                                 {item.badge}
                                             </span>
                                         )}
-                                        {item.locked ? (
-                                            <LockSvg
-                                                className={styles.lockIcon}
-                                            />
-                                        ) : (
-                                            <button
-                                                className={styles.trashBtn}
-                                                onClick={() =>
-                                                    onRemove(
-                                                        item.key,
-                                                        item.optId,
-                                                    )
-                                                }
-                                                type="button"
-                                            >
-                                                <TrashSvg
-                                                    className={styles.trashIcon}
+                                        <div
+                                            className={styles.summaryActionIcon}
+                                        >
+                                            {item.locked ? (
+                                                <LockSvg
+                                                    className={styles.lockIcon}
                                                 />
-                                            </button>
-                                        )}
+                                            ) : (
+                                                <button
+                                                    className={styles.trashBtn}
+                                                    onClick={() =>
+                                                        onRemove(
+                                                            item.key,
+                                                            item.optId,
+                                                        )
+                                                    }
+                                                    type="button"
+                                                >
+                                                    <TrashSvg
+                                                        className={
+                                                            styles.trashIcon
+                                                        }
+                                                    />
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -914,7 +1219,9 @@ const AccessControlSummaryStep = ({ selections, onQuantityChange }) => {
                 <div className={styles.summaryRows}>
                     {/* Biometric module row */}
                     {modelOpt && (
-                        <div className={`${styles.summaryRow} ${styles.summaryRowVertical}`}>
+                        <div
+                            className={`${styles.summaryRow} ${styles.summaryRowVertical}`}
+                        >
                             <div className={styles.acSummaryRowHeader}>
                                 <span className={styles.acSummaryCat}>
                                     Биометрический модуль
@@ -924,10 +1231,13 @@ const AccessControlSummaryStep = ({ selections, onQuantityChange }) => {
                                         {modelOpt.title}
                                     </span>
                                     {modelOpt.price > 0 && (
-                                        <span className={styles.summaryItemPrice}>
+                                        <span
+                                            className={styles.summaryItemPrice}
+                                        >
                                             ≈ {formatPrice(modelOpt.price)}
                                         </span>
                                     )}
+                                    <LockSvg className={styles.acSummaryLockIcon} />
                                 </div>
                             </div>
                             {modelImg && (
@@ -942,52 +1252,315 @@ const AccessControlSummaryStep = ({ selections, onQuantityChange }) => {
 
                     {/* Quantity row */}
                     {selections.ac_quantity_type && (
-                        <div className={`${styles.summaryRow} ${styles.summaryRowVertical}`}>
+                        <div
+                            className={`${styles.summaryRow} ${styles.summaryRowVertical}`}
+                        >
                             <div className={styles.acSummaryRowHeader}>
-                                <span className={styles.acSummaryCat}>Количество</span>
+                                <span className={styles.acSummaryCat}>
+                                    Количество
+                                </span>
                                 <div className={styles.acSummaryRowRight}>
                                     <span className={styles.acSummaryItemLabel}>
                                         {quantityLabel}
                                     </span>
-                                    {selections.ac_quantity_type === "exact" && (
-                                        <span className={`${styles.listBadge} ${styles.listBadgePrimary}`}>
+                                    {selections.ac_quantity_type ===
+                                        "exact" && (
+                                        <span
+                                            className={`${styles.listBadge} ${styles.listBadgePrimary}`}
+                                        >
                                             множитель × {selections.ac_quantity}
                                         </span>
                                     )}
                                 </div>
                             </div>
-                            {selections.ac_quantity_type === "exact" && onQuantityChange && (
-                                <div className={styles.quantityCounter}>
-                                    <button
-                                        className={styles.counterBtn}
-                                        onClick={() =>
-                                            onQuantityChange(Math.max(1, selections.ac_quantity - 1))
-                                        }
-                                        type="button"
-                                    >
-                                        <svg width="24" height="4" viewBox="0 0 24 4" fill="none">
-                                            <rect width="24" height="4" rx="2" fill="#6B6E6E" />
-                                        </svg>
-                                    </button>
-                                    <span className={styles.counterValue}>
-                                        {selections.ac_quantity}
-                                    </span>
-                                    <button
-                                        className={styles.counterBtn}
-                                        onClick={() =>
-                                            onQuantityChange(Math.min(100, selections.ac_quantity + 1))
-                                        }
-                                        type="button"
-                                    >
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect x="0" y="10" width="24" height="4" rx="2" fill="#6B6E6E" />
-                                            <rect x="10" y="0" width="4" height="24" rx="2" fill="#6B6E6E" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            )}
+                            {selections.ac_quantity_type === "exact" &&
+                                onQuantityChange && (
+                                    <div className={styles.quantityCounter}>
+                                        <button
+                                            className={styles.counterBtn}
+                                            onClick={() =>
+                                                onQuantityChange(
+                                                    Math.max(
+                                                        1,
+                                                        selections.ac_quantity -
+                                                            1,
+                                                    ),
+                                                )
+                                            }
+                                            type="button"
+                                        >
+                                            <svg
+                                                width="24"
+                                                height="4"
+                                                viewBox="0 0 24 4"
+                                                fill="none"
+                                            >
+                                                <rect
+                                                    width="24"
+                                                    height="4"
+                                                    rx="2"
+                                                    fill="#6B6E6E"
+                                                />
+                                            </svg>
+                                        </button>
+                                        <span className={styles.counterValue}>
+                                            {selections.ac_quantity}
+                                        </span>
+                                        <button
+                                            className={styles.counterBtn}
+                                            onClick={() =>
+                                                onQuantityChange(
+                                                    Math.min(
+                                                        100,
+                                                        selections.ac_quantity +
+                                                            1,
+                                                    ),
+                                                )
+                                            }
+                                            type="button"
+                                        >
+                                            <svg
+                                                width="24"
+                                                height="24"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                            >
+                                                <rect
+                                                    x="0"
+                                                    y="10"
+                                                    width="24"
+                                                    height="4"
+                                                    rx="2"
+                                                    fill="#6B6E6E"
+                                                />
+                                                <rect
+                                                    x="10"
+                                                    y="0"
+                                                    width="4"
+                                                    height="24"
+                                                    rx="2"
+                                                    fill="#6B6E6E"
+                                                />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                )}
                         </div>
                     )}
+                </div>
+            </div>
+        </div>
+    );
+};
+
+// --- Summary step (data branch) ---
+const DataSummaryStep = ({ selections, onRemove }) => {
+    const basePrice = 2000000;
+
+    const srcOpt = selections.data_source
+        ? DATA_BRANCH_STEPS[0].options.find(
+              (o) => o.id === selections.data_source,
+          )
+        : null;
+
+    const formatExtras = DATA_BRANCH_STEPS[1].options.filter(
+        (o) => !o.included && selections.data_formats.includes(o.id),
+    );
+    const analysisExtras = DATA_BRANCH_STEPS[2].options.filter(
+        (o) => !o.included && selections.data_analysis.includes(o.id),
+    );
+    const userExtras = DATA_BRANCH_STEPS[3].options.filter(
+        (o) => !o.included && selections.data_users.includes(o.id),
+    );
+    const designOpt = selections.data_design
+        ? DATA_BRANCH_STEPS[4].options.find(
+              (o) => o.id === selections.data_design,
+          )
+        : null;
+    const extrasSelected = DATA_BRANCH_STEPS[5].options.filter(
+        (o) => !o.included && selections.data_extras.includes(o.id),
+    );
+    const timelineOpt = selections.data_timeline
+        ? DATA_BRANCH_STEPS[6].options.find(
+              (o) => o.id === selections.data_timeline,
+          )
+        : null;
+
+    const formatItems = formatExtras.map((o) => ({
+        label: o.optionLabel,
+        price: o.price,
+        locked: false,
+        key: "data_formats",
+        optId: o.id,
+    }));
+    const analysisItems = analysisExtras.map((o) => ({
+        label: o.optionLabel,
+        price: o.price,
+        locked: false,
+        key: "data_analysis",
+        optId: o.id,
+    }));
+    const userItems = userExtras.map((o) => ({
+        label: o.optionLabel,
+        price: o.price,
+        locked: false,
+        key: "data_users",
+        optId: o.id,
+    }));
+    const extrasItems = extrasSelected.map((o) => ({
+        label: o.optionLabel || o.title,
+        price: o.price,
+        locked: false,
+        key: "data_extras",
+        optId: o.id,
+    }));
+
+    const designItems =
+        designOpt && !designOpt.included
+            ? [
+                  {
+                      label: designOpt.optionLabel,
+                      price: designOpt.price,
+                      locked: false,
+                      key: "data_design",
+                  },
+              ]
+            : null;
+
+    const srcItems = srcOpt
+        ? [
+              {
+                  label: srcOpt.optionLabel || srcOpt.title,
+                  price: srcOpt.price,
+                  locked: false,
+                  key: "data_source",
+              },
+          ]
+        : null;
+
+    const timelineItems =
+        timelineOpt && timelineOpt.multiplier !== 1
+            ? [
+                  {
+                      label: timelineOpt.optionLabel,
+                      badge: timelineOpt.badge,
+                      price: null,
+                      locked: false,
+                      key: "data_timeline",
+                  },
+              ]
+            : null;
+
+    const rows = [
+        {
+            category: "Тип решения + базовые функции",
+            items: [
+                {
+                    label: "Аналитическая система",
+                    price: basePrice,
+                    locked: true,
+                    isBase: true,
+                },
+            ],
+        },
+        srcItems ? { category: "Источники данных", items: srcItems } : null,
+        formatItems.length > 0
+            ? { category: "Формат данных", items: formatItems }
+            : null,
+        analysisItems.length > 0
+            ? { category: "Функции анализа", items: analysisItems }
+            : null,
+        userItems.length > 0
+            ? { category: "Пользователи системы", items: userItems }
+            : null,
+        designItems ? { category: "Дизайн", items: designItems } : null,
+        extrasItems.length > 0
+            ? { category: "Доп. функции", items: extrasItems }
+            : null,
+        timelineItems
+            ? { category: "Скорость работы", items: timelineItems }
+            : null,
+    ].filter(Boolean);
+
+    return (
+        <div className={styles.summaryLeft}>
+            <p className={styles.summaryTableTitle}>Что вошло в расчет?</p>
+            <div className={styles.summaryTable}>
+                <div className={styles.summaryRows}>
+                    {rows.map((row, ri) => (
+                        <div key={ri} className={styles.summaryRow}>
+                            <span className={styles.summaryCat}>
+                                {row.category}
+                            </span>
+                            <div className={styles.summaryItems}>
+                                {row.items.map((item, ii) => (
+                                    <div
+                                        key={ii}
+                                        className={styles.summaryItem}
+                                    >
+                                        <span
+                                            className={styles.summaryItemLabel}
+                                        >
+                                            {item.label}
+                                        </span>
+                                        {item.isBase && item.price != null && (
+                                            <span
+                                                className={
+                                                    styles.summaryItemPrice
+                                                }
+                                            >
+                                                ≈ {formatPrice(item.price)}
+                                            </span>
+                                        )}
+                                        {!item.isBase &&
+                                            item.price != null &&
+                                            item.price > 0 && (
+                                                <span
+                                                    className={
+                                                        styles.summaryItemPrice
+                                                    }
+                                                >
+                                                    + {formatPrice(item.price)}
+                                                </span>
+                                            )}
+                                        {item.badge && (
+                                            <span
+                                                className={`${styles.listBadgePrimary} ${styles.listBadge}`}
+                                            >
+                                                {item.badge}
+                                            </span>
+                                        )}
+                                        <div
+                                            className={styles.summaryActionIcon}
+                                        >
+                                            {item.locked ? (
+                                                <LockSvg
+                                                    className={styles.lockIcon}
+                                                />
+                                            ) : (
+                                                <button
+                                                    className={styles.trashBtn}
+                                                    onClick={() =>
+                                                        onRemove(
+                                                            item.key,
+                                                            item.optId,
+                                                        )
+                                                    }
+                                                    type="button"
+                                                >
+                                                    <TrashSvg
+                                                        className={
+                                                            styles.trashIcon
+                                                        }
+                                                    />
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
         </div>
@@ -1011,12 +1584,24 @@ const CalculateCostPage = () => {
         ac_model: null,
         ac_quantity_type: null,
         ac_quantity: 1,
+        data_source: null,
+        data_formats: ["excel_csv"],
+        data_analysis: ["basic_tables"],
+        data_users: ["basic_roles"],
+        data_design: null,
+        data_extras: ["no_extras"],
+        data_timeline: null,
     });
     const [contactForm, setContactForm] = useState({
         name: "",
         phone: "",
         email: "",
         comment: "",
+    });
+    const [formErrors, setFormErrors] = useState({
+        name: "",
+        phone: "",
+        email: "",
     });
 
     const cardsScrollRef = useRef(null);
@@ -1053,6 +1638,7 @@ const CalculateCostPage = () => {
     }, [currentStep, updateThumb]);
 
     const isAccessControl = selections.step1 === "access";
+    const isData = selections.step1 === "data";
     const totalSteps = getTotalSteps(selections.step1);
     const isFinalStep = currentStep === totalSteps;
 
@@ -1060,9 +1646,13 @@ const CalculateCostPage = () => {
 
     const stepData = (() => {
         if (currentStep === 1) return STEPS_DATA[0];
-        if (isAccessControl && currentStep === 2) return ACCESS_CONTROL_STEPS[0];
-        if (isAccessControl && currentStep === 3) return ACCESS_CONTROL_STEPS[1];
-        if (!isAccessControl && currentStep >= 2 && currentStep <= 6)
+        if (isAccessControl && currentStep === 2)
+            return ACCESS_CONTROL_STEPS[0];
+        if (isAccessControl && currentStep === 3)
+            return ACCESS_CONTROL_STEPS[1];
+        if (isData && currentStep >= 2 && currentStep <= 8)
+            return DATA_BRANCH_STEPS[currentStep - 2];
+        if (!isAccessControl && !isData && currentStep >= 2 && currentStep <= 6)
             return STEPS_DATA[currentStep - 1];
         return null;
     })();
@@ -1072,6 +1662,10 @@ const CalculateCostPage = () => {
         if (isAccessControl) {
             if (currentStep === 2) return !!selections.ac_model;
             if (currentStep === 3) return !!selections.ac_quantity_type;
+            return true;
+        }
+        if (isData) {
+            if (currentStep === 8) return !!selections.data_timeline;
             return true;
         }
         if (currentStep === 4) return !!selections.step4;
@@ -1096,7 +1690,14 @@ const CalculateCostPage = () => {
     };
 
     const handleRemove = (key, optId) => {
-        if (key === "step2" || key === "step3") {
+        if (
+            key === "step2" ||
+            key === "step3" ||
+            key === "data_formats" ||
+            key === "data_analysis" ||
+            key === "data_users" ||
+            key === "data_extras"
+        ) {
             setSelections((prev) => ({
                 ...prev,
                 [key]: prev[key].filter((x) => x !== optId),
@@ -1106,7 +1707,19 @@ const CalculateCostPage = () => {
         }
     };
 
+    const validateForm = () => {
+        const errors = { name: "", phone: "", email: "" };
+        if (!contactForm.name.trim()) errors.name = "Введите ваше имя";
+        if (!contactForm.phone.trim()) errors.phone = "Введите номер телефона";
+        if (!contactForm.email.trim()) errors.email = "Введите адрес почты";
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactForm.email))
+            errors.email = "Введите корректный email";
+        setFormErrors(errors);
+        return !Object.values(errors).some(Boolean);
+    };
+
     const handleSubmit = () => {
+        if (!validateForm()) return;
         setShowModal(true);
     };
 
@@ -1117,9 +1730,12 @@ const CalculateCostPage = () => {
           ]
         : null;
 
-    const acModelOpt = isAccessControl && selections.ac_model
-        ? ACCESS_CONTROL_STEPS[0].options.find((o) => o.id === selections.ac_model)
-        : null;
+    const acModelOpt =
+        isAccessControl && selections.ac_model
+            ? ACCESS_CONTROL_STEPS[0].options.find(
+                  (o) => o.id === selections.ac_model,
+              )
+            : null;
 
     const pageTitleSuffix = (() => {
         if (!selections.step1) return null;
@@ -1132,6 +1748,8 @@ const CalculateCostPage = () => {
         return sol?.name ?? null;
     })();
 
+    const selKey = stepData?.selectionKey ?? `step${currentStep}`;
+
     const cardsAreaClass = [
         styles.cardsArea,
         stepData &&
@@ -1142,6 +1760,8 @@ const CalculateCostPage = () => {
     ]
         .filter(Boolean)
         .join(" ");
+
+    const useTallCard = stepData?.layout === "grid";
 
     return (
         <div className={styles.page}>
@@ -1200,19 +1820,18 @@ const CalculateCostPage = () => {
                                             {stepData.type === "radio" &&
                                                 stepData.layout !== "list" &&
                                                 stepData.layout !== "grid-4" &&
-                                                stepData.layout !== "biometric-list" &&
+                                                stepData.layout !==
+                                                    "biometric-list" &&
                                                 stepData.options.map((opt) => (
                                                     <RadioCard
                                                         key={opt.id}
                                                         option={opt}
                                                         selected={
-                                                            selections[
-                                                                `step${currentStep}`
-                                                            ]
+                                                            selections[selKey]
                                                         }
                                                         onChange={(id) =>
                                                             handleRadioChange(
-                                                                `step${currentStep}`,
+                                                                selKey,
                                                                 id,
                                                             )
                                                         }
@@ -1221,7 +1840,7 @@ const CalculateCostPage = () => {
                                                             selections.step1 ===
                                                                 opt.id
                                                         }
-                                                        tall={currentStep === 1}
+                                                        tall={useTallCard}
                                                     />
                                                 ))}
                                             {/* Checkbox grid */}
@@ -1231,16 +1850,15 @@ const CalculateCostPage = () => {
                                                         key={opt.id}
                                                         option={opt}
                                                         selected={
-                                                            selections[
-                                                                `step${currentStep}`
-                                                            ]
+                                                            selections[selKey]
                                                         }
                                                         onChange={(id) =>
                                                             handleCheckboxChange(
-                                                                `step${currentStep}`,
+                                                                selKey,
                                                                 id,
                                                             )
                                                         }
+                                                        tall={useTallCard}
                                                     />
                                                 ))}
                                             {/* Messenger grid-4 */}
@@ -1260,25 +1878,26 @@ const CalculateCostPage = () => {
                                                         }
                                                     />
                                                 ))}
-                                            {/* Urgency list */}
+                                            {/* Timeline list (requests step 6 or data step 8) */}
                                             {stepData.layout === "list" &&
                                                 stepData.options.map((opt) => (
                                                     <ListRadioCard
                                                         key={opt.id}
                                                         option={opt}
                                                         selected={
-                                                            selections.step6
+                                                            selections[selKey]
                                                         }
                                                         onChange={(id) =>
                                                             handleRadioChange(
-                                                                "step6",
+                                                                selKey,
                                                                 id,
                                                             )
                                                         }
                                                     />
                                                 ))}
                                             {/* Biometric model list */}
-                                            {stepData.layout === "biometric-list" &&
+                                            {stepData.layout ===
+                                                "biometric-list" &&
                                                 stepData.options.map((opt) => (
                                                     <BiometricModelCard
                                                         key={opt.id}
@@ -1290,7 +1909,8 @@ const CalculateCostPage = () => {
                                                             setSelections(
                                                                 (prev) => ({
                                                                     ...prev,
-                                                                    ac_model: id,
+                                                                    ac_model:
+                                                                        id,
                                                                 }),
                                                             )
                                                         }
@@ -1317,7 +1937,9 @@ const CalculateCostPage = () => {
                                                         quantity={
                                                             selections.ac_quantity
                                                         }
-                                                        onQuantityChange={(qty) =>
+                                                        onQuantityChange={(
+                                                            qty,
+                                                        ) =>
                                                             setSelections(
                                                                 (prev) => ({
                                                                     ...prev,
@@ -1358,6 +1980,11 @@ const CalculateCostPage = () => {
                                             ac_quantity: qty,
                                         }))
                                     }
+                                />
+                            ) : isData ? (
+                                <DataSummaryStep
+                                    selections={selections}
+                                    onRemove={handleRemove}
                                 />
                             ) : (
                                 <SummaryStep
@@ -1437,36 +2064,54 @@ const CalculateCostPage = () => {
                         <div className={styles.contactFields}>
                             <Input
                                 value={contactForm.name}
-                                onChange={(e) =>
+                                onChange={(e) => {
                                     setContactForm((p) => ({
                                         ...p,
                                         name: e.target.value,
-                                    }))
-                                }
+                                    }));
+                                    if (formErrors.name)
+                                        setFormErrors((p) => ({
+                                            ...p,
+                                            name: "",
+                                        }));
+                                }}
                                 placeholder="Ваше имя"
+                                error={formErrors.name}
                                 fullWidth
                             />
                             <Input
                                 value={contactForm.phone}
-                                onChange={(e) =>
+                                onChange={(e) => {
                                     setContactForm((p) => ({
                                         ...p,
                                         phone: e.target.value,
-                                    }))
-                                }
+                                    }));
+                                    if (formErrors.phone)
+                                        setFormErrors((p) => ({
+                                            ...p,
+                                            phone: "",
+                                        }));
+                                }}
                                 placeholder="Телефон"
+                                error={formErrors.phone}
                                 fullWidth
                             />
                             <Input
                                 value={contactForm.email}
-                                onChange={(e) =>
+                                onChange={(e) => {
                                     setContactForm((p) => ({
                                         ...p,
                                         email: e.target.value,
-                                    }))
-                                }
+                                    }));
+                                    if (formErrors.email)
+                                        setFormErrors((p) => ({
+                                            ...p,
+                                            email: "",
+                                        }));
+                                }}
                                 placeholder="Почта"
                                 type="email"
+                                error={formErrors.email}
                                 fullWidth
                             />
                             <Textarea

@@ -4,15 +4,15 @@
     background: #fff;
 }
 
-/* Two-column outer layout: leftBlock (1100px) | scrollbar | rightPanel (448px) */
-/* Total: 1100 + 16 (scrollbar gap) + 4 (scrollbar) + 32 (panel gap) + 448 = 1600px */
+/* Two-column outer layout: leftBlock (1100px) | 21px | scrollbar 6px | 37px | rightPanel (448px) */
+/* Total gap between leftBlock and rightPanel: 64px */
 .twoCol {
-    max-width: 1600px;
+    max-width: 1664px;
     margin: 0 auto;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    gap: 32px;
+    gap: 64px;
 }
 
 /* Left block: title + stepper + cards + nav */
@@ -117,17 +117,14 @@
     gap: 16px;
 }
 
-/* cardsRow = scrollable content + custom scrollbar track */
+/* cardsRow = scrollable content; scrollbar track is absolutely positioned outside leftBlock */
 .cardsRow {
-    display: flex;
-    align-items: flex-start;
-    /* scrollbar track is inside leftBlock, 32px gap goes to rightPanel via twoCol gap */
+    position: relative;
 }
 
 /* Scrollable content area — no native scrollbar */
 .cardsScroll {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
     max-height: 435px;
     overflow-x: hidden;
     overflow-y: auto;
@@ -137,21 +134,21 @@
     display: none; /* Chrome/Safari */
 }
 
-/* Custom scrollbar track: 16px from content (margin-left), sits in leftBlock */
+/* Custom scrollbar track: absolute, 21px outside leftBlock right edge, 6px wide */
 .scrollbarTrack {
-    width: 4px;
+    width: 6px;
     height: 435px;
-    flex-shrink: 0;
-    margin-left: 16px;
     background: #d4d7d7;
     border-radius: 4px;
-    position: relative;
+    position: absolute;
+    left: calc(100% + 21px);
+    top: 0;
 }
 
 .scrollbarThumb {
     position: absolute;
     left: 0;
-    width: 4px;
+    width: 6px;
     background: var(--bg-air-blue);
     border-radius: 4px;
     transition: top 0.05s linear;
@@ -199,7 +196,7 @@
     background: #fff;
     border: 1px solid #6b6e6e;
     border-radius: 12px;
-    padding: 32px;
+    padding: 32px 32px 56px 32px;
     text-align: left;
     width: 100%;
     min-height: 146px;
@@ -224,13 +221,13 @@
 .optionCardIncluded {
     border-color: #8aa4d6;
     cursor: default;
+    background: var(--bg-secondary);
 }
 
 .cardTopRow {
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    justify-content: space-between;
 }
 
 .cardIcon {
@@ -241,12 +238,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
-.cardIcon svg {
-    width: auto;
-    height: auto;
-}
 
 .cardTexts {
     display: flex;
@@ -259,7 +253,7 @@
     font-size: 20px;
     font-weight: var(--fw-medium);
     color: var(--fc-primary);
-    line-height: 1.3;
+    line-height: 28px;
 }
 
 .cardDesc {
@@ -269,8 +263,24 @@
 }
 
 .cardControl {
+    position: absolute;
+    top: 12px;
+    right: 12px;
     flex-shrink: 0;
-    margin-top: 2px;
+}
+
+.cardLockBox {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8aa4d6;
+}
+
+.cardLockBox svg {
+    width: 32px;
+    height: 32px;
 }
 
 /* Radio circle 32×32 */
@@ -322,26 +332,47 @@
 
 /* Included badge */
 .includedBadge {
-    align-self: flex-end;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 131px;
+    height: 32px;
+    box-sizing: border-box;
     background: #8aa4d6;
     color: #fff;
-    font-size: 13px;
-    font-weight: var(--fw-medium);
-    padding: 4px 10px;
+    font-family: var(--font-regular);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    padding: 4px 12px;
     border-radius: 6px;
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    white-space: nowrap;
 }
 
 /* Price badge */
 .priceBadge {
-    align-self: flex-end;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    height: 32px;
+    box-sizing: border-box;
     background: var(--bg-primary);
     color: #fff;
-    font-size: 13px;
-    font-weight: var(--fw-medium);
-    padding: 4px 10px;
+    font-family: var(--font-regular);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    padding: 4px 12px;
     border-radius: 6px;
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    white-space: nowrap;
 }
 
 /* Hint bar */
@@ -411,9 +442,12 @@
 .messengerBadge {
     background: #8aa4d6;
     color: #fff;
-    font-size: 12px;
-    font-weight: var(--fw-medium);
-    padding: 3px 8px;
+    font-family: var(--font-regular);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: right;
+    padding: 4px 12px;
     border-radius: 6px;
 }
 
@@ -428,6 +462,8 @@
     padding: 20px 24px;
     cursor: pointer;
     text-align: left;
+    width: 100%;
+    box-sizing: border-box;
     transition:
         border-color var(--anim-transition),
         background var(--anim-transition);
@@ -444,18 +480,14 @@
 }
 
 .listCardIcon {
-    width: 40px;
-    height: 40px;
+    width: 72px;
+    height: 72px;
     flex-shrink: 0;
     color: var(--bg-primary);
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.listCardIcon svg {
-    width: 40px;
-    height: 40px;
+    overflow: hidden;
 }
 
 .listCardLeft {
@@ -473,17 +505,23 @@
 }
 
 .listBadge {
-    font-size: 13px;
-    font-weight: var(--fw-medium);
+    height: 32px;
+    box-sizing: border-box;
+    font-family: var(--font-regular);
+    font-size: 16px;
+    font-weight: 400;
     padding: 4px 12px;
     border-radius: 6px;
-    line-height: 1.4;
+    line-height: 24px;
+    text-align: right;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
 }
 
 .listBadgeNeutral {
     background: #c5d3e8;
-    color: var(--fc-primary);
+    color: #fff;
 }
 
 .listBadgePrimary {
@@ -538,7 +576,11 @@
 .panelSection {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 16px;
+}
+
+.panelSelectedSection {
+    margin-top: 48px;
 }
 
 .panelSectionTitle {
@@ -554,7 +596,7 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .panelListItem {
@@ -574,6 +616,14 @@
     height: 18px;
     flex-shrink: 0;
     color: #2D2E2E;
+}
+
+.panelSelectedSection .panelOptLabel {
+    color: var(--bg-primary);
+}
+
+.panelSelectedSection .panelCheckIcon {
+    color: var(--bg-primary);
 }
 
 .hintBar .infoIcon {
@@ -606,7 +656,7 @@
     gap: 6px;
     font-size: 13px;
     color: #74a0ed;
-    margin: 0;
+    margin: 48px 0 0;
     line-height: 1.5;
 }
 
@@ -738,7 +788,9 @@
 }
 
 .summaryCat {
-    font-size: var(--fs-regular);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
     color: var(--fc-secondary);
     min-width: 200px;
     flex-shrink: 0;
@@ -749,21 +801,27 @@
     flex-direction: column;
     gap: 8px;
     flex: 1;
+    align-items: flex-end;
 }
 
 .summaryItem {
     display: flex;
     align-items: center;
-    gap: 10px;
+    height: 32px;
+    width: 100%;
+    justify-content: flex-end;
 }
 
 .summaryItemLabel {
     font-size: var(--fs-regular);
-    color: var(--bg-primary);
-    flex: 1;
+    color: #74a0ed;
+    margin-right: 8px;
+    white-space: nowrap;
 }
 
 .summaryItemPrice {
+    height: 32px;
+    box-sizing: border-box;
     background: var(--bg-primary);
     color: #fff;
     font-size: 13px;
@@ -771,16 +829,45 @@
     padding: 4px 10px;
     border-radius: 6px;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 32px;
+}
+
+.summaryItem .listBadge {
+    margin-right: 32px;
+}
+
+.summaryActionIcon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.summaryActionIcon .lockIcon {
+    width: 24px;
+    height: 24px;
+}
+
+.summaryActionIcon .trashIcon {
+    width: 24px;
+    height: 24px;
 }
 
 .trashBtn {
     background: none;
     border: none;
-    padding: 4px;
+    padding: 0;
     display: flex;
     align-items: center;
+    justify-content: center;
     cursor: pointer;
     border-radius: 6px;
+    width: 24px;
+    height: 24px;
     transition: background var(--anim-transition);
 }
 
@@ -866,6 +953,7 @@
 
 /* Biometric model card: 1100×136px, padding 16px top/bottom/left, 32px right */
 .biometricCard {
+    position: relative;
     box-sizing: border-box;
     width: 100%;
     min-height: 136px;
@@ -921,15 +1009,33 @@
     line-height: 24px;
 }
 
-/* Tall variant for step 1 cards */
-.optionCardTall {
-    min-height: 192px;
+.biometricCardRight {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-shrink: 0;
 }
 
-/* Auto-height variant of optionCard (used for quantity cards) */
+/* Tall variant for step 1 cards */
+.optionCardTall {
+    height: 192px;
+}
+
+.optionCardTall .cardDesc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+/* Fixed-height variants for quantity cards */
 .optionCardAuto {
-    height: auto;
+    height: 146px;
     min-height: 146px;
+}
+
+.optionCardWithCounter {
+    height: 164px;
+    min-height: 164px;
 }
 
 /* Quantity counter (+/- control) */
@@ -1047,7 +1153,19 @@
     font-size: 20px;
     font-weight: 600;
     line-height: 28px;
+    color: #74a0ed;
+}
+
+.acSummaryRowRight .summaryItemPrice {
+    margin-right: 0;
+}
+
+.acSummaryLockIcon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
     color: var(--bg-primary);
+    margin-left: 24px;
 }
 
 .acSummaryModelImage {
