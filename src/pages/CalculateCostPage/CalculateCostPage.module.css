@@ -886,6 +886,57 @@
     background: #fff2f2;
 }
 
+/* Delete confirmation popup */
+.deletePopupIcon {
+    width: 56px;
+    height: 56px;
+    color: var(--bg-primary);
+    margin-bottom: 4px;
+}
+
+.deletePopupButtons {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.deletePopupCancel {
+    flex: 1;
+    padding: 14px 24px;
+    background: #fff;
+    color: var(--bg-primary);
+    border: 1.5px solid var(--bg-primary);
+    border-radius: var(--br-radius);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    transition: background var(--anim-transition), opacity var(--anim-transition);
+}
+
+.deletePopupCancel:hover {
+    background: #ebf2ff;
+}
+
+.deletePopupConfirm {
+    flex: 1;
+    padding: 14px 24px;
+    background: var(--bg-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--br-radius);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    transition: opacity var(--anim-transition);
+}
+
+.deletePopupConfirm:hover {
+    opacity: 0.88;
+}
+
 /* Nav buttons */
 .navRow {
     display: flex;

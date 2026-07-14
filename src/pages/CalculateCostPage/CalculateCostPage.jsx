@@ -1581,6 +1581,7 @@ const CalculateCostPage = () => {
     const { isAuthenticated, user } = useAuth();
     const [currentStep, setCurrentStep] = useState(1);
     const [showModal, setShowModal] = useState(false);
+    const [deleteTarget, setDeleteTarget] = useState(null);
     const [calculatedPrice, setCalculatedPrice] = useState(null);
     const [priceLoading, setPriceLoading] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -1799,6 +1800,12 @@ const CalculateCostPage = () => {
     };
 
     const handleRemove = (key, optId) => {
+        setDeleteTarget({ key, optId });
+    };
+
+    const confirmRemove = () => {
+        if (!deleteTarget) return;
+        const { key, optId } = deleteTarget;
         if (
             key === "step2" ||
             key === "step3" ||
@@ -1814,6 +1821,7 @@ const CalculateCostPage = () => {
         } else {
             setSelections((prev) => ({ ...prev, [key]: null }));
         }
+        setDeleteTarget(null);
     };
 
     const validateForm = () => {
@@ -2304,6 +2312,41 @@ const CalculateCostPage = () => {
                 buttonText="Выйти на главную"
                 onButtonClick={() => navigate("/")}
             />
+
+            <Popup
+                isOpen={!!deleteTarget}
+                onClose={() => setDeleteTarget(null)}
+                withBlur
+            >
+                <div className={styles.deletePopupIcon}>
+                    <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 4L33.5 10.5H42C43.1 10.5 44 11.4 44 12.5V21L50.5 26.5L44 32V40.5C44 41.6 43.1 42.5 42 42.5H33.5L28 49L22.5 42.5H14C12.9 42.5 12 41.6 12 40.5V32L5.5 26.5L12 21V12.5C12 11.4 12.9 10.5 14 10.5H22.5L28 4Z" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+                        <text x="28" y="33" textAnchor="middle" fontSize="22" fontWeight="600" fill="currentColor" fontFamily="Inter, sans-serif">?</text>
+                    </svg>
+                </div>
+                <h2 style={{ fontSize: 24, fontWeight: 600, color: "#2D2E2E", textAlign: "center", margin: 0 }}>
+                    Удалить параметр из расчёта?
+                </h2>
+                <p style={{ fontSize: 16, color: "#6B6E6E", textAlign: "center", margin: 0, lineHeight: 1.5 }}>
+                    Он не будет учтен при разработке итогового продукта
+                </p>
+                <div className={styles.deletePopupButtons}>
+                    <button
+                        className={styles.deletePopupCancel}
+                        onClick={() => setDeleteTarget(null)}
+                        type="button"
+                    >
+                        Оставить
+                    </button>
+                    <button
+                        className={styles.deletePopupConfirm}
+                        onClick={confirmRemove}
+                        type="button"
+                    >
+                        Да
+                    </button>
+                </div>
+            </Popup>
         </div>
     );
 };
