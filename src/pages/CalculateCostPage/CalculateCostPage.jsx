@@ -1670,17 +1670,15 @@ const CalculateCostPage = () => {
         };
     }, [currentStep, updateThumb]);
 
-<<<<<<< HEAD
     const isAccessControl = selections.step1 === "access";
     const isData = selections.step1 === "data";
-    const totalSteps = getTotalSteps(selections.step1);
+    const totalSteps = isAccessControl ? 4 : isData ? 9 : 7;
     const isFinalStep = currentStep === totalSteps;
-=======
+
     useEffect(() => {
-        if (currentStep !== 7 || !isAuthenticated) {
+        if (!isFinalStep || !isAuthenticated) {
             return undefined;
         }
->>>>>>> a97a1d5c9bff0d2c860fbd0e68fa475ba9e9bf22
 
         let cancelled = false;
 
@@ -1818,7 +1816,6 @@ const CalculateCostPage = () => {
         }
     };
 
-<<<<<<< HEAD
     const validateForm = () => {
         const errors = { name: "", phone: "", email: "" };
         if (!contactForm.name.trim()) errors.name = "Введите ваше имя";
@@ -1830,17 +1827,9 @@ const CalculateCostPage = () => {
         return !Object.values(errors).some(Boolean);
     };
 
-    const handleSubmit = () => {
-        if (!validateForm()) return;
-        setShowModal(true);
-=======
     const handleSubmit = async () => {
         setSubmitError("");
-
-        if (!contactForm.name.trim() || !contactForm.phone.trim() || !contactForm.email.trim()) {
-            setSubmitError("Заполните имя, телефон и почту");
-            return;
-        }
+        if (!validateForm()) return;
 
         const payload = buildCostJsonPayload(selections);
         const summary = buildCalculatorSummary(selections);
@@ -1864,7 +1853,6 @@ const CalculateCostPage = () => {
         } finally {
             setIsSubmitting(false);
         }
->>>>>>> a97a1d5c9bff0d2c860fbd0e68fa475ba9e9bf22
     };
 
     const sol = selections.step1
