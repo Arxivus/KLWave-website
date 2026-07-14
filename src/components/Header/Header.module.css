@@ -20,7 +20,7 @@ header {
 }
 
 .wrapper svg path {
-    stroke: blue important!;
+    stroke: blue !important;
 }
 
 .navList {

@@ -721,6 +721,17 @@
     opacity: 0.88;
 }
 
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.submitError {
+    color: #d32f2f;
+    font-size: var(--fs-small);
+    margin-bottom: 12px;
+}
+
 .consentText {
     display: flex;
     align-items: flex-start;

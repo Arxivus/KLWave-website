@@ -6,6 +6,7 @@ import { ReactComponent as LoginBtn } from '@assets/icons/LoginBtn.svg'
 import { ROUTER } from "@utils/router-path";
 import { useState } from 'react';
 import DropDownMenu from '@components/DropDownMenu/DropDownMenu';
+import { useAuth } from '@context/AuthContext';
 
 const matchesPathSegment = (pathname, segment) => {
     const prefix = segment.startsWith('/') ? segment : `/${segment}`;
@@ -38,6 +39,15 @@ export const tabs = [
 const Header = () => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
+    const { user, isAuthenticated, logout } = useAuth();
+
+    const userName = user?.name || user?.email || '';
+    const initials = userName
+        .split(' ')
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2);
 
     const menuItems = [
         {
@@ -46,19 +56,13 @@ const Header = () => {
         },
         {
             label: 'Выйти',
-            onClick: () => {
-                setIsRegistered(!isRegistered)
+            onClick: async () => {
+                await logout();
+                navigate(`/${ROUTER.INDEX.path}`);
             }
         }
     ];
 
-    const [isRegistered, setIsRegistered] = useState(false)
-    const userName = 'Артём Конышев';
-    const initials = userName
-        .split(' ')
-        .map((word) => word[0])
-        .join('')
-        .toUpperCase();
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     return (
@@ -91,7 +95,7 @@ const Header = () => {
                             ))
                         }
                     </nav>
-                    {isRegistered ? (
+                    {isAuthenticated ? (
                         <div className={styles.profileWrapper}>
                             <div 
                                 className={`${styles.profilePhoto} ${isMenuOpen ? styles.menuOpen : ''}`} 
