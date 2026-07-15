@@ -64,6 +64,8 @@
 .link {
     color: var(--bg-primary);
     text-decoration: none;
+    text-align: center;
+    cursor: pointer;
 }
 
 .link:hover {

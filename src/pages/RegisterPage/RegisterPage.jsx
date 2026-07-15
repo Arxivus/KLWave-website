@@ -221,7 +221,7 @@ const RegisterPage = () => {
                         >
                             {mode === "register" ? "Зарегистрироваться" : "Войти"}
                         </ButtonComponent>
-                        <button
+                        <a
                             type="button"
                             className={styles.link}
                             onClick={() => {
@@ -232,7 +232,7 @@ const RegisterPage = () => {
                             {mode === "register"
                                 ? "Уже есть аккаунт? Войти"
                                 : "Нет аккаунта? Зарегистрироваться"}
-                        </button>
+                        </a>
                         {mode === "register" && (
                             <p className={styles.consent}>
                                 Регистрируясь, я подтверждаю свое{" "}
