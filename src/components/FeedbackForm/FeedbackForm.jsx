@@ -107,6 +107,7 @@ const FeedbackForm = ({
                 isWidthGriddy
                 isContentCentered
                 disabled={isSubmitting}
+                className={styles.submitButton}
             >
                 {isSubmitting ? "Отправляем..." : buttonText}
             </ButtonComponent>
